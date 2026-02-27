@@ -82,3 +82,22 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 ```
 
 Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Branch-Einstellungen haben priorität gegenüber comicweiten Einstellungen. Beide stimmen standartmässig überein, wobei erstere von den comicweiten Einstellungen abweichen können. 
+
+
+## Roadmap / Tasklist
+
+1. Anpassung des übergeordnetem comic_data JSON-Files
+2. Adaption des neustrukturierten comic_data-files
+	- Erstellen eines Testcomics mit neuer Struktur
+	- Umschrieben des Viewers anhand der neuen Struktur
+	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles
+3. Hinzufügen von Object- /Linkmanagement für Tiles
+	- Hinzufügen von Objekten und Links
+		- Bilder
+		- Links
+		- Videos *(opt.)*
+	- Positions- und Grössenhandling
+	- Aktualisierung im JSON-File
+4. Integration von WebP für Pixelbilder
+5. Papierkorb Funktionalität *(opt.)*
+6. Erstellen eines Demo-Comics
