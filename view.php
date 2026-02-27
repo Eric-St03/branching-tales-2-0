@@ -23,12 +23,6 @@
                 // Laden Sie die vorhandene JSON-Datei
                 $existingData = json_decode(file_get_contents($jsonFilePath), true);
 
-
-                // check if public
-                if (!(isset($existingData["public"]) ? $existingData["public"] : false)) {
-                    include "../admin/check-login.php";
-                    $userName = checkLogin("../admin");
-                }
                 
                 $fullscreen = $existingData["fullscreen"];
 
