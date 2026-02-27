@@ -8,14 +8,77 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 ## Probleme, welche gelöst werden sollen
 ### Hauptprobleme
 - Hinzufügen von Ebenen
+	- Update JSON Struktur
+	- Update Funktionen und Viewer
 - Positionieren und Skalieren von Objekten
-- Saubererer Aufbau und Struktur
+- Saubererer Aufbau und Struktur des Codes
 
 ### Kleinere Anpassungen
 - Ersetzen von Pixelbilder durch webp-Files
 - Anpassung von dem Parent-Element comic_data
+- just store branch in relative links
 - Papierkorb
 - Weitere Objekte hinzufügen, z. B:
 	- Bildobjekte
 	- Videos
 	- Textblöcke
+
+
+## Neustrukturierung comic_data.json
+
+``` JSON
+{
+    "comicName": "(str) name-of-the-comic",
+    "comicVisibility": "private | public",
+    "comicOrientation": "vertical | horizontal",
+    "comicFullscreen": true | false,
+    "comicTileSize": (int) pixel size height or width i.e. '960',
+    "comicBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
+    "branches": [
+        {
+            "1": {
+                "branchName": "(str) name-of-the-branch",
+				"branchOrientation": "vertical | horizontal",
+				"branchFullscreen": true | false,
+				"branchTileSize": (int) pixel size height or widh i.e. '960',
+				"branchBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
+                "tiles": [
+					{
+						"1": {
+							"tileName": "(str) first file name or custom name",
+							"tileDirection": "regular | sideways",
+							"objects": [
+								{
+									"objectName": "(str) file name",
+									"objectName": "image | animation | video",
+									"objectIndex": (int),
+									"tileFullscreen": true | false,
+									"width": (int),
+									"height": (int),
+									"left": (int),
+									"top": (int)
+								},
+							]
+							"links": [
+								{
+									"linkType": "(str) url | tel | mailto | branch",
+									"linkContent": "(str) full url | tel-nr | e-mail | branch-nr",
+									"linkIndex": (int),
+									"linkTarget": "_self | _blank ",
+									"tileFullscreen": true | false,
+									"width": (int),
+									"height": (int),
+									"left": (int),
+									"top": (int)
+								}
+							]
+						}
+					}
+                ]
+            }
+        }
+    ]
+}
+```
+
+Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Branch-Einstellungen haben priorität gegenüber comicweiten Einstellungen. Beide stimmen standartmässig überein, wobei erstere von den comicweiten Einstellungen abweichen können. 
