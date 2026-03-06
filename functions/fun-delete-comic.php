@@ -4,7 +4,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $deleteComicDirectory = $_POST["deleteComicDirectory"];
 
         // Load the existing comic data
-        $parentJsonFilePath = "../comic_data.json"; // Adjust the path as needed
+        $parentJsonFilePath = "../data/comics-list.json"; // Adjust the path as needed
         $existingData = json_decode(file_get_contents($parentJsonFilePath), true);
 
         // Find and remove the comic directory from the data

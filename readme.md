@@ -86,7 +86,7 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 
 ## Roadmap / Tasklist
 
-1. Anpassung des übergeordnetem comic_data JSON-Files
+1. Anpassung des übergeordnetem comic_data JSON-Files [DONE]
 2. Adaption des neustrukturierten comic_data-files
 	- Erstellen eines Testcomics mit neuer Struktur
 	- Umschrieben des Viewers anhand der neuen Struktur

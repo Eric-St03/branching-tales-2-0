@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['comicName'])) {
                 }
 
                 // Update parent JSON file with new comic details
-                $parentJsonFilePath = "../comic_data.json";
+                $parentJsonFilePath = "../data/comics-list.json";
                 $parentData = json_decode(file_get_contents($parentJsonFilePath), true);
 
                 // Check if JSON decoding was successful for parent file

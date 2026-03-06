@@ -5,7 +5,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $comicName = $_POST["comicName"];
     $uploadDir = "../data/"; // Hier sollte der Pfad zum Speichern der Daten angegeben werden
 
-    $parentJsonFilePath = "../comic_data.json";
+    $parentJsonFilePath = "../data/comics-list.json";
 
     if (file_exists($parentJsonFilePath)) {
         // Laden Sie die vorhandene JSON-Datei

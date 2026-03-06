@@ -36,7 +36,7 @@
         <div class="list">
 
         <?php
-            $parentJsonFilePath = "comic_data.json";
+            $parentJsonFilePath = "data/comics-list.json";
 
             if (file_exists($parentJsonFilePath)) {
                 // Laden Sie die vorhandene JSON-Datei
