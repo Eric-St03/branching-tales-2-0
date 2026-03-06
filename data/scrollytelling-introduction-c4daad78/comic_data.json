@@ -1,264 +1,640 @@
 {
-    "comicName": "scrollytelling-introduction",
-    "imageWidth": "960",
-    "hexColor": "#000000",
-    "fullscreen": "on",
-    "public": false,
-    "branches": [
-        {
-            "1": {
-                "branchName": "scrollytelling-introduction",
-                "images": [
-                    {
-                        "name": "01-home-top-section.json",
-                        "order": 1,
-                        "background": "01-home-top-section.jpg"
-                    },
-                    {
-                        "name": "02-home-middle-section.json",
-                        "order": 2,
-                        "background": "02-home-middle-section.jpg"
-                    },
-                    {
-                        "name": "03-home-bottom-section.json",
-                        "order": 3,
-                        "background": "3-home-bottom-section.jpg",
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "21",
-                                "height": "21",
-                                "left": "16",
-                                "top": "63"
-                            },
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=3",
-                                "index": 2,
-                                "target": "_self",
-                                "width": "22",
-                                "height": "21",
-                                "left": "63",
-                                "top": "63"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "2": {
-                "branchName": "branching-in-comics",
-                "images": [
-                    {
-                        "name": "introduction-comic-branching-01.json",
-                        "order": 1,
-                        "background": "introduction-comic-branching-01.png"
-                    },
-                    {
-                        "name": "introduction-comic-branching-02.json",
-                        "order": 2,
-                        "background": "introduction-comic-branching-02.png",
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=4",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "26",
-                                "height": "18",
-                                "left": "40",
-                                "top": "20"
-                            },
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=4",
-                                "index": 2,
-                                "target": "_blank",
-                                "width": "27",
-                                "height": "19",
-                                "left": "15",
-                                "top": "79"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "introduction-comic-branching-03.json",
-                        "order": 3,
-                        "background": "introduction-comic-branching-03.png",
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "21",
-                                "height": "31",
-                                "left": "16",
-                                "top": "44"
-                            },
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=3",
-                                "index": 2,
-                                "target": "_self",
-                                "width": "22",
-                                "height": "31",
-                                "left": "63",
-                                "top": "44"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "3": {
-                "branchName": "features",
-                "images": [
-                    {
-                        "name": "introduction-comic-features-01.json",
-                        "order": 1,
-                        "background": "introduction-comic-features-01.png"
-                    },
-                    {
-                        "name": "introduction-comic-features-02.json",
-                        "order": 2,
-                        "background": "introduction-comic-features-02.png",
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "28",
-                                "height": "18",
-                                "left": "16",
-                                "top": "20"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "introduction-comic-features-03.json",
-                        "order": 3,
-                        "background": "introduction-comic-features-03.png",
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "22",
-                                "height": "31",
-                                "left": "16",
-                                "top": "44"
-                            },
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
-                                "index": 2,
-                                "target": "_self",
-                                "width": "22",
-                                "height": "32",
-                                "left": "64",
-                                "top": "44"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "4": {
-                "branchName": "branching-comic-start",
-                "images": [
-                    {
-                        "name": "branching-comic-1.png",
-                        "order": 1,
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=5",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "23",
-                                "height": "47",
-                                "left": "26",
-                                "top": "33"
-                            },
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=6",
-                                "index": 2,
-                                "target": "_self",
-                                "width": "23",
-                                "height": "47",
-                                "left": "51",
-                                "top": "33"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "5": {
-                "branchName": "branching-comic-bad-ending",
-                "images": [
-                    {
-                        "name": "branching-comic-2.png",
-                        "order": 1,
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "27",
-                                "height": "9",
-                                "left": "3",
-                                "top": "70"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "6": {
-                "branchName": "branching-comic-chapter",
-                "images": [
-                    {
-                        "name": "branching-comic-3.png",
-                        "order": 1,
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=7",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "9",
-                                "height": "15",
-                                "left": "57",
-                                "top": "32"
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "7": {
-                "branchName": "branching-comic-good-ending",
-                "images": [
-                    {
-                        "name": "branching-comic-4.png",
-                        "order": 1,
-                        "links": [
-                            {
-                                "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
-                                "index": 1,
-                                "target": "_self",
-                                "width": "81",
-                                "height": "10",
-                                "left": "10",
-                                "top": "68"
-                            }
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "verticaly": ""
+	"comicName": "scrollytelling-introduction",
+	"comicVisibility": "private",
+	"comicOrientation": "vertical",
+	"comicFullscreen": true,
+	"comicTileSize": 960,
+	"comicBackground": "#000000",
+	"branches": [
+		{
+			"1": {
+				"branchName": "scrollytelling-introduction",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "01-home-top-section",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "01-home-top-section.jpg",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "01-home-top-section.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": []
+						}
+					},
+					{
+						"2": {
+							"tileName": "02-home-middle-section",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "02-home-middle-section.jpg",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "02-home-middle-section.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": []
+						}
+					},
+					{
+						"3": {
+							"tileName": "03-home-bottom-section",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "03-home-bottom-section.jpg",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "03-home-bottom-section.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 21,
+									"height": 21,
+									"left": 16,
+									"top": 63
+								},
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=3",
+									"linkIndex": 2,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 22,
+									"height": 21,
+									"left": 63,
+									"top": 63
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"2": {
+				"branchName": "branching-in-comics",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "introduction-comic-branching-01",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-branching-01.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-branching-01.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": []
+						}
+					},
+					{
+						"2": {
+							"tileName": "introduction-comic-branching-02",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-branching-02.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-branching-02.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=4",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 26,
+									"height": 18,
+									"left": 40,
+									"top": 20
+								},
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=4",
+									"linkIndex": 2,
+									"linkTarget": "_blank",
+									"tileFullscreen": false,
+									"width": 27,
+									"height": 19,
+									"left": 15,
+									"top": 79
+								}
+							]
+						}
+					},
+					{
+						"3": {
+							"tileName": "introduction-comic-branching-03",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-branching-03.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-branching-03.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 21,
+									"height": 31,
+									"left": 16,
+									"top": 44
+								},
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=3",
+									"linkIndex": 2,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 22,
+									"height": 31,
+									"left": 63,
+									"top": 44
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"3": {
+				"branchName": "features",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "introduction-comic-features-01",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-features-01.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-features-01.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": []
+						}
+					},
+					{
+						"2": {
+							"tileName": "introduction-comic-features-02",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-features-02.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-features-02.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 28,
+									"height": 18,
+									"left": 16,
+									"top": 20
+								}
+							]
+						}
+					},
+					{
+						"3": {
+							"tileName": "introduction-comic-features-03",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "introduction-comic-features-03.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "introduction-comic-features-03.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 22,
+									"height": 31,
+									"left": 16,
+									"top": 44
+								},
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
+									"linkIndex": 2,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 22,
+									"height": 32,
+									"left": 64,
+									"top": 44
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"4": {
+				"branchName": "branching-comic-start",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "branching-comic-1",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "branching-comic-1.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "branching-comic-1.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=5",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 23,
+									"height": 47,
+									"left": 26,
+									"top": 33
+								},
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=6",
+									"linkIndex": 2,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 23,
+									"height": 47,
+									"left": 51,
+									"top": 33
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"5": {
+				"branchName": "branching-comic-bad-ending",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "branching-comic-2",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "branching-comic-2.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "branching-comic-2.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 27,
+									"height": 9,
+									"left": 3,
+									"top": 70
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"6": {
+				"branchName": "branching-comic-chapter",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "branching-comic-3",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "branching-comic-3.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "branching-comic-3.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=7",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 9,
+									"height": 15,
+									"left": 57,
+									"top": 32
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"7": {
+				"branchName": "branching-comic-good-ending",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "branching-comic-4",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "branching-comic-4.png",
+									"objectType": "image",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								},
+								{
+									"objectName": "branching-comic-4.json",
+									"objectType": "animation",
+									"objectIndex": 2,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							],
+							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 81,
+									"height": 10,
+									"left": 10,
+									"top": 68
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	]
 }

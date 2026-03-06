@@ -50,7 +50,7 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 							"objects": [
 								{
 									"objectName": "(str) file name",
-									"objectName": "image | animation | video",
+									"objectType": "image | animation | video",
 									"objectIndex": (int),
 									"tileFullscreen": true | false,
 									"width": (int),
@@ -88,7 +88,7 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 
 1. Anpassung des übergeordnetem comic_data JSON-Files [DONE]
 2. Adaption des neustrukturierten comic_data-files
-	- Erstellen eines Testcomics mit neuer Struktur
+	- Erstellen eines Testcomics mit neuer Struktur [DONE]
 	- Umschrieben des Viewers anhand der neuen Struktur
 	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles
 3. Hinzufügen von Object- /Linkmanagement für Tiles
@@ -101,3 +101,8 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 4. Integration von WebP für Pixelbilder
 5. Papierkorb Funktionalität *(opt.)*
 6. Erstellen eines Demo-Comics
+
+
+## Project notes
+
+- When iterating through comic_data, add a inherated tag for the branch elements. 
