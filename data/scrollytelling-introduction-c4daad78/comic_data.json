@@ -15,14 +15,14 @@
                         "background": "01-home-top-section.jpg"
                     },
                     {
-                        "name": "6064a_02-home-middle-section.json",
+                        "name": "02-home-middle-section.json",
                         "order": 2,
-                        "background": "4eec0_02-home-middle-section.jpg"
+                        "background": "02-home-middle-section.jpg"
                     },
                     {
                         "name": "03-home-bottom-section.json",
                         "order": 3,
-                        "background": "1f6c3_03-home-bottom-section.jpg",
+                        "background": "3-home-bottom-section.jpg",
                         "links": [
                             {
                                 "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
@@ -54,12 +54,12 @@
                     {
                         "name": "introduction-comic-branching-01.json",
                         "order": 1,
-                        "background": "introduction-comic-branching-02.png"
+                        "background": "introduction-comic-branching-01.png"
                     },
                     {
                         "name": "introduction-comic-branching-02.json",
                         "order": 2,
-                        "background": "introduction-comic-branching-03.png",
+                        "background": "introduction-comic-branching-02.png",
                         "links": [
                             {
                                 "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=4",
@@ -82,9 +82,9 @@
                         ]
                     },
                     {
-                        "name": "6bf95_introduction-comic-branching-03.json",
+                        "name": "introduction-comic-branching-03.json",
                         "order": 3,
-                        "background": "introduction-comic-branching-04.png",
+                        "background": "introduction-comic-branching-03.png",
                         "links": [
                             {
                                 "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
@@ -116,12 +116,12 @@
                     {
                         "name": "introduction-comic-features-01.json",
                         "order": 1,
-                        "background": "introduction-comic-features-02.png"
+                        "background": "introduction-comic-features-01.png"
                     },
                     {
                         "name": "introduction-comic-features-02.json",
                         "order": 2,
-                        "background": "introduction-comic-features-03.png",
+                        "background": "introduction-comic-features-02.png",
                         "links": [
                             {
                                 "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=2",
@@ -137,7 +137,7 @@
                     {
                         "name": "introduction-comic-features-03.json",
                         "order": 3,
-                        "background": "introduction-comic-features-04.png",
+                        "background": "introduction-comic-features-03.png",
                         "links": [
                             {
                                 "link": "view.php?comic=scrollytelling-introduction-c4daad78&branch=1",
@@ -167,7 +167,7 @@
                 "branchName": "branching-comic-start",
                 "images": [
                     {
-                        "name": "33324_branching-comic-1.png",
+                        "name": "branching-comic-1.png",
                         "order": 1,
                         "links": [
                             {
@@ -220,7 +220,7 @@
                 "branchName": "branching-comic-chapter",
                 "images": [
                     {
-                        "name": "7a1f7_branching-comic-3.png",
+                        "name": "branching-comic-3.png",
                         "order": 1,
                         "links": [
                             {
@@ -242,7 +242,7 @@
                 "branchName": "branching-comic-good-ending",
                 "images": [
                     {
-                        "name": "36318_branching-comic-4.png",
+                        "name": "branching-comic-4.png",
                         "order": 1,
                         "links": [
                             {
