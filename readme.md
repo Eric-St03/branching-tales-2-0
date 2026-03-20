@@ -24,7 +24,7 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 	- Textblöcke
 
 
-## Neustrukturierung comic_data.json
+## Neustrukturierung story_data.json
 
 ``` JSON
 {
@@ -47,6 +47,7 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 						"1": {
 							"tileName": "(str) first file name or custom name",
 							"tileDirection": "regular | sideways",
+							"tileType": "canvas | text | space",
 							"objects": [
 								{
 									"objectName": "(str) file name",
@@ -87,7 +88,7 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 ## Roadmap / Tasklist
 
 1. Anpassung des übergeordnetem comic_data JSON-Files [DONE]
-2. Adaption des neustrukturierten comic_data-files
+2. Adaption des neustrukturierten story_data-files (old: comic_data)
 	- Erstellen eines Testcomics mit neuer Struktur [DONE]
 	- Umschrieben des Viewers anhand der neuen Struktur
 	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles

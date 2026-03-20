@@ -635,6 +635,36 @@
 					}
 				]
 			}
+		},
+		{
+			"8": {
+				"branchName": "branching-text",
+				"branchOrientation": "vertical",
+				"branchFullscreen": false,
+				"branchTileSize": 960,
+				"branchBackground": "#ffffff",
+				"tiles": [
+					{
+						"1": {
+							"tileName": "branching-text-1",
+							"tileDirection": "regular",
+							"tileFullscreen": false,
+							"objects": [
+								{
+									"objectName": "text-1.md",
+									"objectType": "text",
+									"objectIndex": 1,
+									"tileFullscreen": true,
+									"width": 100,
+									"height": 100,
+									"left": 0,
+									"top": 0
+								}
+							]
+						}
+					}
+				]
+			}
 		}
 	]
 }
