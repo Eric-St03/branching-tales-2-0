@@ -8,7 +8,7 @@
 
 		// get and validate story id
 		$rawStoryId = isset($_GET['story']) ? trim($_GET['story']) : '';
-		if (preg_match('/^[0-9a-f]{13}$/i', $rawStoryId)) {
+		if (preg_match('/^[0-9a-f]{8,13}$/i', $rawStoryId)) {
 			$storyId = strtolower($rawStoryId);
 		} else {
 			echo "No story selected.";
@@ -63,7 +63,7 @@
 		}
 
 		// initial load example
-		loadBranch(<?= $storyId ?>, <?= $branchId ?>);
+		loadBranch("<?= $storyId ?>", "<?= $branchId ?>");
 	</script>
 </body>
 </html>
