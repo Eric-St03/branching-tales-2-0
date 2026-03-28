@@ -28,16 +28,17 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 
 ``` JSON
 {
-    "comicName": "(str) name-of-the-comic",
-    "comicVisibility": "private | public",
-    "comicOrientation": "vertical | horizontal",
-    "comicFullscreen": true | false,
-    "comicTileSize": (int) pixel size height or width i.e. '960',
-    "comicBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
+    "storyId": "(str) story id",
+	"storyName": "(str) name of the story",
+    "storyVisibility": "private | public",
+    "storyOrientation": "vertical | horizontal",
+    "storyFullscreen": true | false,
+    "storyTileSize": (int) pixel size height or width i.e. '960',
+    "storyBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
     "branches": [
         {
             "1": {
-                "branchName": "(str) name-of-the-branch",
+                "branchName": "(str) name of the branch",
 				"branchOrientation": "vertical | horizontal",
 				"branchFullscreen": true | false,
 				"branchTileSize": (int) pixel size height or widh i.e. '960',
