@@ -7,17 +7,36 @@ $input = json_decode(file_get_contents('php://input'), true);
 $storyId = isset($input['storyId']) ? $input['storyId'] : '';
 $branchId = isset($input['branchId']) ? $input['branchId'] : '';
 
+// get the story data from the json file
 include_once "../functions/fun-get-story-data.php";
 
 $storyData = getStoryData($storyId);
 
 if ($storyData) {
-		$branchContent = '
-			<div class="branch-inner">
-				<h2>Test Element</h2>
-				<p>I can display html content on the viewer page from the branch assembler.</p>
-			</div>
-		';
+	
+	$branchContent = "";
+	
+	// get the tiles of the current branch
+	foreach ($storyData['branches'] as $branches) {
+		if (isset($branches[$branchId])) {
+			$tiles = $branches[$branchId]['tiles'];
+			
+
+			foreach ($tiles as $tileWrapper) {
+				foreach ($tileWrapper as $tileId => $tile) {
+					
+					$branchContent .= "<div class='tile'>";
+						// test if tiles get found
+						$branchContent .= "<p>" . $tile["tileName"] . "</p>";
+
+					$branchContent .= "</div>";
+				}
+			}
+			
+			break; 
+		}
+	}
+
 } else {
 	$branchContent = "<div class='error'><h2>404</h2><p>No story found with this ID.</p></div>";
 }
