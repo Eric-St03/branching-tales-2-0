@@ -23,6 +23,9 @@
 		}
 		
 	?>
+
+	<link rel="stylesheet" href="css/viewer.css">
+
 </head>
 <body>
 

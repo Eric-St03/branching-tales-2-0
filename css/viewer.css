@@ -1,0 +1,12 @@
+main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.tile {
+	display: grid;
+}
+.object {
+	grid-area: 1 / 1;
+}
