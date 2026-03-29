@@ -68,12 +68,12 @@ function displayImageObject($objectPath, $objectId, $objectStyle) {
 function displayAnimationObject($objectPath, $objectId, $objectStyle, $object) {
     $playmode = $object['playmode'];
 
-    $objectContent  = "<div id='{$objectId}' class='object animation' {$objectStyle} "
-                    . "data-animation-path='{$objectPath}' data-animation-playmode='{$playmode}'></div>\n";
+    $objectContent  = "<div id='$objectId' class='object animation' $objectStyle "
+                    . "data-animation-path='$objectPath' data-animation-playmode='$playmode'></div>\n";
     return $objectContent;
 }
 
 function displayTextObject($objectPath, $objectId, $objectStyle) {
-	$objectContent = "";
+	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' $objectStyle></zero-md>\n";
 	return $objectContent;
 }

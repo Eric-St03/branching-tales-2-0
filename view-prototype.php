@@ -19,7 +19,7 @@
 		if (preg_match('/^[0-9]+$/', $rawBranchId)) {
 			$branchId = $rawBranchId;
 		} else {
-			$branchId = 1;
+			$branchId = 8;
 		}
 		
 	?>
