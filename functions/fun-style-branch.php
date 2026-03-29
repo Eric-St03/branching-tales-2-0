@@ -21,8 +21,39 @@ if ($storyData) {
 	foreach ($storyData['branches'] as $branches) {
 		if (isset($branches[$branchId])) {
 			
-			// test styling
-			$branchStyle .= "#branch-container{background:#2277dd;} .tile {width: 960px;}";
+			// get branch orientation
+			if (isset($branches[$branchId]["branchOrientation"]) && $branches[$branchId]["branchOrientation"] == "horizontal") {
+				$branchOrientation = "row";
+				$tileSizeDimention = "height";
+			} else {
+				$branchOrientation = "column";
+				$tileSizeDimention = "width";
+			}
+
+			// get branch width or height for tiles
+			if (isset($branches[$branchId]["branchFullscreen"]) && $branches[$branchId]["branchFullscreen"] == true) {
+				$tileSize = "100%";
+			} else if (isset($branches[$branchId]["branchTileSize"])) {
+				$tileSize = $branches[$branchId]["branchTileSize"] . "px";
+			}
+
+			// get background color
+			if (isset($branches[$branchId]["branchTileSize"])) {
+				$backgroundColor = $branches[$branchId]["branchBackground"];
+			} else {
+				$backgroundColor = "#000000";
+			}
+
+			// add styling to main#branch-container
+			$branchStyle .= "#branch-container {
+				flex-direction: $branchOrientation;
+				background: $backgroundColor;
+			}";
+
+			// add general styling to tiles
+			$branchStyle .= ".tile {
+				$tileSizeDimention: $tileSize;
+			}";
 			
 			break; 
 		}
