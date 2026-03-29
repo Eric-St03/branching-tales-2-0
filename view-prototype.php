@@ -19,7 +19,7 @@
 		if (preg_match('/^[0-9]+$/', $rawBranchId)) {
 			$branchId = $rawBranchId;
 		} else {
-			$branchId = 8;
+			$branchId = 1;
 		}
 		
 	?>
@@ -47,19 +47,37 @@
 			container.innerHTML = '<div>Loading…</div>';
 
 			try {
-				const res = await fetch('functions/fun-assemble-branch.php', {
-					method: 'POST',
-					headers: {'Content-Type': 'application/json'},
-					body: JSON.stringify({ storyId: storyId, branchId: branchId }),
-					signal: controller.signal
-				});
-				if (!res.ok) throw new Error('Network error');
-				const html = await res.text();
+				const [branchRes, styleRes] = await Promise.all([
+					fetch('functions/fun-assemble-branch.php', {
+						method: 'POST',
+						headers: {'Content-Type': 'application/json'},
+						body: JSON.stringify({ storyId: storyId, branchId: branchId }),
+						signal: controller.signal
+					}),
+					fetch('functions/fun-style-branch.php', {
+						method: 'POST',
+						headers: {'Content-Type': 'application/json'},
+						body: JSON.stringify({ storyId: storyId, branchId: branchId }),
+						signal: controller.signal
+					})
+				]);
+
+				if (!branchRes.ok || !styleRes.ok) throw new Error('Network error');
+
+				const html = await branchRes.text();
+				const styles = await styleRes.text();
+
+				// Remove old branch styles and insert new ones
+				document.querySelectorAll('[id^="branch-styles-"]').forEach(el => el.remove());
+				const styleEl = document.createElement('style');
+				styleEl.textContent = styles;
+				styleEl.id = 'branch-styles-' + branchId;
+				document.head.appendChild(styleEl);
+
+				// Insert branch HTML
 				container.innerHTML = html;
 				
-				// Initialize animations AFTER HTML is inserted
 				initInsertedLotties(container);
-				
 				if (typeof initBranch === 'function') initBranch(container);
 			} catch (err) {
 				if (err.name !== 'AbortError') container.innerHTML = '<div style="color:red">Load failed</div>';
