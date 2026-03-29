@@ -7,29 +7,27 @@ $input = json_decode(file_get_contents('php://input'), true);
 $storyId = isset($input['storyId']) ? $input['storyId'] : '';
 $branchId = isset($input['branchId']) ? $input['branchId'] : '';
 
-// get the story data from the json file
 include_once "../functions/fun-get-story-data.php";
+include_once "../functions/fun-display-tile.php";
 
+// get the story data from the json file
 $storyData = getStoryData($storyId);
 
 if ($storyData) {
-	
+
 	$branchContent = "";
 	
 	// get the tiles of the current branch
 	foreach ($storyData['branches'] as $branches) {
 		if (isset($branches[$branchId])) {
 			$tiles = $branches[$branchId]['tiles'];
+			$branchOrientation = $branches[$branchId]["branchOrientation"];
 			
 
 			foreach ($tiles as $tileWrapper) {
 				foreach ($tileWrapper as $tileId => $tile) {
 					
-					$branchContent .= "<div class='tile'>";
-						// test if tiles get found
-						$branchContent .= "<p>" . $tile["tileName"] . "</p>";
-
-					$branchContent .= "</div>";
+					$branchContent .= displayTile($tile, $tileId, $storyId, $branchOrientation);
 				}
 			}
 			
