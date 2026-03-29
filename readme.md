@@ -58,7 +58,8 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 									"width": (int),
 									"height": (int),
 									"left": (int),
-									"top": (int)
+									"top": (int),
+									"playmode": "(objectType: animation only) autoplay | visible | click"
 								},
 							]
 							"links": [
