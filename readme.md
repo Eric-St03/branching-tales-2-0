@@ -106,6 +106,13 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 6. Erstellen eines Demo-Comics
 
 
+## Abhängigkeiten
+
+- [Bodymovin Plugin](cdnjs.com/libraries/bodymovin)
+- [zero-md](https://zerodevx.github.io/zero-md/)
+- jquery (Remove if not required anymore)
+
+
 ## Project notes
 
 - When iterating through comic_data, add a inherated tag for the branch elements. 
