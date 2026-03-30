@@ -21,13 +21,12 @@ if ($storyData) {
 	foreach ($storyData['branches'] as $branches) {
 		if (isset($branches[$branchId])) {
 			$tiles = $branches[$branchId]['tiles'];
-			$branchOrientation = $branches[$branchId]["branchOrientation"];
 			
 
 			foreach ($tiles as $tileWrapper) {
 				foreach ($tileWrapper as $tileId => $tile) {
 					
-					$branchContent .= displayTile($tile, $tileId, $storyId, $branchOrientation);
+					$branchContent .= displayTile($tile, $tileId, $storyId, $branches[$branchId]);
 				}
 			}
 			

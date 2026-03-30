@@ -9,6 +9,7 @@ $branchId = isset($input['branchId']) ? $input['branchId'] : '';
 
 include_once "../functions/fun-get-story-data.php";
 include_once "../functions/fun-display-tile.php";
+include_once "../functions/fun-get-story-styles.php";
 
 // get the story data from the json file
 $storyData = getStoryData($storyId);
@@ -22,27 +23,15 @@ if ($storyData) {
 		if (isset($branches[$branchId])) {
 			
 			// get branch orientation
-			if (isset($branches[$branchId]["branchOrientation"]) && $branches[$branchId]["branchOrientation"] == "horizontal") {
-				$branchOrientation = "row";
-				$tileSizeDimention = "height";
-			} else {
-				$branchOrientation = "column";
-				$tileSizeDimention = "width";
-			}
+			$branchOrientation = getBranchOrientation($branches[$branchId]);
+			$tileSizeDimention = getTileSizeDimention($branches[$branchId]);
+			$horizontalObjectSizing = getHorizontalObjectSizing($branches[$branchId]);
 
 			// get branch width or height for tiles
-			if (isset($branches[$branchId]["branchFullscreen"]) && $branches[$branchId]["branchFullscreen"] == true) {
-				$tileSize = "100%";
-			} else if (isset($branches[$branchId]["branchTileSize"])) {
-				$tileSize = $branches[$branchId]["branchTileSize"] . "px";
-			}
+			$tileSize = getTileSize($branches[$branchId]);
 
 			// get background color
-			if (isset($branches[$branchId]["branchTileSize"])) {
-				$backgroundColor = $branches[$branchId]["branchBackground"];
-			} else {
-				$backgroundColor = "#000000";
-			}
+			$backgroundColor = getBranchBackground($branches[$branchId]);
 
 			// add styling to main#branch-container
 			$branchStyle .= "#branch-container {
@@ -54,6 +43,12 @@ if ($storyData) {
 			$branchStyle .= ".tile {
 				$tileSizeDimention: $tileSize;
 			}";
+			
+			// add object sizing when horizontal
+			$branchStyle .= ".object {
+				$horizontalObjectSizing
+			}";
+			
 			
 			break; 
 		}
