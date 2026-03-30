@@ -1,9 +1,11 @@
 <?php
 
-function displayTile($tile, $tileId, $storyId, $branchOrientation) {
+include_once "../functions/fun-get-story-styles.php";
+
+function displayTile($tile, $tileId, $storyId, $branch) {
 
 	$fullscreenDirection = "width";
-	if ($branchOrientation == "horizontally") {
+	if (isset($branch["branchOrientation"]) && $branch["branchOrientation"] == "horizontal") {
 		$fullscreenDirection = "height";
 	}
 
@@ -14,13 +16,13 @@ function displayTile($tile, $tileId, $storyId, $branchOrientation) {
 
 	$tileContent = "<div class='tile' $tileSize>";
 
-	$tileContent .= displayObjects($tile, $tileId, $storyId);
+	$tileContent .= displayObjects($tile, $tileId, $storyId, $branch);
 
 	$tileContent .= "</div>";
 	return $tileContent;
 }
 
-function displayObjects($tile, $tileId, $storyId) {
+function displayObjects($tile, $tileId, $storyId, $branch) {
 	$tileObjects = "";
 	foreach ($tile["objects"] as $object) {
 
@@ -55,7 +57,7 @@ function displayObjects($tile, $tileId, $storyId) {
 			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectStyle, $object);
 		}
 		if ($object["objectType"] == "text") {
-			$tileObjects .= displayTextObject($objectPath, $objectId, $objectStyle);
+			$tileObjects .= displayTextObject($objectPath, $objectId, $objectStyle, $branch);
 		}
 	}
 	return $tileObjects;
@@ -73,7 +75,43 @@ function displayAnimationObject($objectPath, $objectId, $objectStyle, $object) {
     return $objectContent;
 }
 
-function displayTextObject($objectPath, $objectId, $objectStyle) {
-	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' $objectStyle></zero-md>\n";
+function displayTextObject($objectPath, $objectId, $objectStyle, $branch) {
+
+	$backgroundColor = getBranchBackground($branch);
+
+	$colorContrast = pickContrastColor($backgroundColor);
+	$foregroundColor = $colorContrast["foreground"];
+
+	$stylesheets = "<link rel='stylesheet' href='css/markdown.css'>";
+	if ($colorContrast["backgroundType"] == "dark") {
+		$stylesheets .= "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github-dark.min.css'>";
+		$stylesheets .= "<link rel='stylesheet' href='css/markdown-dark.css'>";
+	} else {
+		$stylesheets .= "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css'>";
+		$stylesheets .= "<link rel='stylesheet' href='css/markdown-light.css'>";
+	}
+
+	$tileSize = getTileSize($branch);
+
+
+	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' $objectStyle>
+						<template>
+						    
+						    
+							$stylesheets
+							<style>
+								.markdown-body {
+									--bgColor-default: $backgroundColor;
+									--fgColor-default: $foregroundColor;
+								}
+
+								.markdown-body pre,
+								.markdown-body code,
+								.markdown-body pre > code {
+									max-width: $tileSize;
+								}
+							</style>
+						</template>
+					</zero-md>\n";
 	return $objectContent;
 }

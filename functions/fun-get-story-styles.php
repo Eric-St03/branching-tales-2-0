@@ -49,3 +49,13 @@ function getBranchBackground($branch) {
 }
 
 
+function pickContrastColor(string $hex): array {
+    $h = ltrim($hex, '#');
+    if (strlen($h) === 3) $h = preg_replace('/./', '$0$0', $h);
+    $r = hexdec(substr($h,0,2)); $g = hexdec(substr($h,2,2)); $b = hexdec(substr($h,4,2));
+    $f = fn($c)=>($c/=255)<=0.03928? $c/12.92 : pow((($c+0.055)/1.055),2.4);
+    $L = 0.2126*$f($r)+0.7152*$f($g)+0.0722*$f($b);
+    $cW = (1+0.05)/($L+0.05); $cB = ($L+0.05)/(0+0.05);
+    $fg = $cW >= $cB ? '#ffffff' : '#000000';
+    return ['foreground'=>$fg, 'backgroundType'=>($L>0.5?'light':'dark'), 'contrast'=>round(max($cW,$cB),2)];
+}

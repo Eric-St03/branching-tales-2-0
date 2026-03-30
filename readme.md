@@ -111,6 +111,8 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 - [Bodymovin Plugin](cdnjs.com/libraries/bodymovin)
 - [zero-md](https://zerodevx.github.io/zero-md/)
 - jquery (Remove if not required anymore)
+- [Github Markdown CSS](https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.css)
+- [Highlightjs Github theme](https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css)
 
 
 ## Project notes

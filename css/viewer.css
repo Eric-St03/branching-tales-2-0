@@ -16,10 +16,13 @@ main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	overflow-x: scroll;
+  	overflow-y: hidden;
 }
 
 .tile {
 	display: grid;
+	max-width: 100vw;
 }
 .object {
 	grid-area: 1 / 1;
