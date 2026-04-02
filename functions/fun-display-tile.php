@@ -33,17 +33,15 @@ function displayObjects($tile, $tileId, $storyId, $branch) {
 		
 		if ($object["tileFullscreen"] == true) {
 			$width = "100%";
-			$height = "100%";
 			$left = "0";
 			$top = "0";
 		} else {
 			$width = $object["width"] . "%";
-			$height = $object["height"] . "%";
 			$left = $object["left"] . "%";
 			$top = $object["top"] . "%";
 		}
 
-		$objectStyle = "width: $width; height: $height; left: $left; top: $top; z-index: $objectIndex;";
+		$objectStyle = "width: $width; height: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;";
 
 		$tileSize = "";
 		if ($tile["tileFullscreen"] == true) {
