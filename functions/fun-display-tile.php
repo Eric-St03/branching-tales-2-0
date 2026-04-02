@@ -43,7 +43,7 @@ function displayObjects($tile, $tileId, $storyId, $branch) {
 			$top = $object["top"] . "%";
 		}
 
-		$objectStyle = "style='width: $width; height: $height; left: $left; top: $top; z-index: $objectIndex;'";
+		$objectStyle = "width: $width; height: $height; left: $left; top: $top; z-index: $objectIndex;";
 
 		$tileSize = "";
 		if ($tile["tileFullscreen"] == true) {
@@ -64,13 +64,14 @@ function displayObjects($tile, $tileId, $storyId, $branch) {
 }
 
 function displayImageObject($objectPath, $objectId, $objectStyle) {
-	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' $objectStyle>\n";
+	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' style='$objectStyle'>\n";
 	return $objectContent;
 }
+
 function displayAnimationObject($objectPath, $objectId, $objectStyle, $object) {
     $playmode = $object['playmode'];
 
-    $objectContent  = "<div id='$objectId' class='object animation' $objectStyle "
+    $objectContent  = "<div id='$objectId' class='object animation' style='$objectStyle' "
                     . "data-animation-path='$objectPath' data-animation-playmode='$playmode'></div>\n";
     return $objectContent;
 }
@@ -93,8 +94,9 @@ function displayTextObject($objectPath, $objectId, $objectStyle, $branch) {
 
 	$tileSize = getTileSize($branch);
 
+	$objectStyle .= "max-width:$tileSize;";
 
-	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' $objectStyle>
+	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' style='$objectStyle'>
 						<template>
 						    
 						    
