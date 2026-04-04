@@ -41,45 +41,43 @@ function displayObjects($tile, $tileId, $storyId, $branch) {
 			$top = $object["top"] . "%";
 		}
 
-		$objectStyle = "width: $width; height: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;";
-
-		$tileSize = "";
-		if ($tile["tileFullscreen"] == true) {
-			$tileSize = "style='$fullscreenDirection: 100%;'";
+		$style = "";
+		if (isset($object["style"])) {
+			$style = $object["style"];
 		}
+
+		$objectPosition = "width: $width; height: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
 
 		if ($object["objectType"] == "image") {
-			$tileObjects .= displayImageObject($objectPath, $objectId, $objectStyle);
+			$tileObjects .= displayImageObject($objectPath, $objectId, $objectPosition);
 		}
 		if ($object["objectType"] == "animation") {
-			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectStyle, $object);
+			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectPosition, $object);
 		}
 		if ($object["objectType"] == "text") {
-			$tileObjects .= displayTextObject($objectPath, $objectId, $objectStyle, $branch);
+			$tileObjects .= displayTextObject($objectPath, $objectId, $objectPosition, $object, $branch);
 		}
 	}
 	return $tileObjects;
 }
 
-function displayImageObject($objectPath, $objectId, $objectStyle) {
-	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' style='$objectStyle'>\n";
+function displayImageObject($objectPath, $objectId, $objectPosition) {
+	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' style='$objectPosition'>\n";
 	return $objectContent;
 }
 
-function displayAnimationObject($objectPath, $objectId, $objectStyle, $object) {
+function displayAnimationObject($objectPath, $objectId, $objectPosition, $object) {
     $playmode = $object['playmode'];
 
-    $objectContent  = "<div id='$objectId' class='object animation' style='$objectStyle' "
+    $objectContent  = "<div id='$objectId' class='object animation' style='$objectPosition' "
                     . "data-animation-path='$objectPath' data-animation-playmode='$playmode'></div>\n";
     return $objectContent;
 }
 
-function displayTextObject($objectPath, $objectId, $objectStyle, $branch) {
+function displayTextObject($objectPath, $objectId, $objectPosition, $object, $branch) {
 
-	$backgroundColor = getBranchBackground($branch);
-
-	$colorContrast = pickContrastColor($backgroundColor);
-	$foregroundColor = $colorContrast["foreground"];
+	$colorContrast = pickContrastColor(getBranchBackground($branch));
+	$defultForegroundColor = $colorContrast["foreground"];
 
 	$stylesheets = "<link rel='stylesheet' href='css/markdown.css'>";
 	if ($colorContrast["backgroundType"] == "dark") {
@@ -92,17 +90,21 @@ function displayTextObject($objectPath, $objectId, $objectStyle, $branch) {
 
 	$tileSize = getTileSize($branch);
 
-	$objectStyle .= "max-width:$tileSize;";
+	// add custom stylings
+	$style = "";
+	if (isset($object['style'])) {
+		$style = str_replace(';', ' !important;', $object['style']);
+	}
 
-	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' style='$objectStyle'>
+	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' style='$objectPosition'>
 						<template>
 						    
 						    
 							$stylesheets
 							<style>
 								.markdown-body {
-									--bgColor-default: $backgroundColor;
-									--fgColor-default: $foregroundColor;
+									--bgColor-default: transparent;
+									--fgColor-default: $defultForegroundColor;
 								}
 
 								.markdown-body pre,
@@ -110,6 +112,8 @@ function displayTextObject($objectPath, $objectId, $objectStyle, $branch) {
 								.markdown-body pre > code {
 									max-width: $tileSize;
 								}
+								
+								$style
 							</style>
 						</template>
 					</zero-md>\n";

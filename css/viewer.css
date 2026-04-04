@@ -27,3 +27,8 @@ main {
 .object {
 	grid-area: 1 / 1;
 }
+
+.object.animation svg {
+	display: block;
+	height: auto !important;
+}
