@@ -47,18 +47,20 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 					{
 						"1": {
 							"tileName": "(str) first file name or custom name",
-							"tileDirection": "regular | sideways",
-							"tileType": "canvas | text | space",
+							"tileType": "canvas | text | blank",
+							"tileContainer": "branch | viewport",
+							"tileSize": (int) | "auto",
 							"objects": [
 								{
 									"objectName": "(str) file name",
 									"objectType": "image | animation | video",
 									"objectIndex": (int),
 									"tileFullscreen": true | false,
-									"width": (int),
-									"height": (int),
+									"size": (int),
 									"left": (int),
 									"top": (int),
+									"coreObject": true | false;
+									"style": "(objectType: text mainly) css style code",
 									"playmode": "(objectType: animation only) autoplay | visible | click"
 								},
 							]

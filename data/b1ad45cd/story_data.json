@@ -18,16 +18,16 @@
 					{
 						"1": {
 							"tileName": "01-home-top-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "01-home-top-section.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0
 								},
@@ -36,8 +36,7 @@
 									"objectType": "animation",
 									"objectIndex": 2,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"playmode": "visible"
@@ -47,8 +46,7 @@
 									"objectType": "text",
 									"objectIndex": 3,
 									"tileFullscreen": false,
-									"width": 80,
-									"height": 20,
+									"size": 80,
 									"left": 10,
 									"top": 30,
 									"style": "h1 {text-align: center; font-size: min(5vw,3em); font-weight: 700;}"
@@ -60,16 +58,16 @@
 					{
 						"2": {
 							"tileName": "02-home-middle-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "02-home-middle-section.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0
 								},
@@ -78,8 +76,7 @@
 									"objectType": "image",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 25,
-									"height": 25,
+									"size": 25,
 									"left": 10,
 									"top": 10
 								},
@@ -88,8 +85,7 @@
 									"objectType": "animation",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 25,
-									"height": 25,
+									"size": 25,
 									"left": 33,
 									"top": 45,
 									"playmode": "visible"
@@ -99,8 +95,7 @@
 									"objectType": "image",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 25,
-									"height": 25,
+									"size": 25,
 									"left": 60,
 									"top": 80
 								}
@@ -111,16 +106,16 @@
 					{
 						"3": {
 							"tileName": "03-home-bottom-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "03-home-bottom-section.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0
 								}
@@ -165,16 +160,16 @@
 					{
 						"1": {
 							"tileName": "01-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": true,
+							"tileType": "canvas",
+							"tileContainer": "viewport",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "01-text-article-header-image.svg",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": "max-height: 95vh; min-height: 50vh; width: 100vw; object-fit: cover;"
@@ -184,8 +179,7 @@
 									"objectType": "text",
 									"objectIndex": 2,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": ".markdown-body {display: flex; align-items: end; height: 100%; max-height:90vh;padding-bottom: 40px;background: #00000060} h1 {margin: 0 auto; max-width: 920px;font-family: Georgia; color: white;}"
@@ -197,16 +191,16 @@
 					{
 						"2": {
 							"tileName": "02-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "text",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "02-text-article.md",
 									"objectType": "text",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": ".markdown-body {margin: 40px 0 40px; font-family: Georgia;}"
@@ -218,16 +212,16 @@
 					{
 						"3": {
 							"tileName": "03-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "text",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [								
 								{
 									"objectName": "03-text-article.md",
 									"objectType": "text",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 65,
-									"height": 100,
+									"size": 65,
 									"left": 35,
 									"top": 0,
 									"style": ".markdown-body {margin: 20px 0; font-family: Georgia;}"
@@ -237,8 +231,7 @@
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": false,
-									"width": 50,
-									"height": 100,
+									"size": 50,
 									"left": 0,
 									"top": 0
 								}
@@ -250,16 +243,16 @@
 					{
 						"4": {
 							"tileName": "04-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "text",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "04-text-article.md",
 									"objectType": "text",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": ".markdown-body {margin: 40px 0; font-family: Georgia;} table {margin: 20px auto;}"
@@ -272,16 +265,16 @@
 					{
 						"5": {
 							"tileName": "05-text-article-image",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "05-text-article-image.svg",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": false,
-									"width": 80,
-									"height": 100,
+									"size": 80,
 									"left": 10,
 									"top": 0
 								}
@@ -293,16 +286,16 @@
 					{
 						"6": {
 							"tileName": "06-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "text",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "06-text-article.md",
 									"objectType": "text",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": ".markdown-body {margin: 40px 0; font-family: Georgia;}"
@@ -315,16 +308,16 @@
 					{
 						"7": {
 							"tileName": "07-text-article-link",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "07-text-article-link.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0,
 									"style": "max-width: 600px;margin: 0 auto 80px"
@@ -348,16 +341,16 @@
 					{
 						"1": {
 							"tileName": "01-multimedia-left",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "01-multimedia-left.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0
 								}
@@ -368,16 +361,16 @@
 					{
 						"2": {
 							"tileName": "02-multimedia-middle",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "blank",
+							"tileContainer": "branch",
+							"tileSize": 1440,
 							"objects": [
 								{
 									"objectName": "02-home-middle-section-girl-left.png",
 									"objectType": "image",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 30,
-									"height": 10,
+									"size": 100,
 									"left": 10,
 									"top": 10
 								},
@@ -386,8 +379,7 @@
 									"objectType": "animation",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 30,
-									"height": 10,
+									"size": 30,
 									"left": 33,
 									"top": 45,
 									"playmode": "visible"
@@ -397,8 +389,7 @@
 									"objectType": "image",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"width": 30,
-									"height": 10,
+									"size": 30,
 									"left": 60,
 									"top": 80
 								}
@@ -409,16 +400,16 @@
 					{
 						"3": {
 							"tileName": "03-text-article",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
+							"tileType": "canvas",
+							"tileContainer": "branch",
+							"tileSize": "auto",
 							"objects": [
 								{
 									"objectName": "03-multimedia-right.webp",
 									"objectType": "image",
 									"objectIndex": 1,
 									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
+									"size": 100,
 									"left": 0,
 									"top": 0
 								}
