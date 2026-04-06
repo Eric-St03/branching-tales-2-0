@@ -21,6 +21,7 @@ main {
 
 .tile {
 	display: grid;
+	position: relative;
 }
 .object {
 	grid-area: 1 / 1;
@@ -35,4 +36,14 @@ main {
 }
 .row-animation svg {
 	width: auto !important;
+}
+
+.link {
+	position: absolute;
+	opacity: 0;
+}
+
+.branch-button {
+	opacity: 0;
+	cursor: pointer;
 }

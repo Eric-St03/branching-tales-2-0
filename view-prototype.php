@@ -43,6 +43,9 @@
 		let controller = null;
 
 		async function loadBranch(storyId, branchId) {
+			
+
+			console.log("Ja da läuft eu eppis");
 			if (controller) controller.abort();
 			controller = new AbortController();
 
@@ -138,6 +141,29 @@
 
             observer.observe(container);
         }
+
+
+		// load new branch after button click
+		document.addEventListener('click', e => {
+			const link = e.target.closest('.link[data-branch]');
+			if (!link) return;
+
+			const branchId = link.dataset.branch;
+
+			// Update URL without reload
+			const url = new URL(window.location);
+			url.searchParams.set('branch', branchId);
+			history.pushState({ branchId }, '', url);
+
+			// Load the new branch
+			loadBranch("<?= $storyId ?>", branchId);
+		});
+
+		// Handle browser back/forward
+		window.addEventListener('popstate', e => {
+			const branchId = e.state?.branchId ?? new URL(window.location).searchParams.get('branch');
+			if (branchId) loadBranch("<?= $storyId ?>", branchId);
+		});
 
         function setupClick(animation) {
             var container = animation.wrapper; // bodymovin’s root element

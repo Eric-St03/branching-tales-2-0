@@ -59,7 +59,7 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 									"size": (int),
 									"left": (int),
 									"top": (int),
-									"coreObject": true | false;
+									"coreObject": true | false,
 									"style": "(objectType: text mainly) css style code",
 									"playmode": "(objectType: animation only) autoplay | visible | click"
 								},
@@ -68,6 +68,7 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 								{
 									"linkType": "(str) url | tel | mailto | branch",
 									"linkContent": "(str) full url | tel-nr | e-mail | branch-nr",
+									"linkText": "(str) alt text for link",
 									"linkIndex": (int),
 									"linkTarget": "_self | _blank ",
 									"tileFullscreen": true | false,

@@ -122,26 +122,28 @@
 							],
 							"links": [
 								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-b1ad45cd&branch=2",
+									"linkType": "branch",
+									"linkContent": "3",
+									"linkText": "Multi Media",
 									"linkIndex": 1,
 									"linkTarget": "_self",
 									"tileFullscreen": false,
-									"width": 21,
-									"height": 21,
-									"left": 16,
-									"top": 63
+									"width": 26,
+									"height": 18,
+									"left": 12,
+									"top": 52
 								},
 								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-b1ad45cd&branch=3",
+									"linkType": "branch",
+									"linkContent": "2",
+									"linkText": "Text Article",
 									"linkIndex": 2,
 									"linkTarget": "_self",
 									"tileFullscreen": false,
-									"width": 22,
-									"height": 21,
+									"width": 25,
+									"height": 18,
 									"left": 63,
-									"top": 63
+									"top": 52
 								}
 							]
 						}
@@ -324,6 +326,18 @@
 								}
 							],
 							"links": [
+								{
+									"linkType": "branch",
+									"linkContent": "1",
+									"linkText": "Back",
+									"linkIndex": 1,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 24,
+									"height": 41,
+									"left": 38,
+									"top": 13
+								}
 							]
 						}
 					}
@@ -415,6 +429,42 @@
 								}
 							],
 							"links": [
+								{
+									"linkType": "url",
+									"linkContent": "https://estuder.ch",
+									"linkText": "estuder.ch",
+									"linkIndex": 1,
+									"linkTarget": "_blank",
+									"tileFullscreen": false,
+									"width": 26,
+									"height": 18,
+									"left": 37,
+									"top": 18
+								},
+								{
+									"linkType": "branch",
+									"linkContent": "1",
+									"linkText": "Home",
+									"linkIndex": 2,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 26,
+									"height": 18,
+									"left": 12,
+									"top": 52
+								},
+								{
+									"linkType": "branch",
+									"linkContent": "2",
+									"linkText": "Text Article",
+									"linkIndex": 3,
+									"linkTarget": "_self",
+									"tileFullscreen": false,
+									"width": 26,
+									"height": 18,
+									"left": 62,
+									"top": 52
+								}
 							]
 						}
 					}
