@@ -4,25 +4,38 @@ include_once "../functions/fun-get-story-styles.php";
 
 function displayTile($tile, $tileId, $storyId, $branch) {
 
-	$fullscreenDirection = "width";
+	/* $fullscreenDirection = "width";
 	if (isset($branch["branchOrientation"]) && $branch["branchOrientation"] == "horizontal") {
 		$fullscreenDirection = "height";
+	} */
+
+	// determine which branch orientation and when to use width or height
+	$lenghtWidth = getWidthDimention($branch, "lenghtwise");
+	$crossWidth = getWidthDimention($branch, "crosswise");
+
+	$tileContainerStyle = "style='";
+	if ($tile["tileContainer"] == "viewport") {
+		$tileContainerStyle .= "$crossWidth: 100%;'";
 	}
-
-	$tileSize = "";
-	if ($tile["tileFullscreen"] == true) {
-		$tileSize = "style='$fullscreenDirection: 100%;'";
+	if (isset($tile["tileType"]) && $tile["tileType"] == "blank") {
+		if (isset($tile["tileAspectRatio"])) {
+			$tileSize = $tile["tileAspectRatio"];
+			$tileContainerStyle .= "aspect-ratio: $tileSize;";
+		}
 	}
+	$tileContainerStyle .= "'";
 
-	$tileContent = "<div class='tile' $tileSize>";
+	$tileContent = "<div class='tile' $tileContainerStyle>";
 
-	$tileContent .= displayObjects($tile, $tileId, $storyId, $branch);
+	$tileContent .= displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch);
 
 	$tileContent .= "</div>";
 	return $tileContent;
 }
 
-function displayObjects($tile, $tileId, $storyId, $branch) {
+function displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch) {
+	$unit = getWidthDimentionUnit($branch);
+
 	$tileObjects = "";
 	foreach ($tile["objects"] as $object) {
 
@@ -30,29 +43,33 @@ function displayObjects($tile, $tileId, $storyId, $branch) {
 		$objectPath = "data/$storyId/$objectName";
 		$objectIndex = $object["objectIndex"];
 		$objectId = "object_" . $tileId .  "_" . $objectIndex;
-		
-		if ($object["tileFullscreen"] == true) {
-			$width = "100%";
+
+
+		// determine cross wise width
+		if ($object["tileFullscreen"] == true) { // add || coreObject true if nessesary
+			$objectSize = "100$unit";
 			$left = "0";
 			$top = "0";
 		} else {
-			$width = $object["width"] . "%";
-			$left = $object["left"] . "%";
-			$top = $object["top"] . "%";
+			$objectSize = $object["size"] . $unit;
+			$left = $object["left"] . $unit;
+			$top = $object["top"] . $unit;
 		}
+
+		
 
 		$style = "";
 		if (isset($object["style"])) {
 			$style = $object["style"];
 		}
 
-		$objectPosition = "width: $width; height: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
+		$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
 
 		if ($object["objectType"] == "image") {
 			$tileObjects .= displayImageObject($objectPath, $objectId, $objectPosition);
 		}
 		if ($object["objectType"] == "animation") {
-			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectPosition, $object);
+			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch);
 		}
 		if ($object["objectType"] == "text") {
 			$tileObjects .= displayTextObject($objectPath, $objectId, $objectPosition, $object, $branch);
@@ -66,10 +83,11 @@ function displayImageObject($objectPath, $objectId, $objectPosition) {
 	return $objectContent;
 }
 
-function displayAnimationObject($objectPath, $objectId, $objectPosition, $object) {
+function displayAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch) {
     $playmode = $object['playmode'];
+	$orientationClass = getBranchOrientation($branch) . "-animation";
 
-    $objectContent  = "<div id='$objectId' class='object animation' style='$objectPosition' "
+    $objectContent  = "<div id='$objectId' class='object animation $orientationClass' style='$objectPosition' "
                     . "data-animation-path='$objectPath' data-animation-playmode='$playmode'></div>\n";
     return $objectContent;
 }
@@ -88,7 +106,7 @@ function displayTextObject($objectPath, $objectId, $objectPosition, $object, $br
 		$stylesheets .= "<link rel='stylesheet' href='css/markdown-light.css'>";
 	}
 
-	$tileSize = getTileSize($branch);
+	$branchTileSize = getBranchTileSize($branch);
 
 	// add custom stylings
 	$style = "";
@@ -110,7 +128,7 @@ function displayTextObject($objectPath, $objectId, $objectPosition, $object, $br
 								.markdown-body pre,
 								.markdown-body code,
 								.markdown-body pre > code {
-									max-width: $tileSize;
+									max-width: $branchTileSize;
 								}
 								
 								$style

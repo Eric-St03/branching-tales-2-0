@@ -24,11 +24,11 @@ if ($storyData) {
 			
 			// get branch orientation
 			$branchOrientation = getBranchOrientation($branches[$branchId]);
-			$tileSizeDimention = getTileSizeDimention($branches[$branchId]);
+			$crossWidth = getWidthDimention($branches[$branchId], "crosswise");
 			$horizontalObjectSizing = getHorizontalObjectSizing($branches[$branchId]);
 
-			// get branch width or height for tiles
-			$tileSize = getTileSize($branches[$branchId]);
+			// get branch crossWidth for tiles
+			$branchTileSize = getBranchTileSize($branches[$branchId]);
 
 			// get background color
 			$backgroundColor = getBranchBackground($branches[$branchId]);
@@ -39,9 +39,10 @@ if ($storyData) {
 				background: $backgroundColor;
 			}";
 
-			// add general styling to tiles
+			// add general styling/crosswidth to tiles
 			$branchStyle .= ".tile {
-				$tileSizeDimention: $tileSize;
+				$crossWidth: $branchTileSize;
+				$horizontalObjectSizing
 			}";
 			
 			// add object sizing when horizontal

@@ -18,9 +18,9 @@
 					{
 						"1": {
 							"tileName": "01-home-top-section",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "01-home-top-section.webp",
@@ -58,9 +58,9 @@
 					{
 						"2": {
 							"tileName": "02-home-middle-section",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "02-home-middle-section.webp",
@@ -106,9 +106,9 @@
 					{
 						"3": {
 							"tileName": "03-home-bottom-section",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "03-home-bottom-section.webp",
@@ -160,9 +160,9 @@
 					{
 						"1": {
 							"tileName": "01-text-article",
-							"tileType": "canvas",
 							"tileContainer": "viewport",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "01-text-article-header-image.svg",
@@ -191,9 +191,9 @@
 					{
 						"2": {
 							"tileName": "02-text-article",
-							"tileType": "text",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "text",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "02-text-article.md",
@@ -212,9 +212,9 @@
 					{
 						"3": {
 							"tileName": "03-text-article",
-							"tileType": "text",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "text",
+							"tileAspectRatio": "auto",
 							"objects": [								
 								{
 									"objectName": "03-text-article.md",
@@ -243,9 +243,9 @@
 					{
 						"4": {
 							"tileName": "04-text-article",
-							"tileType": "text",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "text",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "04-text-article.md",
@@ -265,9 +265,9 @@
 					{
 						"5": {
 							"tileName": "05-text-article-image",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "05-text-article-image.svg",
@@ -286,9 +286,9 @@
 					{
 						"6": {
 							"tileName": "06-text-article",
-							"tileType": "text",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "text",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "06-text-article.md",
@@ -310,7 +310,7 @@
 							"tileName": "07-text-article-link",
 							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "07-text-article-link.webp",
@@ -333,17 +333,17 @@
 		{
 			"3": {
 				"branchName": "multimedia-in-storys",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
+				"branchOrientation": "horizontal",
+				"branchFullscreen": true,
 				"branchTileSize": 960,
 				"branchBackground": "#ffffff",
 				"tiles": [
 					{
 						"1": {
 							"tileName": "01-multimedia-left",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "01-multimedia-left.webp",
@@ -361,16 +361,16 @@
 					{
 						"2": {
 							"tileName": "02-multimedia-middle",
-							"tileType": "blank",
 							"tileContainer": "branch",
-							"tileSize": 1440,
+							"tileType": "blank",
+							"tileAspectRatio": "1.5 / 1",
 							"objects": [
 								{
 									"objectName": "02-home-middle-section-girl-left.png",
 									"objectType": "image",
 									"objectIndex": 2,
 									"tileFullscreen": false,
-									"size": 100,
+									"size": 30,
 									"left": 10,
 									"top": 10
 								},
@@ -400,9 +400,9 @@
 					{
 						"3": {
 							"tileName": "03-text-article",
-							"tileType": "canvas",
 							"tileContainer": "branch",
-							"tileSize": "auto",
+							"tileType": "canvas",
+							"tileAspectRatio": "auto",
 							"objects": [
 								{
 									"objectName": "03-multimedia-right.webp",

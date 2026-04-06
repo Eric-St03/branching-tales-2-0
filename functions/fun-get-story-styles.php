@@ -10,13 +10,65 @@ function getBranchOrientation($branch) {
 	return $branchOrientation;
 }
 
-function getTileSizeDimention($branch) {
+/* function getTileSizeDimention($branch) {
 	if (getBranchOrientation($branch) == "row") {
 		$tileSizeDimention = "height";
 	} else {
 		$tileSizeDimention = "width";
 	}
 	return $tileSizeDimention;
+} 
+	
+
+
+
+			$branchOrientation = getBranchOrientation($branches[$branchId]);
+			$tileSizeDimention = getTileSizeDimention($branches[$branchId]);
+			$horizontalObjectSizing = getHorizontalObjectSizing($branches[$branchId]);
+			
+			
+			
+			
+			*/
+
+function getWidthDimention($branch, $direction) {
+	if (getBranchOrientation($branch) == "row") {
+		if ($direction == "lenghtwise") {
+			$widthDimention = "width";
+		} else if ($direction == "crosswise") {
+			$widthDimention = "height";
+		}
+	} else {
+		if ($direction == "lenghtwise") {
+			$widthDimention = "height";
+		} else if ($direction == "crosswise") {
+			$widthDimention = "width";
+		}
+	}
+	return $widthDimention;
+}
+
+function getWidthDimentionUnit($branch) {
+	if (getBranchOrientation($branch) == "row") {
+		$unit = "vh";
+	} else {
+		$unit = "%";
+	}
+	return $unit;
+}
+
+// get branch crosswidth
+function getBranchTileSize($branch) {
+	if (getBranchOrientation($branch) == "row") {
+		$tileSize = "100vh;";
+	} else {
+		if (isset($branch["branchFullscreen"]) && $branch["branchFullscreen"] == true) {
+			$tileSize = "100%";
+		} else if (isset($branch["branchTileSize"])) {
+			$tileSize = $branch["branchTileSize"] . "px";
+		}
+	}
+	return $tileSize;
 }
 
 function getHorizontalObjectSizing($branch) {
@@ -26,16 +78,6 @@ function getHorizontalObjectSizing($branch) {
 		$horizontalObjectSizing = "";
 	}
 	return $horizontalObjectSizing;
-}
-
-// get branch width or height for tiles
-function getTileSize($branch) {
-	if (isset($branch["branchFullscreen"]) && $branch["branchFullscreen"] == true) {
-		$tileSize = "100%";
-	} else if (isset($branch["branchTileSize"])) {
-		$tileSize = $branch["branchTileSize"] . "px";
-	}
-	return $tileSize;
 }
 
 // get background color
