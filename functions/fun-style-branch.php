@@ -40,8 +40,12 @@ if ($storyData) {
 			}";
 
 			// add general styling/crosswidth to tiles
+			$crossWidthType = $crossWidth;
+			if (getBranchOrientation($branches[$branchId]) == "column") {
+				$crossWidthType = "max-" . $crossWidth;
+			}
 			$branchStyle .= ".tile {
-				$crossWidth: $branchTileSize;
+				$crossWidthType: $branchTileSize;
 				$horizontalObjectSizing
 			}";
 			
