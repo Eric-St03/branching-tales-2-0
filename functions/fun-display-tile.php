@@ -15,7 +15,7 @@ function displayTile($tile, $tileId, $storyId, $branch) {
 
 	$tileContainerStyle = "style='";
 	if ($tile["tileContainer"] == "viewport") {
-		$tileContainerStyle .= "$crossWidth: 100%;'";
+		$tileContainerStyle .= "max-$crossWidth: 100%;'";
 	}
 	if (isset($tile["tileType"]) && $tile["tileType"] == "blank") {
 		if (isset($tile["tileAspectRatio"])) {
