@@ -95,7 +95,7 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 1. Anpassung des übergeordnetem comic_data JSON-Files [DONE]
 2. Adaption des neustrukturierten story_data-files (old: comic_data)
 	- Erstellen eines Testcomics mit neuer Struktur [DONE]
-	- Umschrieben des Viewers anhand der neuen Struktur
+	- Umschrieben des Viewers anhand der neuen Struktur [DONE]
 	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles
 3. Hinzufügen von Object- /Linkmanagement für Tiles
 	- Hinzufügen von Objekten und Links
