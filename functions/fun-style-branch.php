@@ -34,7 +34,7 @@ if ($storyData) {
 			$backgroundColor = getBranchBackground($branches[$branchId]);
 
 			// add styling to main#branch-container
-			$branchStyle .= "#branch-container {
+			$branchStyle .= ".branch-container {
 				flex-direction: $branchOrientation;
 				background: $backgroundColor;
 			}";

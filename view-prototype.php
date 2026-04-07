@@ -29,7 +29,7 @@
 </head>
 <body>
 
-	<main id="branch-container"></main>
+	<main id="story-container"></main>
 
 	<?php 
 		if (!isset($_GET["embedded"])) {
@@ -47,7 +47,7 @@
 			if (controller) controller.abort();
 			controller = new AbortController();
 
-			const container = document.getElementById('branch-container');
+			const container = document.getElementById('story-container');
 			container.innerHTML = '<div>Loading…</div>';
 
 			try {
@@ -86,6 +86,18 @@
 			} catch (err) {
 				if (err.name !== 'AbortError') container.innerHTML = '<div style="color:red">Load failed</div>';
 			}
+
+			// enable horizontal scrolling
+			const scrollContainer = document.querySelector(".horizontal-scroll");
+
+			scrollContainer.addEventListener("wheel", (evt) => {
+			evt.preventDefault();
+
+			const horiz = Math.abs(evt.deltaX) > 0 ? evt.deltaX : evt.deltaY;
+
+			scrollContainer.scrollLeft += horiz;
+			}, { passive: false });
+
 		}
 
 		// Helper function to init all animations in a container
@@ -136,6 +148,9 @@
 			if (branchId) loadBranch("<?= $storyId ?>", branchId);
 		});
 
+
+
+		// controll playmode with lottie animation
         function setupVisible(animation) {
             const container = animation.wrapper;
 

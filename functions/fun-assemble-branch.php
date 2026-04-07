@@ -20,9 +20,15 @@ if ($storyData) {
 	// get the tiles of the current branch
 	foreach ($storyData['branches'] as $branches) {
 		if (isset($branches[$branchId])) {
+			// give branch with horizontal scroll set class for js to change scroll directoin
+			$branchClass = "";
+			if (getBranchOrientation($branches[$branchId]) == "row") {
+				$branchClass = "horizontal-scroll";
+			}
+			$branchContent = "<div id='branch_$branchId' class='branch-container $branchClass'>";
+			
 			$tiles = $branches[$branchId]['tiles'];
 			
-
 			foreach ($tiles as $tileWrapper) {
 				foreach ($tileWrapper as $tileId => $tile) {
 					
@@ -30,6 +36,7 @@ if ($storyData) {
 				}
 			}
 			
+			$branchContent .= "</div>";
 			break; 
 		}
 	}
