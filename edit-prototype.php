@@ -29,12 +29,14 @@
 </head>
 <body>
 
-	<main id="story-container"></main>
+	<main>
+
+        <article id="story-container"></article>
+
+    </main>
 
 	<?php 
-		if (!isset($_GET["embedded"])) {
-			include "include/inc-footer.php"; 
-		}
+        include "include/inc-footer.php"; 
 	?>
 
 	<script>
