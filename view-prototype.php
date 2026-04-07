@@ -44,8 +44,6 @@
 
 		async function loadBranch(storyId, branchId) {
 			
-
-			console.log("Ja da läuft eu eppis");
 			if (controller) controller.abort();
 			controller = new AbortController();
 
@@ -115,33 +113,6 @@
 		loadBranch("<?= $storyId ?>", "<?= $branchId ?>");
 
 
-		// old playmode script ==>> NEEDS UPDATING!!!!!!!!!
-
-        function setupVisible(animation) {
-            const container = animation.wrapper;
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-                entries.forEach(entry => {
-                    const elementHeight = entry.boundingClientRect.height;
-                    const visibleHeight = Math.min(entry.intersectionRect.height, window.innerHeight);
-                    const visibleScreenRatio = visibleHeight / window.innerHeight;
-                    const elementVisibilityRatio = entry.intersectionRatio;
-
-                    // Play if element is at least 50% visible OR covers 40% of viewport height
-                    if (entry.isIntersecting && (elementVisibilityRatio > 0.5 || visibleScreenRatio > 0.4)) {
-                    animation.play();
-                    } else {
-                    animation.pause();
-                    }
-                });
-                },
-                { threshold: Array.from({length: 101}, (_, i) => i / 100) } // fine-grained thresholds for smoother transitions
-            );
-
-            observer.observe(container);
-        }
-
 
 		// load new branch after button click
 		document.addEventListener('click', e => {
@@ -165,8 +136,33 @@
 			if (branchId) loadBranch("<?= $storyId ?>", branchId);
 		});
 
+        function setupVisible(animation) {
+            const container = animation.wrapper;
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                entries.forEach(entry => {
+                    const elementHeight = entry.boundingClientRect.height;
+                    const visibleHeight = Math.min(entry.intersectionRect.height, window.innerHeight);
+                    const visibleScreenRatio = visibleHeight / window.innerHeight;
+                    const elementVisibilityRatio = entry.intersectionRatio;
+
+                    // Play if element is at least 50% visible OR covers 40% of viewport height
+                    if (entry.isIntersecting && (elementVisibilityRatio > 0.5 || visibleScreenRatio > 0.4)) {
+                    animation.play();
+                    } else {
+                    animation.pause();
+                    }
+                });
+                },
+                { threshold: Array.from({length: 101}, (_, i) => i / 100) }
+            );
+
+            observer.observe(container);
+        }
+
         function setupClick(animation) {
-            var container = animation.wrapper; // bodymovin’s root element
+            var container = animation.wrapper;
             container.style.cursor = 'pointer';
             container.addEventListener('click', () => {
                 if (animation.isPaused) animation.play();
