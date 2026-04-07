@@ -3,5 +3,10 @@
         "id": "c4daad78",
         "name": "scrollytelling-introduction",
         "directory": "scrollytelling-introduction-c4daad78"
+    },
+    {
+        "id": "b1ad45cd",
+        "name": "branching-tale-test",
+        "directory": "branching-tale-test-c4daad78"
     }
 ]

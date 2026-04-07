@@ -16,7 +16,7 @@
             }
             
             // Hier sollten Sie den Pfad zur JSON-Datei des Comics basierend auf der Comic-ID festlegen
-            $jsonFilePath = "data/" . $comicName . "/comic_data.json";
+            $jsonFilePath = "data/" . $comicName . "/OLD-comic_data.json";
 
             if (file_exists($jsonFilePath)) {
                 // Laden Sie die vorhandene JSON-Datei

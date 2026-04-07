@@ -36,7 +36,7 @@
         <div class="list">
 
         <?php
-            $parentJsonFilePath = "data/comics-list.json";
+            $parentJsonFilePath = "data/story-list.json";
 
             if (file_exists($parentJsonFilePath)) {
                 // Laden Sie die vorhandene JSON-Datei
@@ -45,9 +45,9 @@
                 // Durchlaufen Sie das Array und erstellen Sie eine Liste der Comics
                 foreach ($existingData as $comic) {
                     $comicName = $comic["name"];
-                    $comicDirectory = $comic["directory"];
+                    $comicDirectory = $comic["id"];
 
-                    $jsonFilePath = "data/" . $comicDirectory . "/comic_data.json";
+                    $jsonFilePath = "data/" . $comicDirectory . "/OLD-comic_data.json";
 
                     $comicData = json_decode(file_get_contents($jsonFilePath), true);
 
