@@ -10,27 +10,7 @@ function getBranchOrientation($branch) {
 	return $branchOrientation;
 }
 
-/* function getTileSizeDimention($branch) {
-	if (getBranchOrientation($branch) == "row") {
-		$tileSizeDimention = "height";
-	} else {
-		$tileSizeDimention = "width";
-	}
-	return $tileSizeDimention;
-} 
-	
-
-
-
-			$branchOrientation = getBranchOrientation($branches[$branchId]);
-			$tileSizeDimention = getTileSizeDimention($branches[$branchId]);
-			$horizontalObjectSizing = getHorizontalObjectSizing($branches[$branchId]);
-			
-			
-			
-			
-			*/
-
+// get width or height based on branch orientation 
 function getWidthDimention($branch, $direction) {
 	if (getBranchOrientation($branch) == "row") {
 		if ($direction == "lenghtwise") {
@@ -48,19 +28,19 @@ function getWidthDimention($branch, $direction) {
 	return $widthDimention;
 }
 
-function getWidthDimentionUnit($branch) {
+function formatSize($size, $branch) {
 	if (getBranchOrientation($branch) == "row") {
-		$unit = "vh";
+		$formatedSize = "calc(var(--vertical-height) / 100 * $size)";
 	} else {
-		$unit = "%";
+		$formatedSize = $size . "%";
 	}
-	return $unit;
+	return $formatedSize;
 }
 
 // get branch crosswidth
 function getBranchTileSize($branch) {
 	if (getBranchOrientation($branch) == "row") {
-		$tileSize = "100vh;";
+		$tileSize = "var(--vertical-height);";
 	} else {
 		if (isset($branch["branchFullscreen"]) && $branch["branchFullscreen"] == true) {
 			$tileSize = "100%";
@@ -73,7 +53,7 @@ function getBranchTileSize($branch) {
 
 function getHorizontalObjectSizing($branch) {
 	if (getBranchOrientation($branch) == "row") {
-		$horizontalObjectSizing = "max-height: 100vh; width: auto !important;";
+		$horizontalObjectSizing = "max-height: var(--vertical-height); width: auto !important;";
 	} else {
 		$horizontalObjectSizing = "";
 	}

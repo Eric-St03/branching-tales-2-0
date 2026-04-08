@@ -36,7 +36,6 @@ function displayTile($tile, $tileId, $storyId, $branch) {
 }
 
 function displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch) {
-	$unit = getWidthDimentionUnit($branch);
 
 	$tileObjects = "";
 	foreach ($tile["objects"] as $object) {
@@ -49,13 +48,13 @@ function displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $br
 
 		// determine cross wise width
 		if ($object["tileFullscreen"] == true) { // add || coreObject true if nessesary
-			$objectSize = "100$unit";
+			$objectSize = formatSize(100, $branch);
 			$left = "0";
 			$top = "0";
 		} else {
-			$objectSize = $object["size"] . $unit;
-			$left = $object["left"] . $unit;
-			$top = $object["top"] . $unit;
+			$objectSize = formatSize($object["size"], $branch);
+			$left = formatSize($object["left"], $branch);
+			$top = formatSize($object["top"], $branch);
 		}
 
 		

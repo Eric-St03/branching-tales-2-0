@@ -1,15 +1,7 @@
-* {
-    margin: 0 0;
-    padding: 0 0;
-    box-sizing: border-box;
-}
+@import url(reset.css);
 
-html {
-    scroll-behavior: smooth;
-}
-body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+:root {
+	--vertical-height: 100vh;
 }
 
 main {

@@ -29,9 +29,59 @@
 </head>
 <body>
 
-	<main>
+	<header>
+		<div class="logo">
+			<img src="media/favicon.svg" alt="Logo Branching Tales">
+			<h1>Branching Tales</h1>
+		</div>
+		<button>Preview <img src="media/eye.svg" alt="Preview Story"></button>
+		<button>Export <img src="media/download.svg" alt="Export Story"></button>
+		<button>Close <img src="media/x.svg" alt="Close Story"></button>
+	</header>
+
+	<main class="workspace">
+
+		<section class="branch-navigation">
+			<h2>Story Title/Name</h2>
+			<nav>
+				<button id="button-settings"><img src="media/settings.svg" alt="Settings"></button>
+				<button><img src="media/arrow-left.svg" alt="Previous Branch"></button>
+				<div id="branch-dropdown">
+					<h3>Branch Name <img src="media/arrow-down.svg" alt="Dropdown branches"></h3>
+				</div>
+				<button><img src="media/arrow-right.svg" alt="Next Branch"></button>
+				<button id="button-new-branch"><img src="media/plus.svg" alt="New Branch"></button>
+			</nav>
+		</section>
+		
+		<aside class="tools">
+			<div>
+				<button><img src="media/cursor-select.svg" alt="Select Tool"></button>
+				<button><img src="media/image.svg" alt="Image Tool"></button>
+				<button><img src="media/text.svg" alt="Text Tool"></button>
+				<button><img src="media/video.svg" alt="Video Tool"></button>
+				<button><img src="media/audio.svg" alt="Audio Tool"></button>
+			</div>
+		</aside>
 
         <article id="story-container"></article>
+
+		<aside class="scroll-navigation">
+			<div>
+				<button><img src="media/arrow-up.svg" alt="scroll to top"></button>
+				<div class="branch-preview"></div>
+				<button><img src="media/arrow-down.svg" alt="scroll to bottom"></button>
+			</div>
+		</aside>
+
+		<section class="new-tiles">
+			<span>Add new Tile:</span>
+			<div>
+				<button>Canvas</button>
+				<button>Text</button>
+				<button>Blank</button>
+			</div>
+		</section>
 
     </main>
 
@@ -89,17 +139,21 @@
 				if (err.name !== 'AbortError') container.innerHTML = '<div style="color:red">Load failed</div>';
 			}
 
+			const branchEl = document.getElementById('branch_<?= $branchId ?>');
+			if (branchEl && branchEl.classList.contains('horizontal-scroll')) {
+				document.querySelector('main')?.classList.add('horizontal');
+			}
+
+
 			// enable horizontal scrolling
 			const scrollContainer = document.querySelector(".horizontal-scroll");
-
-			scrollContainer.addEventListener("wheel", (evt) => {
-			evt.preventDefault();
-
-			const horiz = Math.abs(evt.deltaX) > 0 ? evt.deltaX : evt.deltaY;
-
-			scrollContainer.scrollLeft += horiz;
-			}, { passive: false });
-
+			if (scrollContainer) {
+				scrollContainer.addEventListener("wheel", (evt) => {
+					evt.preventDefault();
+					const horiz = Math.abs(evt.deltaX) > 0 ? evt.deltaX : evt.deltaY;
+					scrollContainer.scrollLeft += horiz;
+				}, { passive: false });
+			}
 		}
 
 		// Helper function to init all animations in a container

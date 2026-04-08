@@ -3,6 +3,7 @@
 <head>
     <title>Comic - Edit</title>
     <?php include "include/inc-head.php"; ?>
+    <link rel="stylesheet" href="css/OLD-style.css">
 </head>
 <body>
     <main class="edit">
