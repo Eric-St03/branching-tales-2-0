@@ -1,3 +1,9 @@
+<?php
+require_once 'front-controller.php';
+
+include_once APP_ROOT . "/functions/fun-get-story-infos.php";
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

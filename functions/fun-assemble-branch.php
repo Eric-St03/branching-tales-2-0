@@ -1,5 +1,6 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
+require_once __DIR__ . '/../front-controller.php';
 
 // decode JSON body from ajax request
 $input = json_decode(file_get_contents('php://input'), true);
@@ -7,8 +8,8 @@ $input = json_decode(file_get_contents('php://input'), true);
 $storyId = isset($input['storyId']) ? $input['storyId'] : '';
 $branchId = isset($input['branchId']) ? $input['branchId'] : '';
 
-include_once "../functions/fun-get-story-data.php";
-include_once "../functions/fun-display-tile.php";
+include_once  APP_ROOT . "/functions/fun-get-story-data.php";
+include_once  APP_ROOT . "/functions/fun-display-tile.php";
 
 // get the story data from the json file
 $storyData = getStoryData($storyId);

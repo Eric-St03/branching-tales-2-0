@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../front-controller.php';
+
 // get branch orientation
 function getBranchOrientation($branch) {
 	if (isset($branch["branchOrientation"]) && $branch["branchOrientation"] == "horizontal") {

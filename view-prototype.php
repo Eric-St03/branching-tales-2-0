@@ -1,3 +1,7 @@
+<?php 
+require_once 'front-controller.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
