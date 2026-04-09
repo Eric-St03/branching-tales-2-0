@@ -27,6 +27,8 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		} else {
 			$branchId = 1;
 		}
+
+		$storyName = getStoryName($storyId);
 		
 	?>
 
@@ -48,7 +50,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 	<main class="workspace">
 
 		<section class="branch-navigation">
-			<h2>Story Title/Name</h2>
+			<h2><?= $storyName ?></h2>
 			<nav>
 				<button id="button-settings"><img src="media/settings.svg" alt="Settings"></button>
 				<button><img src="media/arrow-left.svg" alt="Previous Branch"></button>
