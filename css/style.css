@@ -249,3 +249,18 @@ main.workspace {
 .workspace #button-new-branch {
 	margin-left: auto;
 }
+
+
+/* 	Footer
+	===================================================*/
+
+footer {
+	padding: var(--gap-s) var(--gap-m);
+	display: flex;
+	gap: var(--gap-s);
+	color: var(--foreground);
+}
+
+footer a {
+	color: var(--foreground);
+}
