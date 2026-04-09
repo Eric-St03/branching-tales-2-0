@@ -55,33 +55,31 @@
 		</section>
 		
 		<aside class="tools">
-			<div>
+			<div class="button-container">
 				<button><img src="media/cursor-select.svg" alt="Select Tool"></button>
+				<hr>
 				<button><img src="media/image.svg" alt="Image Tool"></button>
 				<button><img src="media/text.svg" alt="Text Tool"></button>
 				<button><img src="media/video.svg" alt="Video Tool"></button>
 				<button><img src="media/audio.svg" alt="Audio Tool"></button>
+				<hr>
+				<button><img src="media/image-block.svg" alt="Image Tool"></button>
+				<button><img src="media/text-block.svg" alt="Text Tool"></button>
+				<button><img src="media/blank-block.svg" alt="Blank Tool"></button>
 			</div>
 		</aside>
-
+		
         <article id="story-container"></article>
-
+		
 		<aside class="scroll-navigation">
-			<div>
-				<button><img src="media/arrow-up.svg" alt="scroll to top"></button>
-				<div class="branch-preview"></div>
-				<button><img src="media/arrow-down.svg" alt="scroll to bottom"></button>
+			<div class="button-container">
+				<button><img class="button-start" src="media/arrow-to-top.svg" alt="scroll to top"></button>
+				<button><img class="button-start" src="media/arrow-up.svg" alt="scroll one tile up"></button>
+				<span class="tile-nr">1</span>
+				<button><img class="button-end" src="media/arrow-down.svg" alt="scroll one tile down"></button>
+				<button><img class="button-end" src="media/arrow-to-bottom.svg" alt="scroll to bottom"></button>
 			</div>
 		</aside>
-
-		<section class="new-tiles">
-			<span>Add new Tile:</span>
-			<div>
-				<button>Canvas</button>
-				<button>Text</button>
-				<button>Blank</button>
-			</div>
-		</section>
 
     </main>
 

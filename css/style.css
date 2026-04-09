@@ -19,6 +19,7 @@ body {
 	background: var(--background);
 }
 
+
 /* ======================================================
 	Edit
 	===================================================*/
@@ -54,7 +55,7 @@ header .logo h1 {
 }
 
 header button img {
-	height: clamp(24px, 4vh, 48px);
+	height: clamp(20px, 3vh, 40px);
 }
 
 header button {
@@ -65,7 +66,7 @@ header button {
 	background: transparent;
 	border: 2px solid var(--foreground);
 	border-radius: var(--gap-m);
-	padding: var(--gap-xs);
+	padding: calc(var(--gap-xs) / 2) var(--gap-xs);
 	font-size: 18px;
 }
 
@@ -79,8 +80,8 @@ header button {
 main.workspace {
 	display: grid;
 	grid-template-columns: clamp(80px, 20%, 140px) auto auto clamp(80px, 20%, 140px);
-	grid-template-rows: clamp(80px, 10%, 140px) auto auto clamp(80px, 10%, 140px);
-	padding: var(--gap-s) var(--gap-m) 0;
+	grid-template-rows: auto auto auto auto;
+	padding: var(--gap-s) var(--gap-m);
 }
 
 .workspace .branch-navigation {
@@ -127,7 +128,7 @@ main.workspace {
 	height: fit-content;
 	overflow: hidden;
 	grid-column: 2 / 4;
-	grid-row: 2 / 3;
+	grid-row: 2 / 4;
 }
 
 .workspace .scroll-navigation {
@@ -138,30 +139,19 @@ main.workspace {
 	grid-row: 2 / 4;
 }
 
-.workspace .tools div,
-.workspace .scroll-navigation div {
+.workspace .tools .button-container,
+.workspace .scroll-navigation .button-container {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gap-s);
+  	width: fit-content;
 }
 
-.workspace .new-tiles {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: var(--gap-xs);
-	grid-column: 2 / 4;
-	grid-row: 4 / 5;
-	z-index: 2;
-	justify-content: center;
+.workspace .scroll-navigation .tile-nr {
+	font-size: 20px;
+  	line-height: 1;
+	margin: auto;
 }
-
-.workspace .new-tiles div {
-	display: flex;
-	justify-content: center;
-	gap: var(--gap-s);
-}
-
 
 /* horizontal */
 
@@ -171,34 +161,40 @@ main.workspace {
 
 .workspace.horizontal .tools {
 	flex-direction: row;
-	grid-column: 1 / 3;
-	grid-row: 4 / 5;
+	grid-column: 2 / 4;
+	grid-row: 3 / 4;
+	padding: var(--gap-xs) var(--gap-s);
+	margin: var(--gap-xs) auto;
 }
 
 .workspace.horizontal #story-container {
-	max-height: 60vh;
-	--vertical-height: 60vh;
+	max-height: 55vh;
+	--vertical-height: 55vh;
 	overflow-x: scroll;
 	grid-column: 1 / 5;
 	grid-row: 2 / 3;
 }
 
-.workspace.horizontal .tools div,
-.workspace.horizontal .scroll-navigation div {
-	flex-direction: row;
-}
-
 .workspace.horizontal .scroll-navigation {
 	flex-direction: row;
 	justify-content: center;
-	grid-column: 1 / 3;
-	grid-row: 3 / 4;
+	grid-column: 2 / 4;
+	grid-row: 4 / 5;
+	padding: var(--gap-xs) var(--gap-s);
 }
 
-.workspace.horizontal .new-tiles {
-	grid-column: 3 / 5;
-	grid-row: 3 / 5;
-	justify-content: center;
+.workspace.horizontal .tools .button-container,
+.workspace.horizontal .scroll-navigation .button-container {
+	flex-direction: row;
+	height: 24px;
+}
+
+.workspace.horizontal .scroll-navigation .button-start {
+	transform: rotate(270deg);
+}
+
+.workspace.horizontal .scroll-navigation .button-end {
+	transform: rotate(-90deg);
 }
 
 
@@ -209,17 +205,12 @@ main.workspace {
 }
 
 
-.workspace .new-tiles button,
 .workspace .tools,
 .workspace .scroll-navigation {
 	background: oklch(from var(--background) calc(l + 0.1) c h / 0.4);
 	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h / 0.4);
 	box-shadow: oklch(from var(--background) calc(l - 0.2) c h / 0.2) 0px 5px 10px;
 	border-radius: var(--gap-s);
-}
-
-.workspace .tools,
-.workspace .scroll-navigation {
 	padding: var(--gap-s);
 	margin: 0 auto auto;
 }
