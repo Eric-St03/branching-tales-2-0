@@ -2,10 +2,6 @@
 	"storyId": "b1ad45cd",
 	"storyName": "branching-tale-test",
 	"storyVisibility": "private",
-	"storyOrientation": "vertical",
-	"storyFullscreen": true,
-	"storyTileSize": 960,
-	"storyBackground": "#000000",
 	"branches": [
 		{
 			"1": {

@@ -31,10 +31,6 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
     "storyId": "(str) story id",
 	"storyName": "(str) name of the story",
     "storyVisibility": "private | public",
-    "storyOrientation": "vertical | horizontal",
-    "storyFullscreen": true | false,
-    "storyTileSize": (int) pixel size height or width i.e. '960',
-    "storyBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
     "branches": [
         {
             "1": {
