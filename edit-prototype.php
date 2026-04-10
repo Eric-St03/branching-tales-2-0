@@ -53,11 +53,11 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 			<h2><?= $storyName ?></h2>
 			<nav>
 				<button id="button-settings"><img src="media/settings.svg" alt="Settings"></button>
-				<button><img src="media/arrow-left.svg" alt="Previous Branch"></button>
+				<button data-action="previousBranch"><img src="media/arrow-left.svg" alt="Previous Branch"></button>
 				<div id="branch-dropdown">
 					<h3>Branch Name <img src="media/arrow-down.svg" alt="Dropdown branches"></h3>
 				</div>
-				<button><img src="media/arrow-right.svg" alt="Next Branch"></button>
+				<button data-action="nextBranch"><img src="media/arrow-right.svg" alt="Next Branch"></button>
 				<button id="button-new-branch"><img src="media/plus.svg" alt="New Branch"></button>
 			</nav>
 		</section>
