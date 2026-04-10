@@ -23,37 +23,6 @@ require_once APP_ROOT . "/functions/ui/renderBranch.php";
 // get the story data from the json file
 $storyData = getStoryData($storyId);
 
-if ($storyData) {
-
-	$branchContent = "";
-	
-	// get the tiles of the current branch
-	foreach ($storyData['branches'] as $branches) {
-		if (isset($branches[$branchId])) {
-			// give branch with horizontal scroll set class for js to change scroll directoin
-			$branchClass = "";
-			if (getBranchOrientation($branches[$branchId]) == "row") {
-				$branchClass = "horizontal-scroll";
-			}
-			$branchContent = "<div id='branch_$branchId' class='branch-container $branchClass'>";
-			
-			$tiles = $branches[$branchId]['tiles'];
-			
-			foreach ($tiles as $tileWrapper) {
-				foreach ($tileWrapper as $tileId => $tile) {
-					
-					$branchContent .= renderTile($tile, $tileId, $storyId, $branches[$branchId]);
-				}
-			}
-			
-			$branchContent .= "</div>";
-			break; 
-		}
-	}
-
-} else {
-	$branchContent = "<div class='error'><h2>404</h2><p>No story found with this ID.</p></div>";
-}
 
 if (!$storyData) {
     echo "<div class='error'><h2>404</h2><p>No story found.</p></div>";
