@@ -12,13 +12,13 @@ export async function loadBranch(storyId, branchId) {
 
     try {
         const [branchRes, styleRes] = await Promise.all([
-            fetch('functions/fun-assemble-branch.php', {
+            fetch('api/branch/assemble.php', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ storyId, branchId }),
                 signal: controller.signal
             }),
-            fetch('functions/fun-style-branch.php', {
+            fetch('api/branch/style.php', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ storyId, branchId }),

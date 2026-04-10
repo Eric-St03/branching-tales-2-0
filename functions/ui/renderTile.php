@@ -1,8 +1,10 @@
 <?php
+require_once __DIR__ . '/../../front-controller.php';
 
-include_once "../functions/fun-get-story-styles.php";
+include_once  APP_ROOT . "/functions/ui/getStoryStyles.php";
 
-function displayTile($tile, $tileId, $storyId, $branch) {
+
+function renderTile($tile, $tileId, $storyId, $branch) {
 
 	/* $fullscreenDirection = "width";
 	if (isset($branch["branchOrientation"]) && $branch["branchOrientation"] == "horizontal") {
@@ -27,15 +29,15 @@ function displayTile($tile, $tileId, $storyId, $branch) {
 
 	$tileContent = "<div class='tile' $tileContainerStyle>";
 
-	$tileContent .= displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch);
+	$tileContent .= renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch);
 
-	$tileContent .= displayLinks($tile, $tileId);
+	$tileContent .= renderLinks($tile, $tileId);
 
 	$tileContent .= "</div>";
 	return $tileContent;
 }
 
-function displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch) {
+function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch) {
 
 	$tileObjects = "";
 	foreach ($tile["objects"] as $object) {
@@ -67,24 +69,24 @@ function displayObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $br
 		$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
 
 		if ($object["objectType"] == "image") {
-			$tileObjects .= displayImageObject($objectPath, $objectId, $objectPosition);
+			$tileObjects .= renderImageObject($objectPath, $objectId, $objectPosition);
 		}
 		if ($object["objectType"] == "animation") {
-			$tileObjects .= displayAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch);
+			$tileObjects .= renderAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch);
 		}
 		if ($object["objectType"] == "text") {
-			$tileObjects .= displayTextObject($objectPath, $objectId, $objectPosition, $object, $branch);
+			$tileObjects .= renderTextObject($objectPath, $objectId, $objectPosition, $object, $branch);
 		}
 	}
 	return $tileObjects;
 }
 
-function displayImageObject($objectPath, $objectId, $objectPosition) {
+function renderImageObject($objectPath, $objectId, $objectPosition) {
 	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' style='$objectPosition'>\n";
 	return $objectContent;
 }
 
-function displayAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch) {
+function renderAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch) {
     $playmode = $object['playmode'];
 	$orientationClass = getBranchOrientation($branch) . "-animation";
 
@@ -93,7 +95,7 @@ function displayAnimationObject($objectPath, $objectId, $objectPosition, $object
     return $objectContent;
 }
 
-function displayTextObject($objectPath, $objectId, $objectPosition, $object, $branch) {
+function renderTextObject($objectPath, $objectId, $objectPosition, $object, $branch) {
 
 	$colorContrast = pickContrastColor(getBranchBackground($branch));
 	$defultForegroundColor = $colorContrast["foreground"];
@@ -139,7 +141,7 @@ function displayTextObject($objectPath, $objectId, $objectPosition, $object, $br
 	return $objectContent;
 }
 
-function displayLinks($tile, $tileId) {
+function renderLinks($tile, $tileId) {
 
 	$tileLinks = "";
 	foreach ($tile["links"] as $link) {
