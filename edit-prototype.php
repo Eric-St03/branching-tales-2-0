@@ -82,11 +82,11 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		
 		<aside class="scroll-navigation">
 			<div class="button-container">
-				<button><img class="button-start" src="media/arrow-to-top.svg" alt="scroll to top"></button>
-				<button><img class="button-start" src="media/arrow-up.svg" alt="scroll one tile up"></button>
+				<button data-action="scrollToStartTile"><img class="button-start" src="media/arrow-to-top.svg" alt="scroll to top"></button>
+				<button data-action="scrollToPreviousTile"><img class="button-start" src="media/arrow-up.svg" alt="scroll one tile up"></button>
 				<span class="tile-nr">1</span>
-				<button><img class="button-end" src="media/arrow-down.svg" alt="scroll one tile down"></button>
-				<button><img class="button-end" src="media/arrow-to-bottom.svg" alt="scroll to bottom"></button>
+				<button data-action="scrollToNextTile"><img class="button-end" src="media/arrow-down.svg" alt="scroll one tile down"></button>
+				<button data-action="scrollToEndTile"><img class="button-end" src="media/arrow-to-bottom.svg" alt="scroll to bottom"></button>
 			</div>
 		</aside>
 

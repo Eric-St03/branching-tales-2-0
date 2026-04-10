@@ -27,7 +27,7 @@ function renderTile($tile, $tileId, $storyId, $branch) {
 	}
 	$tileContainerStyle .= "'";
 
-	$tileContent = "<div class='tile' $tileContainerStyle>";
+	$tileContent = "<div class='tile' data-tile-id='$tileId' $tileContainerStyle>";
 
 	$tileContent .= renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch);
 

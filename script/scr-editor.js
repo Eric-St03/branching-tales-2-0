@@ -1,11 +1,10 @@
 import { state } from "./modules/scr-state.js";
 import { loadBranch } from "./modules/scr-load-branch.js";
 import { actions } from "./modules/scr-actions.js";
+import { setBranchList } from "./modules/scr-navigation.js";
 
 // init state
 state.init();
-
-import {setBranchList} from "./modules/scr-navigation.js";
 
 await initBranches();
 

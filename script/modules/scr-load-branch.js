@@ -1,4 +1,5 @@
 import { setupVisible, setupClick } from "./scr-lottie-playmode.js";
+import { setTiles, updateTileUI } from "./scr-tiles.js";
 
 let controller = null;
 
@@ -38,6 +39,8 @@ export async function loadBranch(storyId, branchId) {
         styleEl.id = 'branch-styles-' + branchId;
         document.head.appendChild(styleEl);
 
+
+        // Insert content into page
         container.innerHTML = html;
         
         initInsertedLotties(container);
@@ -50,6 +53,12 @@ export async function loadBranch(storyId, branchId) {
         }
     }
 
+    // Update Tile Counter
+    const branchContainer = container.querySelector(".branch-container");
+
+    setTiles(branchContainer);
+    updateTileUI();
+
     // add a horizontal class for editor ui changes
     const branchEl = document.getElementById('branch_' + branchId);
     const main = document.querySelector('main');
@@ -60,14 +69,33 @@ export async function loadBranch(storyId, branchId) {
         main.classList.toggle('horizontal', !!isHorizontal);
     }
 
-    // enable horizontal scroll
-    const scrollContainer = document.querySelector(".horizontal-scroll");
+    // Scrollcontainer horizontal scrooll + tile update
+    const scrollContainer = container.querySelector(".branch-container");
+
     if (scrollContainer) {
-        scrollContainer.addEventListener("wheel", (evt) => {
-            evt.preventDefault();
-            const horiz = Math.abs(evt.deltaX) > 0 ? evt.deltaX : evt.deltaY;
-            scrollContainer.scrollLeft += horiz;
-        }, { passive: false });
+
+        function onScrollUpdate() {
+            requestAnimationFrame(() => {
+                updateTileUI(scrollContainer || document.body);
+            });
+        }
+
+        if (scrollContainer?.classList.contains("horizontal-scroll")) {
+
+            scrollContainer.addEventListener("scroll", onScrollUpdate);
+
+            scrollContainer.addEventListener("wheel", (evt) => {
+                evt.preventDefault();
+
+                const delta = Math.abs(evt.deltaX) > 0
+                    ? evt.deltaX
+                    : evt.deltaY;
+
+                scrollContainer.scrollLeft += delta;
+            }, { passive: false });
+        } else {
+            window.addEventListener("scroll", onScrollUpdate);
+        }
     }
 }
 
