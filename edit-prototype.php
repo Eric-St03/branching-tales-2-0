@@ -70,10 +70,11 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 				<button><img src="media/text.svg" alt="Text Tool"></button>
 				<button><img src="media/video.svg" alt="Video Tool"></button>
 				<button><img src="media/audio.svg" alt="Audio Tool"></button>
+				<button><img src="media/link.svg" alt="Link Tool"></button>
 				<hr>
-				<button><img src="media/image-block.svg" alt="Image Tool"></button>
-				<button><img src="media/text-block.svg" alt="Text Tool"></button>
-				<button><img src="media/blank-block.svg" alt="Blank Tool"></button>
+				<button><img src="media/image-block.svg" alt="Add Canvas Tile"></button>
+				<button><img src="media/text-block.svg" alt="Add Text Tile"></button>
+				<button><img src="media/blank-block.svg" alt="Add Blank Tile"></button>
 			</div>
 		</aside>
 		
