@@ -42,7 +42,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 			<img src="media/favicon.svg" alt="Logo Branching Tales">
 			<h1>Branching Tales</h1>
 		</div>
-		<button>Preview <img src="media/eye.svg" alt="Preview Story"></button>
+		<button data-action="preview">Preview <img src="media/eye.svg" alt="Preview Story"></button>
 		<button>Export <img src="media/download.svg" alt="Export Story"></button>
 		<button>Close <img src="media/x.svg" alt="Close Story"></button>
 	</header>

@@ -200,6 +200,10 @@ main.workspace {
 
 /* general */
 
+button {
+	cursor: pointer;
+}
+
 .workspace #story-container .link {
 	pointer-events: none;
 }

@@ -1,5 +1,6 @@
 import { state } from "./modules/scr-state.js";
 import { loadBranch } from "./modules/scr-load-branch.js";
+import { actions } from "./modules/scr-actions.js";
 
 // init state
 state.init();
@@ -11,6 +12,19 @@ loadBranch(state.storyId, state.branchId);
 // manage branch changes
 document.addEventListener("branchChanged", () => {
   loadBranch(state.storyId, state.branchId);
+});
+
+
+// button actions
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-action]");
+  if (!button) return;
+
+  const action = button.dataset.action;
+
+  if (actions[action]) {
+    actions[action](button, state);
+  }
 });
 
 
