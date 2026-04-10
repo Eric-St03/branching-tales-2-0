@@ -37,4 +37,4 @@ if (!$branch) {
 }
 
 // render
-echo renderBranch($branch, $storyId);
+echo renderBranch($branch, $branchId, $storyId);

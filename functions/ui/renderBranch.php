@@ -1,7 +1,6 @@
 <?php
 
-function renderBranch($branch, $storyId) {
-    $branchId = $branch['id'] ?? '';
+function renderBranch($branch, $branchId, $storyId) {
 
     $branchClass = "";
     if (getBranchOrientation($branch) == "row") {
