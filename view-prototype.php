@@ -42,13 +42,11 @@ require_once 'front-controller.php';
 	?>
 
 	<script>
-		let storyId = "<?= $storyId ?>";
-		let branchId = "<?= $branchId ?>";
+		window.storyId = "<?= $storyId ?>";
+		window.branchId = "<?= $branchId ?>";
 	</script>
 
-	<script defer src="script/scr-load-branch.js"></script>
-
-	<script defer src="script/scr-lottie-playmode.js"></script>
+	<script type="module" src="script/scr-viewer.js"></script>
 
 </body>
 </html>

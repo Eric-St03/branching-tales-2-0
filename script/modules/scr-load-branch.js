@@ -1,0 +1,89 @@
+import { setupVisible, setupClick } from "./scr-lottie-playmode.js";
+
+let controller = null;
+
+export async function loadBranch(storyId, branchId) {
+    
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    const container = document.getElementById('story-container');
+    container.innerHTML = '<div>Loading…</div>';
+
+    try {
+        const [branchRes, styleRes] = await Promise.all([
+            fetch('functions/fun-assemble-branch.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ storyId, branchId }),
+                signal: controller.signal
+            }),
+            fetch('functions/fun-style-branch.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ storyId, branchId }),
+                signal: controller.signal
+            })
+        ]);
+
+        if (!branchRes.ok || !styleRes.ok) throw new Error('Network error');
+
+        const html = await branchRes.text();
+        const styles = await styleRes.text();
+
+        document.querySelectorAll('[id^="branch-styles-"]').forEach(el => el.remove());
+
+        const styleEl = document.createElement('style');
+        styleEl.textContent = styles;
+        styleEl.id = 'branch-styles-' + branchId;
+        document.head.appendChild(styleEl);
+
+        container.innerHTML = html;
+        
+        initInsertedLotties(container);
+
+        if (typeof initBranch === 'function') initBranch(container);
+
+    } catch (err) {
+        if (err.name !== 'AbortError') {
+            container.innerHTML = '<div style="color:red">Load failed</div>';
+        }
+    }
+
+    const branchEl = document.getElementById('branch_' + branchId);
+    if (branchEl && branchEl.classList.contains('horizontal-scroll')) {
+        document.querySelector('main')?.classList.add('horizontal');
+    }
+
+    const scrollContainer = document.querySelector(".horizontal-scroll");
+    if (scrollContainer) {
+        scrollContainer.addEventListener("wheel", (evt) => {
+            evt.preventDefault();
+            const horiz = Math.abs(evt.deltaX) > 0 ? evt.deltaX : evt.deltaY;
+            scrollContainer.scrollLeft += horiz;
+        }, { passive: false });
+    }
+}
+
+
+function initInsertedLotties(container) {
+    container.querySelectorAll('[data-animation-path]').forEach(el => {
+        const path = el.dataset.animationPath;
+        const playmode = el.dataset.animationPlaymode || 'autoplay';
+
+        if (!el.clientWidth || !el.clientHeight) {
+            el.style.height = el.style.height || '300px';
+        }
+
+        const anim = bodymovin.loadAnimation({
+            container: el,
+            path,
+            renderer: 'svg',
+            loop: true,
+            autoplay: playmode === 'autoplay'
+        });
+
+        if (playmode === 'visible') setupVisible(anim);
+        if (playmode === 'click') setupClick(anim);
+    });
+}
