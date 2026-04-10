@@ -5,11 +5,20 @@ require_once __DIR__ . '/../../front-controller.php';
 // decode JSON body from ajax request
 $input = json_decode(file_get_contents('php://input'), true);
 
-$storyId = isset($input['storyId']) ? $input['storyId'] : '';
-$branchId = isset($input['branchId']) ? $input['branchId'] : '';
+$storyId = $input['storyId'] ?? null;
+$branchId = $input['branchId'] ?? null;
 
-include_once  APP_ROOT . "/functions/story/getStoryData.php";
-include_once  APP_ROOT . "/functions/ui/displayTile.php";
+// validate
+if (!$storyId || !$branchId) {
+    http_response_code(400);
+    echo "<div class='error'>Invalid request</div>";
+    exit;
+}
+
+require_once  APP_ROOT . "/functions/story/getStoryData.php";
+require_once APP_ROOT . "/functions/branch/getBranch.php";
+require_once  APP_ROOT . "/functions/ui/renderTile.php";
+require_once APP_ROOT . "/functions/ui/renderBranch.php";
 
 // get the story data from the json file
 $storyData = getStoryData($storyId);
@@ -33,7 +42,7 @@ if ($storyData) {
 			foreach ($tiles as $tileWrapper) {
 				foreach ($tileWrapper as $tileId => $tile) {
 					
-					$branchContent .= displayTile($tile, $tileId, $storyId, $branches[$branchId]);
+					$branchContent .= renderTile($tile, $tileId, $storyId, $branches[$branchId]);
 				}
 			}
 			
@@ -46,7 +55,17 @@ if ($storyData) {
 	$branchContent = "<div class='error'><h2>404</h2><p>No story found with this ID.</p></div>";
 }
 
+if (!$storyData) {
+    echo "<div class='error'><h2>404</h2><p>No story found.</p></div>";
+    exit;
+}
 
+$branch = getBranch($storyData, $branchId);
 
-// return the assembled branch content
-echo $branchContent;
+if (!$branch) {
+    echo "<div class='error'>Branch not found</div>";
+    exit;
+}
+
+// render
+echo renderBranch($branch, $storyId);

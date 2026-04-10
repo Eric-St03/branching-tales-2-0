@@ -10,7 +10,7 @@ $storyId = isset($input['storyId']) ? $input['storyId'] : '';
 $branchId = isset($input['branchId']) ? $input['branchId'] : '';
 
 include_once  APP_ROOT . "/functions/story/getStoryData.php";
-include_once  APP_ROOT . "/functions/ui/displayTile.php";
+include_once  APP_ROOT . "/functions/ui/renderTile.php";
 include_once  APP_ROOT . "/functions/ui/getStoryStyles.php";
 
 // get the story data from the json file
