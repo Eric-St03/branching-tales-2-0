@@ -52,7 +52,7 @@ export function updateTileUI() {
     const current = getCurrentTileIndex() + 1;
 
     const el = document.querySelector(".tile-nr");
-    if (el) el.textContent = `${current} / ${total}`;
+    if (el) el.textContent = `${current}`;
 }
 
 
