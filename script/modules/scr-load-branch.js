@@ -50,11 +50,17 @@ export async function loadBranch(storyId, branchId) {
         }
     }
 
+    // add a horizontal class for editor ui changes
     const branchEl = document.getElementById('branch_' + branchId);
-    if (branchEl && branchEl.classList.contains('horizontal-scroll')) {
-        document.querySelector('main')?.classList.add('horizontal');
+    const main = document.querySelector('main');
+
+    const isHorizontal = branchEl?.classList.contains('horizontal-scroll');
+
+    if (main) {
+        main.classList.toggle('horizontal', !!isHorizontal);
     }
 
+    // enable horizontal scroll
     const scrollContainer = document.querySelector(".horizontal-scroll");
     if (scrollContainer) {
         scrollContainer.addEventListener("wheel", (evt) => {
