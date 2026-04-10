@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../front-controller.php';
+require_once __DIR__ . '/../../front-controller.php';
 
 function getStoryData($storyId)  {
     $jsonFilePath = APP_ROOT . "/data/" . $storyId . "/story_data.json";

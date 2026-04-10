@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../../front-controller.php';
 
-include_once "../functions/fun-get-story-styles.php";
+include_once  APP_ROOT . "/functions/ui/getStoryStyles.php";
+
 
 function displayTile($tile, $tileId, $storyId, $branch) {
 
