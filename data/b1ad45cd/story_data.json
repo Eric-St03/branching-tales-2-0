@@ -462,16 +462,6 @@
                     }
                 ]
             }
-        },
-        {
-            "c71cfe56acb6": {
-                "branchName": "test2",
-                "branchOrientation": "vertical",
-                "branchFullscreen": false,
-                "branchTileSize": 960,
-                "branchBackground": "#000000",
-                "tiles": []
-            }
         }
     ]
 }

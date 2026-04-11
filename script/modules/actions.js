@@ -74,5 +74,31 @@ export const actions = {
 		if (!result) return;
 	  
 		state.setBranch(result.branchId);
-	}
+	},
+
+	deleteBranch: async (el, state) => {
+		const branchId = state.branchId;
+	  
+		if (!confirm("Delete this branch?")) return;
+	  
+		const result = await dispatch({
+		  type: "DELETE_BRANCH",
+		  payload: {
+			storyId: state.storyId,
+			branchId
+		  }
+		});
+	  
+		if (!result || !result.success) {
+		  if (result?.error === "last_branch") {
+			alert("You cannot delete the last branch.");
+		  }
+		  return;
+		}
+		
+		if (result.nextBranchId) {
+			state.setBranch(result.nextBranchId);
+			location.reload(); // keep it simple for now
+		}
+	  }
 };
