@@ -1,15 +1,15 @@
-import { api } from "./scr-api.js";
+import { api } from "./api.js";
 import {
     getPrevBranchId,
     getNextBranchId
-} from "./scr-navigation.js";
+} from "./navigation.js";
 
 import {
     scrollToStartTile,
     scrollToPreviousTile,
     scrollToNextTile,
     scrollToEndTile
-} from "./scr-tiles.js";
+} from "./tiles.js";
 
 
 export const actions = {

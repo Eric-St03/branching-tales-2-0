@@ -1,5 +1,5 @@
-import { setupVisible, setupClick } from "./scr-lottie-playmode.js";
-import { setTiles, updateTileUI } from "./scr-tiles.js";
+import { setupVisible, setupClick } from "./lottie-playmode.js";
+import { setTiles, updateTileUI } from "./tiles.js";
 
 let controller = null;
 

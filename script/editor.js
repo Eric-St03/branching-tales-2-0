@@ -1,7 +1,7 @@
-import { state } from "./modules/scr-state.js";
-import { loadBranch } from "./modules/scr-load-branch.js";
-import { actions } from "./modules/scr-actions.js";
-import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/scr-navigation.js";
+import { state } from "./modules/state.js";
+import { loadBranch } from "./modules/load-branch.js";
+import { actions } from "./modules/actions.js";
+import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/navigation.js";
 
 // init state
 state.init();
