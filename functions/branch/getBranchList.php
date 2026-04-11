@@ -6,11 +6,9 @@ function getBranchList($storyData) {
 
     foreach ($storyData['branches'] as $group) {
         foreach ($group as $branchId => $branch) {
-            $branches[] = (int)$branchId;
+            $branches[] = $branchId;
         }
     }
-
-    sort($branches);
 
     return $branches;
 }
