@@ -1,7 +1,3 @@
-function getScrollContainer() {
-    return document.querySelector(".horizontal-scroll") ||
-           document.querySelector(".branch-container");
-}
 
 let tiles = [];
 let container = null;

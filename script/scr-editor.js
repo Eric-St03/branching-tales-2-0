@@ -1,10 +1,12 @@
 import { state } from "./modules/scr-state.js";
 import { loadBranch } from "./modules/scr-load-branch.js";
 import { actions } from "./modules/scr-actions.js";
-import { setBranchList } from "./modules/scr-navigation.js";
+import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/scr-navigation.js";
 
 // init state
 state.init();
+
+let branchList = [];
 
 await initBranches();
 
@@ -25,7 +27,16 @@ function initBranches() {
 				}
 		})
 		.then(data => {
-				setBranchList(data.branches || []);
+			const branchIds = data.branchIds || [];
+			const branchNames = data.branchNames || [];
+			const branches = branchIds.map((id, i) => ({
+				branchId: id,
+				branchName: branchNames[i] ?? ''
+			}));
+			branchList = branches;
+			setBranchList(branchIds);
+			renderBranchDropdown(branches, state.branchId);
+			updateCurrentBranchName(state.branchId)
 		});
 }
 
@@ -36,6 +47,18 @@ loadBranch(state.storyId, state.branchId);
 // manage branch changes
 document.addEventListener("branchChanged", () => {
 	loadBranch(state.storyId, state.branchId);
+	updateCurrentBranchName(state.branchId)
+});
+
+// search through branches
+document.getElementById("filter-search")?.addEventListener("input", (e) => {
+    const value = e.target.value.toLowerCase();
+
+    document.querySelectorAll("#branch-list button").forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(value)
+            ? ""
+            : "none";
+    });
 });
 
 

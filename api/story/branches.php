@@ -4,6 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../../front-controller.php';
 require_once APP_ROOT . "/functions/story/getStoryData.php";
+require_once APP_ROOT . "/functions/branch/getBranch.php";
 require_once APP_ROOT . "/functions/branch/getBranchList.php";
 
 $input = json_decode(file_get_contents('php://input'), true);
@@ -22,6 +23,18 @@ if (!$storyData) {
     exit;
 }
 
+$branchIds = getBranchList($storyData);
+
+$branches = [];
+
+foreach ($branchIds as $branchId) {
+    $branch = getBranch($storyData, $branchId);
+    $branches[] = $branch["branchName"];
+}
+
+// 
+
 echo json_encode([
-    "branches" => getBranchList($storyData)
+    "branchIds" => $branchIds,
+    "branchNames" => $branches,
 ]);

@@ -54,8 +54,14 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 			<nav>
 				<button id="button-settings"><img src="media/settings.svg" alt="Settings"></button>
 				<button data-action="previousBranch"><img src="media/arrow-left.svg" alt="Previous Branch"></button>
-				<div id="branch-dropdown">
-					<h3>Branch Name <img src="media/arrow-down.svg" alt="Dropdown branches"></h3>
+				<button popovertarget="branch-dropdown" id="branch-name-container">
+					<h3 id="current-branch-name">Branch</h3>
+					<img src="media/arrow-down.svg" alt="Dropdown branches">
+				</button>
+
+				<div popover id="branch-dropdown">
+					<input type="text" placeholder="Search.." id="filter-search">
+					<div id="branch-list"></div>
 				</div>
 				<button data-action="nextBranch"><img src="media/arrow-right.svg" alt="Next Branch"></button>
 				<button id="button-new-branch"><img src="media/plus.svg" alt="New Branch"></button>

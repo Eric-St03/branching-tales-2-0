@@ -33,6 +33,13 @@ export const actions = {
         state.setBranch(next);
     },
 
+    switchBranch: (el, state) => {
+        const id = Number(el.dataset.branchId);
+        if (!id) return;
+
+        state.setBranch(id);
+    },
+
 	// scroll navigation
 	scrollToStartTile: () => {
         scrollToStartTile();

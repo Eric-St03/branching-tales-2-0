@@ -104,6 +104,13 @@ main.workspace {
 	justify-content: center;
 	gap: var(--gap-s);
 	width: 100%;
+	height: calc(var(--gap-s) * 1.5);
+	margin-bottom: var(--gap-xs);
+}
+
+.workspace .branch-navigation nav .dropdown-parent {
+	position: relative;
+	z-index: 2;
 }
 
 .workspace aside {
@@ -204,6 +211,11 @@ button {
 	cursor: pointer;
 }
 
+.workspace button img {
+	width: 100%;
+}
+
+
 .workspace #story-container .link {
 	pointer-events: none;
 }
@@ -219,11 +231,6 @@ button {
 	margin: 0 auto auto;
 }
 
-.workspace .branch-navigation #branch-dropdown,
-.workspace .branch-navigation button {
-	padding: var(--gap-xs);
-}
-
 .workspace .branch-navigation button,
 .workspace .tools button,
 .workspace .scroll-navigation button {
@@ -232,8 +239,60 @@ button {
 	aspect-ratio: 1 / 1;
 }
 
-.workspace button img {
+/* branch navigation */
+
+.workspace .branch-navigation #branch-name-container,
+.workspace .branch-navigation>button {
+	padding: var(--gap-xs);
+}
+
+.workspace .branch-navigation #branch-name-container,
+.workspace .branch-navigation #branch-dropdown button {
+	aspect-ratio: unset;
+}
+.workspace .branch-navigation #branch-name-container {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: var(--gap-xs);
+	anchor-name: --branch-dropdown;
+}
+
+.workspace #branch-dropdown {
+	position: absolute;
+	position-anchor: --branch-dropdown;
+	top: anchor(bottom);
+	left: anchor(left);
+	width: anchor-size(--branch-dropdown width);
+	background: var(--background);
+	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h);
+	border-top: none;
+	border-radius: var(--gap-s);
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	padding: var(--gap-xs);
+}
+
+.workspace #branch-list {
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	border-top-right-radius: 0;
+}
+
+.workspace #branch-list button,
+.workspace #branch-dropdown input {
+	padding: var(--gap-xs);
+	font-size: 18px;
+	border: none;
+	background: transparent;
 	width: 100%;
+	text-align: left;
+}
+
+.workspace #branch-dropdown input {
+	border-bottom: 1px solid oklch(from var(--background) calc(l - 0.2) c h);
+
 }
 
 .workspace .branch-navigation h2 {
