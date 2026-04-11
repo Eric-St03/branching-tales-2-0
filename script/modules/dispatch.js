@@ -1,12 +1,19 @@
-// modules/dispatch.js
-import { reducer } from "./reducer.js";
-import { api } from "./scr-api.js";
-import { history } from "./history.js";
+import { api } from "./api.js";
 
-export function dispatch(action) {
-	reducer(action);
+export async function dispatch(action) {
+  try {
+    const response = await api.sendAction(action);
+    const data = await response.json();
 
-	api.sendAction(action);
+    if (!data.success) {
+      console.error("Action failed:", action);
+      return null;
+    }
 
-	history.push(action);
+    return data;
+
+  } catch (err) {
+    console.error("Dispatch error:", err);
+    return null;
+  }
 }

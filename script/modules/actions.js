@@ -56,5 +56,23 @@ export const actions = {
 
 	scrollToEndTile: () => {
 		scrollToEndTile();
+	},
+
+	// edit story actions
+	addBranch: async (el, state) => {
+		const name = prompt("Branch name?");
+		if (!name) return;
+	  
+		const result = await dispatch({
+			type: "CREATE_BRANCH",
+			payload: {
+				storyId: state.storyId,
+				branchName: name
+			}
+		});
+	  
+		if (!result) return;
+	  
+		state.setBranch(result.branchId);
 	}
 };

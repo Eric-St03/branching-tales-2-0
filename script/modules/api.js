@@ -1,6 +1,6 @@
 export const api = {
 	sendAction(action) {
-		return fetch("./api/action.php", {
+		return fetch("./api/core/action.php", {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json"

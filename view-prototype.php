@@ -46,7 +46,7 @@ require_once 'front-controller.php';
 		window.branchId = "<?= $branchId ?>";
 	</script>
 
-	<script type="module" src="script/scr-viewer.js"></script>
+	<script type="module" src="script/viewer.js"></script>
 
 </body>
 </html>

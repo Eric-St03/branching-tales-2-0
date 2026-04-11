@@ -64,7 +64,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 					<div id="branch-list"></div>
 				</div>
 				<button data-action="nextBranch"><img src="media/arrow-right.svg" alt="Next Branch"></button>
-				<button id="button-new-branch"><img src="media/plus.svg" alt="New Branch"></button>
+				<button data-action="addBranch" id="button-new-branch"><img src="media/plus.svg" alt="New Branch"></button>
 			</nav>
 		</section>
 		
@@ -107,6 +107,6 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		window.branchId = "<?= $branchId ?>";
 	</script>
 
-	<script type="module" src="script/scr-editor.js"></script>
+	<script type="module" src="script/editor.js"></script>
 </body>
 </html>
