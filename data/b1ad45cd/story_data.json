@@ -1,471 +1,477 @@
 {
-	"storyId": "b1ad45cd",
-	"storyName": "branching-tale-test",
-	"storyVisibility": "private",
-	"branches": [
-		{
-			"1": {
-				"branchName": "scrollytelling-introduction",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#dcdefa",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "01-home-top-section",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "01-home-top-section.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "01-home-top-section.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								},
-								{
-									"objectName": "01-home-top-section-header.md",
-									"objectType": "text",
-									"objectIndex": 3,
-									"tileFullscreen": false,
-									"size": 80,
-									"left": 10,
-									"top": 30,
-									"style": "h1 {text-align: center; font-size: min(5vw,3em); font-weight: 700;}"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "02-home-middle-section",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "02-home-middle-section.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "02-home-middle-section-girl-left.png",
-									"objectType": "image",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 25,
-									"left": 10,
-									"top": 10
-								},
-								{
-									"objectName": "02-home-middle-section-animation.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 25,
-									"left": 33,
-									"top": 45,
-									"playmode": "visible"
-								},
-								{
-									"objectName": "02-home-middle-section-boy-right.svg",
-									"objectType": "image",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 25,
-									"left": 60,
-									"top": 80
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"3": {
-							"tileName": "03-home-bottom-section",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "03-home-bottom-section.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0
-								}
-							],
-							"links": [
-								{
-									"linkType": "branch",
-									"linkContent": "3",
-									"linkText": "Multi Media",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 26,
-									"height": 18,
-									"left": 12,
-									"top": 52
-								},
-								{
-									"linkType": "branch",
-									"linkContent": "2",
-									"linkText": "Text Article",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 25,
-									"height": 18,
-									"left": 63,
-									"top": 52
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"2": {
-				"branchName": "text-articles-in-storys",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "01-text-article",
-							"tileContainer": "viewport",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "01-text-article-header-image.svg",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": "max-height: 95vh; min-height: 50vh; width: 100vw; object-fit: cover;"
-								},
-								{
-									"objectName": "01-text-article.md",
-									"objectType": "text",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": ".markdown-body {display: flex; align-items: end; height: 100%; max-height:90vh;padding-bottom: 40px;background: #00000060} h1 {margin: 0 auto; max-width: 920px;font-family: Georgia; color: white;}"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "02-text-article",
-							"tileContainer": "branch",
-							"tileType": "text",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "02-text-article.md",
-									"objectType": "text",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": ".markdown-body {margin: 40px 0 40px; font-family: Georgia;}"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"3": {
-							"tileName": "03-text-article",
-							"tileContainer": "branch",
-							"tileType": "text",
-							"tileAspectRatio": "auto",
-							"objects": [								
-								{
-									"objectName": "03-text-article.md",
-									"objectType": "text",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 65,
-									"left": 35,
-									"top": 0,
-									"style": ".markdown-body {margin: 20px 0; font-family: Georgia;}"
-								},
-								{
-									"objectName": "02-home-middle-section-girl-left.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": false,
-									"size": 50,
-									"left": 0,
-									"top": 0
-								}
-							],
-							"links": [
-							]
-						}
-					},
-					{
-						"4": {
-							"tileName": "04-text-article",
-							"tileContainer": "branch",
-							"tileType": "text",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "04-text-article.md",
-									"objectType": "text",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": ".markdown-body {margin: 40px 0; font-family: Georgia;} table {margin: 20px auto;}"
-								}
-							],
-							"links": [
-							]
-						}
-					},
-					{
-						"5": {
-							"tileName": "05-text-article-image",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "05-text-article-image.svg",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": false,
-									"size": 80,
-									"left": 10,
-									"top": 0
-								}
-							],
-							"links": [
-							]
-						}
-					},
-					{
-						"6": {
-							"tileName": "06-text-article",
-							"tileContainer": "branch",
-							"tileType": "text",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "06-text-article.md",
-									"objectType": "text",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": ".markdown-body {margin: 40px 0; font-family: Georgia;}"
-								}
-							],
-							"links": [
-							]
-						}
-					},
-					{
-						"7": {
-							"tileName": "07-text-article-link",
-							"tileType": "canvas",
-							"tileContainer": "branch",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "07-text-article-link.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0,
-									"style": "max-width: 600px;margin: 0 auto 80px"
-								}
-							],
-							"links": [
-								{
-									"linkType": "branch",
-									"linkContent": "1",
-									"linkText": "Back",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 24,
-									"height": 41,
-									"left": 38,
-									"top": 13
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"3": {
-				"branchName": "multimedia-in-storys",
-				"branchOrientation": "horizontal",
-				"branchFullscreen": true,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "01-multimedia-left",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "01-multimedia-left.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "02-multimedia-middle",
-							"tileContainer": "branch",
-							"tileType": "blank",
-							"tileAspectRatio": "1.5 / 1",
-							"objects": [
-								{
-									"objectName": "02-home-middle-section-girl-left.png",
-									"objectType": "image",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 30,
-									"left": 10,
-									"top": 10
-								},
-								{
-									"objectName": "02-home-middle-section-animation.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 30,
-									"left": 33,
-									"top": 45,
-									"playmode": "visible"
-								},
-								{
-									"objectName": "02-home-middle-section-boy-right.svg",
-									"objectType": "image",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"size": 30,
-									"left": 60,
-									"top": 80
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"3": {
-							"tileName": "03-text-article",
-							"tileContainer": "branch",
-							"tileType": "canvas",
-							"tileAspectRatio": "auto",
-							"objects": [
-								{
-									"objectName": "03-multimedia-right.webp",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"size": 100,
-									"left": 0,
-									"top": 0
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "https://estuder.ch",
-									"linkText": "estuder.ch",
-									"linkIndex": 1,
-									"linkTarget": "_blank",
-									"tileFullscreen": false,
-									"width": 26,
-									"height": 18,
-									"left": 37,
-									"top": 18
-								},
-								{
-									"linkType": "branch",
-									"linkContent": "1",
-									"linkText": "Home",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 26,
-									"height": 18,
-									"left": 12,
-									"top": 52
-								},
-								{
-									"linkType": "branch",
-									"linkContent": "2",
-									"linkText": "Text Article",
-									"linkIndex": 3,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 26,
-									"height": 18,
-									"left": 62,
-									"top": 52
-								}
-							]
-						}
-					}
-				]
-			}
-		}
-	]
+    "storyId": "b1ad45cd",
+    "storyName": "branching-tale-test",
+    "storyVisibility": "private",
+    "branches": [
+        {
+            "1": {
+                "branchName": "scrollytelling-introduction",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": 960,
+                "branchBackground": "#dcdefa",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "01-home-top-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "01-home-top-section.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0
+                                },
+                                {
+                                    "objectName": "01-home-top-section.json",
+                                    "objectType": "animation",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "playmode": "visible"
+                                },
+                                {
+                                    "objectName": "01-home-top-section-header.md",
+                                    "objectType": "text",
+                                    "objectIndex": 3,
+                                    "tileFullscreen": false,
+                                    "size": 80,
+                                    "left": 10,
+                                    "top": 30,
+                                    "style": "h1 {text-align: center; font-size: min(5vw,3em); font-weight: 700;}"
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "02-home-middle-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "02-home-middle-section.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-girl-left.png",
+                                    "objectType": "image",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 25,
+                                    "left": 10,
+                                    "top": 10
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-animation.json",
+                                    "objectType": "animation",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 25,
+                                    "left": 33,
+                                    "top": 45,
+                                    "playmode": "visible"
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-boy-right.svg",
+                                    "objectType": "image",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 25,
+                                    "left": 60,
+                                    "top": 80
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "3": {
+                            "tileName": "03-home-bottom-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "03-home-bottom-section.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "linkType": "branch",
+                                    "linkContent": "3",
+                                    "linkText": "Multi Media",
+                                    "linkIndex": 1,
+                                    "linkTarget": "_self",
+                                    "tileFullscreen": false,
+                                    "width": 26,
+                                    "height": 18,
+                                    "left": 12,
+                                    "top": 52
+                                },
+                                {
+                                    "linkType": "branch",
+                                    "linkContent": "2",
+                                    "linkText": "Text Article",
+                                    "linkIndex": 2,
+                                    "linkTarget": "_self",
+                                    "tileFullscreen": false,
+                                    "width": 25,
+                                    "height": 18,
+                                    "left": 63,
+                                    "top": 52
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "2": {
+                "branchName": "text-articles-in-storys",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": 960,
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "01-text-article",
+                            "tileContainer": "viewport",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "01-text-article-header-image.svg",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": "max-height: 95vh; min-height: 50vh; width: 100vw; object-fit: cover;"
+                                },
+                                {
+                                    "objectName": "01-text-article.md",
+                                    "objectType": "text",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": ".markdown-body {display: flex; align-items: end; height: 100%; max-height:90vh;padding-bottom: 40px;background: #00000060} h1 {margin: 0 auto; max-width: 920px;font-family: Georgia; color: white;}"
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "02-text-article",
+                            "tileContainer": "branch",
+                            "tileType": "text",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "02-text-article.md",
+                                    "objectType": "text",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": ".markdown-body {margin: 40px 0 40px; font-family: Georgia;}"
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "3": {
+                            "tileName": "03-text-article",
+                            "tileContainer": "branch",
+                            "tileType": "text",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "03-text-article.md",
+                                    "objectType": "text",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 65,
+                                    "left": 35,
+                                    "top": 0,
+                                    "style": ".markdown-body {margin: 20px 0; font-family: Georgia;}"
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-girl-left.png",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": false,
+                                    "size": 50,
+                                    "left": 0,
+                                    "top": 0
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "4": {
+                            "tileName": "04-text-article",
+                            "tileContainer": "branch",
+                            "tileType": "text",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "04-text-article.md",
+                                    "objectType": "text",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": ".markdown-body {margin: 40px 0; font-family: Georgia;} table {margin: 20px auto;}"
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "5": {
+                            "tileName": "05-text-article-image",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "05-text-article-image.svg",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": false,
+                                    "size": 80,
+                                    "left": 10,
+                                    "top": 0
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "6": {
+                            "tileName": "06-text-article",
+                            "tileContainer": "branch",
+                            "tileType": "text",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "06-text-article.md",
+                                    "objectType": "text",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": ".markdown-body {margin: 40px 0; font-family: Georgia;}"
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "7": {
+                            "tileName": "07-text-article-link",
+                            "tileType": "canvas",
+                            "tileContainer": "branch",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "07-text-article-link.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0,
+                                    "style": "max-width: 600px;margin: 0 auto 80px"
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "linkType": "branch",
+                                    "linkContent": "1",
+                                    "linkText": "Back",
+                                    "linkIndex": 1,
+                                    "linkTarget": "_self",
+                                    "tileFullscreen": false,
+                                    "width": 24,
+                                    "height": 41,
+                                    "left": 38,
+                                    "top": 13
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "3": {
+                "branchName": "multimedia-in-storys",
+                "branchOrientation": "horizontal",
+                "branchFullscreen": true,
+                "branchTileSize": 960,
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "01-multimedia-left",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "01-multimedia-left.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "02-multimedia-middle",
+                            "tileContainer": "branch",
+                            "tileType": "blank",
+                            "tileAspectRatio": "1.5 / 1",
+                            "objects": [
+                                {
+                                    "objectName": "02-home-middle-section-girl-left.png",
+                                    "objectType": "image",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 30,
+                                    "left": 10,
+                                    "top": 10
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-animation.json",
+                                    "objectType": "animation",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 30,
+                                    "left": 33,
+                                    "top": 45,
+                                    "playmode": "visible"
+                                },
+                                {
+                                    "objectName": "02-home-middle-section-boy-right.svg",
+                                    "objectType": "image",
+                                    "objectIndex": 2,
+                                    "tileFullscreen": false,
+                                    "size": 30,
+                                    "left": 60,
+                                    "top": 80
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "3": {
+                            "tileName": "03-text-article",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "objectName": "03-multimedia-right.webp",
+                                    "objectType": "image",
+                                    "objectIndex": 1,
+                                    "tileFullscreen": true,
+                                    "size": 100,
+                                    "left": 0,
+                                    "top": 0
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "linkType": "url",
+                                    "linkContent": "https://estuder.ch",
+                                    "linkText": "estuder.ch",
+                                    "linkIndex": 1,
+                                    "linkTarget": "_blank",
+                                    "tileFullscreen": false,
+                                    "width": 26,
+                                    "height": 18,
+                                    "left": 37,
+                                    "top": 18
+                                },
+                                {
+                                    "linkType": "branch",
+                                    "linkContent": "1",
+                                    "linkText": "Home",
+                                    "linkIndex": 2,
+                                    "linkTarget": "_self",
+                                    "tileFullscreen": false,
+                                    "width": 26,
+                                    "height": 18,
+                                    "left": 12,
+                                    "top": 52
+                                },
+                                {
+                                    "linkType": "branch",
+                                    "linkContent": "2",
+                                    "linkText": "Text Article",
+                                    "linkIndex": 3,
+                                    "linkTarget": "_self",
+                                    "tileFullscreen": false,
+                                    "width": 26,
+                                    "height": 18,
+                                    "left": 62,
+                                    "top": 52
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "c71cfe56acb6": {
+                "branchName": "test2",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": 960,
+                "branchBackground": "#000000",
+                "tiles": []
+            }
+        }
+    ]
 }

@@ -254,6 +254,8 @@ button {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
+	justify-content: center;
+	min-width: 200px;
 	gap: var(--gap-xs);
 	anchor-name: --branch-dropdown;
 }

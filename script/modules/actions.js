@@ -35,7 +35,7 @@ export const actions = {
 	},
 
 	switchBranch: (el, state) => {
-		const id = Number(el.dataset.branchId);
+		const id = String(el.dataset.branchId);
 		if (!id) return;
 
 		state.setBranch(id);

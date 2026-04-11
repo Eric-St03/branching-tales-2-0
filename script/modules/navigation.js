@@ -2,31 +2,30 @@ let branchIds = [];
 let branchList = [];
 
 export function setBranchList(list) {
-	branchIds = list.map(Number);
+  branchIds = Array.from(list, String);
 }
 
 export function getCurrentIndex(branchId) {
-	return branchIds.indexOf(Number(branchId));
+  return branchIds.indexOf(String(branchId));
 }
 
 export function hasPrev(branchId) {
-	return getCurrentIndex(branchId) > 0;
+  return getCurrentIndex(branchId) > 0;
 }
 
 export function hasNext(branchId) {
-	return getCurrentIndex(branchId) < branchIds.length - 1;
+  const i = getCurrentIndex(branchId);
+  return i >= 0 && i < branchIds.length - 1;
 }
 
 export function getPrevBranchId(branchId) {
-	const i = getCurrentIndex(branchId);
-	return i > 0 ? branchIds[i - 1] : null;
+  const i = getCurrentIndex(branchId);
+  return i > 0 ? branchIds[i - 1] : null;
 }
 
 export function getNextBranchId(branchId) {
-	const i = getCurrentIndex(branchId);
-	return (i >= 0 && i < branchIds.length - 1)
-		? branchIds[i + 1]
-		: null;
+  const i = getCurrentIndex(branchId);
+  return i >= 0 && i < branchIds.length - 1 ? branchIds[i + 1] : null;
 }
 
 export function getBranchName(currentId) {

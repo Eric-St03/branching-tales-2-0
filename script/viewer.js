@@ -1,4 +1,4 @@
-import { loadBranch } from "./modules/scr-load-branch.js";
+import { loadBranch } from "./modules/load-branch.js";
 
 const url = new URL(window.location);
 
