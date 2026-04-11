@@ -303,6 +303,14 @@ button {
 .workspace .branch-navigation h3 {
 	font-size: 22px;
 	white-space: nowrap;
+	max-width: 30vw;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.workspace #branch-name-container>img {
+	height: calc(var(--gap-s) * 1.5);
+	width: min-content;
 }
 
 .workspace #button-settings {
