@@ -51,7 +51,7 @@ export function renderBranchDropdown(branches, currentId) {
         branchEl.dataset.branchId = branch.branchId;
         branchEl.popoverTargetElement = dropDown;
         branchEl.popoverTargetAction = "hide";
-        branchEl.textContent = branch.branchId + ". " + branch.branchName;
+        branchEl.textContent = branch.branchName;
         
         branchListEl.appendChild(branchEl);
     });
@@ -64,7 +64,7 @@ export function updateCurrentBranchName(currentId) {
     let currentName = getBranchName(currentId);    
 
     const el = document.getElementById("current-branch-name");
-    if (el && currentId && currentName) {
-        el.textContent = currentId + ". " + currentName;
+    if (el && currentName) {
+        el.textContent = currentName;
     }
 }
