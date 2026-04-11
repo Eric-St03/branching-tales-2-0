@@ -1,14 +1,15 @@
 import { api } from "./api.js";
+import { dispatch } from "./dispatch.js";
 import {
-    getPrevBranchId,
-    getNextBranchId
+	getPrevBranchId,
+	getNextBranchId
 } from "./navigation.js";
 
 import {
-    scrollToStartTile,
-    scrollToPreviousTile,
-    scrollToNextTile,
-    scrollToEndTile
+	scrollToStartTile,
+	scrollToPreviousTile,
+	scrollToNextTile,
+	scrollToEndTile
 } from "./tiles.js";
 
 
@@ -20,40 +21,40 @@ export const actions = {
 
 	// branch navigation  
 	previousBranch: (el, state) => {
-        const prev = getPrevBranchId(state.branchId);
-        if (!prev) return;
+		const prev = getPrevBranchId(state.branchId);
+		if (!prev) return;
 
-        state.setBranch(prev);
-    },
+		state.setBranch(prev);
+	},
 
-    nextBranch: (el, state) => {
-        const next = getNextBranchId(state.branchId);
-        if (!next) return;
+	nextBranch: (el, state) => {
+		const next = getNextBranchId(state.branchId);
+		if (!next) return;
 
-        state.setBranch(next);
-    },
+		state.setBranch(next);
+	},
 
-    switchBranch: (el, state) => {
-        const id = Number(el.dataset.branchId);
-        if (!id) return;
+	switchBranch: (el, state) => {
+		const id = Number(el.dataset.branchId);
+		if (!id) return;
 
-        state.setBranch(id);
-    },
+		state.setBranch(id);
+	},
 
 	// scroll navigation
 	scrollToStartTile: () => {
-        scrollToStartTile();
-    },
+		scrollToStartTile();
+	},
 
-    scrollToPreviousTile: () => {
-        scrollToPreviousTile();
-    },
+	scrollToPreviousTile: () => {
+		scrollToPreviousTile();
+	},
 
-    scrollToNextTile: () => {
-        scrollToNextTile();
-    },
+	scrollToNextTile: () => {
+		scrollToNextTile();
+	},
 
-    scrollToEndTile: () => {
-        scrollToEndTile();
-    }
+	scrollToEndTile: () => {
+		scrollToEndTile();
+	}
 };
