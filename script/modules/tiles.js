@@ -91,3 +91,8 @@ export function scrollToPreviousTile() {
     const current = getCurrentTileIndex();
     scrollToTile(Math.max(current - 1, 0));
 }
+
+export function refreshTiles(container) {
+    setTiles(container);
+    updateTileUI(container);
+  }

@@ -1,6 +1,6 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
-import { setTiles, updateTileUI } from "./tiles.js";
+import { refreshTiles } from "./tiles.js";
 
 export function setActiveTool(el) {
   if (!(el instanceof Element)) return;
@@ -10,31 +10,42 @@ export function setActiveTool(el) {
 }
 
 export function enableTileInsertMode(tool) {
-	const tiles = document.querySelectorAll(".tile");
-
+	const container = document.querySelector(".branch-container");
+	if (!container) return;
+  
 	removeAllInsertButtons();
-
-	tiles.forEach((tile, index) => {
-	const btn = createInsertButton(index, tool);
-	tile.after(btn);
-	});
-
-	const firstTile = tiles[0];
-	if (firstTile) {
-	const btn = createInsertButton(0);
-	firstTile.before(btn);
+  
+	const tiles = container.querySelectorAll(".tile");
+  
+	// button for empty branch
+	if (tiles.length === 0) {
+	  const btn = createInsertButton(0, tool);
+	  container.appendChild(btn);
+	  return;
 	}
-}
+  
+	tiles.forEach((tile, index) => {
+	  // button before each tile
+	  const beforeBtn = createInsertButton(index, tool);
+	  tile.before(beforeBtn);
+  
+	  // button after last tile
+	  if (index === tiles.length - 1) {
+		const afterBtn = createInsertButton(index + 1, tool);
+		tile.after(afterBtn);
+	  }
+	});
+  }
 
-export function createInsertButton(index, tool) {
+  export function createInsertButton(position, tool) {
 	const btn = document.createElement("button");
 	btn.className = "tile-insert-btn";
 	btn.textContent = "+";
 
-	btn.dataset.index = index;
+	btn.dataset.position = position;
 
 	btn.addEventListener("click", () => {
-	handleTileInsert(index + 1, tool);
+	handleTileInsert(position, tool);
 	});
 
 	return btn;
@@ -68,7 +79,7 @@ function handleTileInsert(position, tool) {
 			break;
 	}
 	
-	createTile(position, tileType);
+	createTile(position , tileType);
 }
 
 async function createTile(position, tileType) {
@@ -118,8 +129,7 @@ function insertTileIntoDOM(position, html) {
 	tiles[position].before(newTile);
 	}
 
-	setTiles(container);
-	updateTileUI(container);
+	refreshTiles(container);
 
 	enableTileInsertMode(state.activeTool);
 }
