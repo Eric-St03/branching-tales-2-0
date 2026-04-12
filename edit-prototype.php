@@ -70,17 +70,17 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		
 		<aside class="tools">
 			<div class="button-container">
-				<button><img src="media/cursor-select.svg" alt="Select Tool"></button>
+				<button data-action="setToolCursor" class="tool active-tool"><img src="media/cursor-select.svg" alt="Select Tool"></button>
 				<hr>
-				<button><img src="media/image.svg" alt="Image Tool"></button>
-				<button><img src="media/text.svg" alt="Text Tool"></button>
-				<button><img src="media/video.svg" alt="Video Tool"></button>
-				<button><img src="media/audio.svg" alt="Audio Tool"></button>
-				<button><img src="media/link.svg" alt="Link Tool"></button>
+				<button data-action="setToolImage" class="tool"><img src="media/image.svg" alt="Image Tool"></button>
+				<button data-action="setToolText" class="tool"><img src="media/text.svg" alt="Text Tool"></button>
+				<button data-action="setToolVideo" class="tool"><img src="media/video.svg" alt="Video Tool"></button>
+				<button data-action="setToolAudio" class="tool"><img src="media/audio.svg" alt="Audio Tool"></button>
+				<button data-action="setToolLink" class="tool"><img src="media/link.svg" alt="Link Tool"></button>
 				<hr>
-				<button><img src="media/image-block.svg" alt="Add Canvas Tile"></button>
-				<button><img src="media/text-block.svg" alt="Add Text Tile"></button>
-				<button><img src="media/blank-block.svg" alt="Add Blank Tile"></button>
+				<button data-action="setToolCanvasTile" class="tool"><img src="media/image-block.svg" alt="Add Canvas Tile"></button>
+				<button data-action="setToolTextTile" class="tool"><img src="media/text-block.svg" alt="Add Text Tile"></button>
+				<button data-action="setToolBlankTile" class="tool"><img src="media/blank-block.svg" alt="Add Blank Tile"></button>
 			</div>
 		</aside>
 		

@@ -2,6 +2,8 @@ export const state = {
   storyId: null,
   branchId: null,
 
+  activeTool: null,
+
   init() {
     const url = new URL(window.location);
 
@@ -19,5 +21,13 @@ export const state = {
 
     // notify the app
     document.dispatchEvent(new CustomEvent("branchChanged"));
+  },
+  
+  setTool(tool) {
+    this.activeTool = tool;
+
+    document.dispatchEvent(new CustomEvent("toolChanged", {
+      detail: { tool }
+    }));
   }
 };

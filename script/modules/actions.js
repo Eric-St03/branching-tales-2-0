@@ -1,9 +1,6 @@
-import { api } from "./api.js";
 import { dispatch } from "./dispatch.js";
-import {
-	getPrevBranchId,
-	getNextBranchId
-} from "./navigation.js";
+import { getPrevBranchId, getNextBranchId } from "./navigation.js";
+import { setActiveTool, enableTileInsertMode, removeAllInsertButtons } from './edit.js';
 
 import {
 	scrollToStartTile,
@@ -58,6 +55,61 @@ export const actions = {
 		scrollToEndTile();
 	},
 
+	// tool selection
+	setToolCursor: (el, state) => {
+		state.setTool("cursor");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+	
+	setToolImage: (el, state) => {
+		state.setTool("image");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+	
+	setToolText: (el, state) => {
+		state.setTool("text");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+	
+	setToolVideo: (el, state) => {
+		state.setTool("video");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+	
+	setToolAudio: (el, state) => {
+		state.setTool("audio");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+	
+	setToolLink: (el, state) => {
+		state.setTool("link");
+		setActiveTool(el);
+		removeAllInsertButtons();
+	},
+
+	setToolCanvasTile: (el, state) => {
+		state.setTool("canvasTile");
+		setActiveTool(el);
+		enableTileInsertMode("canvasTile");
+	},
+	
+	setToolTextTile: (el, state) => {
+		state.setTool("textTile");
+		setActiveTool(el);
+		enableTileInsertMode("textTile");
+	},
+	
+	setToolBlankTile: (el, state) => {
+		state.setTool("blankTile");
+		setActiveTool(el);
+		enableTileInsertMode("blankTile");
+	},
+
 	// edit story actions
 	addBranch: async (el, state) => {
 		const name = prompt("Branch name?");
@@ -82,23 +134,23 @@ export const actions = {
 		if (!confirm("Delete this branch?")) return;
 	  
 		const result = await dispatch({
-		  type: "DELETE_BRANCH",
-		  payload: {
-			storyId: state.storyId,
-			branchId
-		  }
+			type: "DELETE_BRANCH",
+			payload: {
+				storyId: state.storyId,
+				branchId
+			}
 		});
 	  
 		if (!result || !result.success) {
-		  if (result?.error === "last_branch") {
-			alert("You cannot delete the last branch.");
-		  }
-		  return;
+			if (result?.error === "last_branch") {
+				alert("You cannot delete the last branch.");
+			}
+			return;
 		}
 		
 		if (result.nextBranchId) {
 			state.setBranch(result.nextBranchId);
-			location.reload(); // keep it simple for now
+			location.reload();
 		}
-	  }
+	}
 };

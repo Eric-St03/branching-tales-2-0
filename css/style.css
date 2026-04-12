@@ -193,7 +193,12 @@ main.workspace {
 .workspace.horizontal .tools .button-container,
 .workspace.horizontal .scroll-navigation .button-container {
 	flex-direction: row;
-	height: 24px;
+  	box-sizing: content-box;
+}
+
+.workspace.horizontal .tools button,
+.workspace.horizontal .scroll-navigation button {
+	height: calc(24px + var(--gap-s));
 }
 
 .workspace.horizontal .scroll-navigation .button-start {
@@ -227,8 +232,13 @@ button {
 	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h / 0.4);
 	box-shadow: oklch(from var(--background) calc(l - 0.2) c h / 0.2) 0px 5px 10px;
 	border-radius: var(--gap-s);
-	padding: var(--gap-s);
+	padding: var(--gap-xs);
 	margin: 0 auto auto;
+}
+
+.workspace .scroll-navigation button,
+.workspace .tools button {
+	padding: var(--gap-xs);
 }
 
 .workspace .branch-navigation button,
@@ -321,6 +331,13 @@ button {
 
 .workspace #button-new-branch {
 	margin-left: auto;
+}
+
+/* tools */
+
+.workspace .tools .active-tool {
+	background: oklch(from var(--background) calc(l - 0.2) c h / 0.2);
+	border-radius: var(--gap-xs);
 }
 
 
