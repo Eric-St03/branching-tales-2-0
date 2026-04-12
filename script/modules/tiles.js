@@ -5,11 +5,17 @@ let container = null;
 export function setTiles(newContainer) {
     container = newContainer;
     tiles = Array.from(container.querySelectorAll("[data-tile-id]"));
+
+    if (tiles.length == 0) {
+        const placeholder = document.createElement("div");
+        placeholder.className = "tile-placeholder";
+        placeholder.textContent = "Add your first tile";
+        
+        container.appendChild(placeholder);
+    }
+
 }
 
-export function getTileCount() {
-    return tiles.length;
-}
 
 export function getCurrentTileIndex() {
     if (!tiles.length || !container) return 0;
