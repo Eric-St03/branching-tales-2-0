@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../front-controller.php';
 require_once  APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/createBranch.php";
 require_once APP_ROOT . "/functions/branch/deleteBranch.php";
+require_once APP_ROOT . "/functions/tile/addTile.php";
 
 // decode JSON body from ajax request
 $action = json_decode(file_get_contents("php://input"), true);
@@ -27,6 +28,18 @@ switch ($action["type"]) {
 		$result = deleteBranch(
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"]
+		);
+	
+		echo json_encode($result);
+		break;
+
+	case "ADD_TILE":
+
+		$result = addTile(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["position"],
+			$action["payload"]["tileType"]
 		);
 	
 		echo json_encode($result);

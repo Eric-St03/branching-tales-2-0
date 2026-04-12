@@ -19,6 +19,7 @@ main {
 .tile {
 	display: grid;
 	position: relative;
+	width: 100%;
 }
 .object {
 	grid-area: 1 / 1;
