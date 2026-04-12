@@ -1,5 +1,6 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
+import { setTiles, updateTileUI } from "./tiles.js";
 
 export function setActiveTool(el) {
   if (!(el instanceof Element)) return;
@@ -67,10 +68,10 @@ function handleTileInsert(position, tool) {
 			break;
 	}
 	
-	createBlankTile(position, tileType);
+	createTile(position, tileType);
 }
 
-async function createBlankTile(position, tileType) {
+async function createTile(position, tileType) {
 
 	const result = await dispatch({
 	type: "ADD_TILE",
@@ -84,5 +85,41 @@ async function createBlankTile(position, tileType) {
 
 	if (!result || !result.success) return;
 
-	location.reload();
+	const res = await fetch("api/tile/render.php", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+		storyId: state.storyId,
+		branchId: state.branchId,
+		tileId: result.tileId
+		})
+	});
+	
+	const html = await res.text();
+	
+	insertTileIntoDOM(position, html);
+}
+
+function insertTileIntoDOM(position, html) {
+	const container = document.querySelector(".branch-container");
+	if (!container) return;
+
+	const tiles = container.querySelectorAll(".tile");
+
+	const wrapper = document.createElement("div");
+	wrapper.innerHTML = html;
+	const newTile = wrapper.firstElementChild;
+
+	if (!newTile) return;
+
+	if (position >= tiles.length) {
+	container.appendChild(newTile);
+	} else {
+	tiles[position].before(newTile);
+	}
+
+	setTiles(container);
+	updateTileUI(container);
+
+	enableTileInsertMode(state.activeTool);
 }

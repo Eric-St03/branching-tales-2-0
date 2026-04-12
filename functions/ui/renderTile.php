@@ -6,11 +6,6 @@ include_once  APP_ROOT . "/functions/ui/getStoryStyles.php";
 
 function renderTile($tile, $tileId, $storyId, $branch) {
 
-	/* $fullscreenDirection = "width";
-	if (isset($branch["branchOrientation"]) && $branch["branchOrientation"] == "horizontal") {
-		$fullscreenDirection = "height";
-	} */
-
 	// determine which branch orientation and when to use width or height
 	$lenghtWidth = getWidthDimention($branch, "lenghtwise");
 	$crossWidth = getWidthDimention($branch, "crosswise");
