@@ -14,12 +14,14 @@ function addTile($storyId, $branchId, $position, $tileType) {
 
     $tileId = generateId();
 
+	$aspectRation = $tileType == "blank" ? "1 / 1" : "auto";
+
     $newTile = [
         $tileId => [
             "tileName" => "New Tile",
             "tileContainer" => "branch",
             "tileType" => $tileType,
-            "tileAspectRatio" => "1/1",
+            "tileAspectRatio" => $aspectRation,
             "objects" => [],
             "links" => []
         ]
