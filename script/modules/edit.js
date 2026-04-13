@@ -12,34 +12,41 @@ export function setActiveTool(el) {
 export function enableTileInsertMode(tool) {
 	const container = document.querySelector(".branch-container");
 	if (!container) return;
-  
+
 	removeAllInsertButtons();
-  
+
 	const tiles = container.querySelectorAll(".tile");
-  
+
 	// button for empty branch
 	if (tiles.length === 0) {
-	  const btn = createInsertButton(0, tool);
-	  container.appendChild(btn);
-	  return;
+		const btn = createInsertButton(0, tool);
+		container.appendChild(btn);
+		return;
 	}
-  
+
 	tiles.forEach((tile, index) => {
-	  // button before each tile
-	  const beforeBtn = createInsertButton(index, tool);
-	  tile.before(beforeBtn);
-  
-	  // button after last tile
-	  if (index === tiles.length - 1) {
-		const afterBtn = createInsertButton(index + 1, tool);
-		tile.after(afterBtn);
-	  }
+
+		if (index === 0) {
+			const beforeBtn = createInsertButton(index, tool, "first");
+			tile.insertBefore(beforeBtn, tile.firstChild)
+		} else {
+			// button before each tile
+		const beforeBtn = createInsertButton(index, tool);
+		tile.insertBefore(beforeBtn, tile.firstChild)
+		
+		// button after last tile
+		if (index === tiles.length - 1) {
+			const afterBtn = createInsertButton(index + 1, tool, "last");
+			tile.appendChild(afterBtn);
+		}
+		}
+
 	});
   }
 
-  export function createInsertButton(position, tool) {
+  export function createInsertButton(position, tool, extraClass) {
 	const btn = document.createElement("button");
-	btn.className = "tile-insert-btn";
+	btn.className = "tile-insert-btn test " + extraClass;
 	btn.textContent = "+";
 
 	btn.dataset.position = position;
