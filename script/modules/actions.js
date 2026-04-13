@@ -1,6 +1,6 @@
 import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, removeAllInsertButtons } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
 
 import {
 	scrollToStartTile,
@@ -59,37 +59,32 @@ export const actions = {
 	setToolCursor: (el, state) => {
 		state.setTool("cursor");
 		setActiveTool(el);
-		removeAllInsertButtons();
+		enableTileEditMode();
 	},
 	
 	setToolImage: (el, state) => {
 		state.setTool("image");
 		setActiveTool(el);
-		removeAllInsertButtons();
 	},
 	
 	setToolText: (el, state) => {
 		state.setTool("text");
 		setActiveTool(el);
-		removeAllInsertButtons();
 	},
 	
 	setToolVideo: (el, state) => {
 		state.setTool("video");
 		setActiveTool(el);
-		removeAllInsertButtons();
 	},
 	
 	setToolAudio: (el, state) => {
 		state.setTool("audio");
 		setActiveTool(el);
-		removeAllInsertButtons();
 	},
 	
 	setToolLink: (el, state) => {
 		state.setTool("link");
 		setActiveTool(el);
-		removeAllInsertButtons();
 	},
 
 	setToolCanvasTile: (el, state) => {

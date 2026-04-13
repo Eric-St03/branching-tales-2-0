@@ -2,6 +2,7 @@ import { state } from "./modules/state.js";
 import { loadBranch } from "./modules/load-branch.js";
 import { actions } from "./modules/actions.js";
 import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/navigation.js";
+import { enableTileEditMode } from "./modules/edit.js";
 
 // init state
 state.init();
@@ -41,13 +42,14 @@ function initBranches() {
 }
 
 // initial load
-loadBranch(state.storyId, state.branchId);
-
+loadBranch(state.storyId, state.branchId).then(() => {
+	enableTileEditMode();
+});
 
 // manage branch changes
 document.addEventListener("branchChanged", () => {
 	loadBranch(state.storyId, state.branchId);
-	updateCurrentBranchName(state.branchId)
+	updateCurrentBranchName(state.branchId);
 });
 
 // search through branches

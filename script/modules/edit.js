@@ -3,17 +3,72 @@ import { dispatch } from "./dispatch.js";
 import { refreshTiles } from "./tiles.js";
 
 export function setActiveTool(el) {
-  if (!(el instanceof Element)) return;
-  const prev = document.querySelector('.tool.active-tool');
-  if (prev && prev !== el) prev.classList.remove('active-tool');
-  el.classList.add('active-tool');
+	if (!(el instanceof Element)) return;
+	const prev = document.querySelector('.tool.active-tool');
+	if (prev && prev !== el) prev.classList.remove('active-tool');
+	el.classList.add('active-tool');
+  
+	removeAllDynamicButtons();
 }
+
+export function removeAllDynamicButtons() {
+	const buttonTypes = [".tile-insert-btn", ".tile-edit-btn"]
+	let buttons;
+
+	buttonTypes.forEach(buttonType => {
+		buttons = document.querySelectorAll(buttonType);	
+		buttons.forEach(btn => {
+			btn.removeEventListener?.("click", handleTileInsert);
+			btn.remove();
+		});
+	});
+	
+}
+
+
+// edit tiles 
+
+export function enableTileEditMode() {
+	const container = document.querySelector(".branch-container");
+	if (!container) return;
+
+	const tiles = container.querySelectorAll(".tile");
+
+	tiles.forEach((tile, index) => {
+		const beforeBtn = createTileEditButton(index);
+		tile.appendChild(beforeBtn, tile.firstChild)
+
+	});
+  }
+
+export function createTileEditButton(position) {
+	const btn = document.createElement("button");
+	
+	btn.className = "tile-edit-btn";
+	btn.textContent = '';
+	
+	btn.dataset.position = position;
+	
+	btn.addEventListener("click", () => {
+		// handleTileInsert(position, tool);
+	});
+	
+	const img = document.createElement('img');
+
+	img.src = 'media/more.svg';
+	img.alt = 'Tile Settings';
+
+	btn.appendChild(img);
+	
+	return btn;
+}
+
+
+// insert Tiles
 
 export function enableTileInsertMode(tool) {
 	const container = document.querySelector(".branch-container");
 	if (!container) return;
-
-	removeAllInsertButtons();
 
 	const tiles = container.querySelectorAll(".tile");
 
@@ -30,7 +85,7 @@ export function enableTileInsertMode(tool) {
 			const beforeBtn = createInsertButton(index, tool, "first");
 			tile.insertBefore(beforeBtn, tile.firstChild)
 		} else {
-			// button before each tile
+		// button before each tile
 		const beforeBtn = createInsertButton(index, tool);
 		tile.insertBefore(beforeBtn, tile.firstChild)
 		
@@ -42,11 +97,11 @@ export function enableTileInsertMode(tool) {
 		}
 
 	});
-  }
+}
 
-  export function createInsertButton(position, tool, extraClass) {
+export function createInsertButton(position, tool, extraClass) {
 	const btn = document.createElement("button");
-	btn.className = "tile-insert-btn test " + extraClass;
+	btn.className = "tile-insert-btn " + extraClass;
 	btn.textContent = "+";
 
 	btn.dataset.position = position;
@@ -56,14 +111,6 @@ export function enableTileInsertMode(tool) {
 	});
 
 	return btn;
-}
-
-export function removeAllInsertButtons() {
-	const buttons = document.querySelectorAll(".tile-insert-btn");
-		buttons.forEach(btn => {
-		btn.removeEventListener?.("click", handleTileInsert);
-		btn.remove();
-	});
 }
 
 function handleTileInsert(position, tool) {
