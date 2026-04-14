@@ -403,6 +403,29 @@ button {
 	font-style: italic;
 }
 
+/* Modal */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.workspace .modal {
+	background: var(--background);
+	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
+	margin: auto;
+	border-radius: var(--gap-xs);
+}
+
+#modal-large {
+	width: calc(100% - (2 * var(--gap-m)));
+	height: calc(100% - (2 * var(--gap-s)));
+}
+
+#modal-small {
+	width: min(calc(100% - (2 * var(--gap-m))), 800px);
+	height: min(calc(100% - (2 * var(--gap-m))), 500px);
+}
+
 /* 	Footer
 	===================================================*/
 

@@ -35,7 +35,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 	<link rel="stylesheet" href="css/viewer.css">
 
 </head>
-<body>
+<body class="modal-open">
 
 	<header>
 		<div class="logo">
@@ -48,6 +48,12 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 	</header>
 
 	<main class="workspace">
+
+		<dialog class="modal" id="modal-large" inert>
+			test
+		</dialog>
+
+		<dialog class="modal" id="modal-small" inert></dialog>
 
 		<section class="branch-navigation">
 			<h2><?= $storyName ?></h2>
