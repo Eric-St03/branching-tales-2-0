@@ -414,16 +414,108 @@ body.modal-open {
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
 	margin: auto;
 	border-radius: var(--gap-xs);
+	padding: var(--gap-s);
 }
 
 #modal-large {
 	width: calc(100% - (2 * var(--gap-m)));
 	height: calc(100% - (2 * var(--gap-s)));
+	padding: var(--gap-s) var(--gap-m);
 }
 
 #modal-small {
 	width: min(calc(100% - (2 * var(--gap-m))), 800px);
 	height: min(calc(100% - (2 * var(--gap-m))), 500px);
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	padding-bottom: var(--gap-s);
+}
+
+.modal h2{
+	font-size: 30px;
+}
+
+.modal h3 {
+	padding-top: var(--gap-xs);
+	font-size: 26px;
+	font-weight: 400;
+}
+
+.modal label {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.modal-header button {
+	height: var(--gap-m);
+	width: var(--gap-m);
+	border: none;
+	background: transparent;
+}
+
+.modal-body.dual-body {
+	display: flex;
+	gap: var(--gap-s);
+}
+
+.dual-body nav {
+	flex-grow: 1;
+	border-right: 1px solid var(--foreground);
+	max-width: 250px;
+}
+
+.dual-body nav ul li {
+	list-style-type: none;
+}
+
+.dual-body .modal-content {
+	flex-grow: 2;
+	max-width: 750px;
+}
+
+.modal .input-container {
+	padding: var(--gap-xs) 0;
+	width: 100%;
+}
+
+.modal input,
+.modal button,
+.modal select {
+	font-size: 18px;
+	background: oklch(from var(--background) calc(l + 0.1) c h);
+	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
+	padding: var(--gap-xs);
+	border-radius: var(--gap-xs);
+}
+
+.modal input[type="checkbox"] {
+	width: var(--gap-s);
+	aspect-ratio: 1 / 1;
+}
+
+.modal .input-checkbox,
+.modal .input-danger {
+	display: flex;
+	gap: var(--gap-xs);
+}
+
+.modal .input-danger {
+	justify-content: space-between;
+}
+
+.danger-zone {
+	border: 2px solid #d70816;
+	margin-top: var(--gap-xs);
+	padding: var(--gap-xs) var(--gap-s);
+	border-radius: var(--gap-s);
+}
+
+.danger-zone button {
+	color: #d70816;
+	border: 2px solid #d70816;
 }
 
 /* 	Footer
