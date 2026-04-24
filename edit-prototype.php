@@ -35,7 +35,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 	<link rel="stylesheet" href="css/viewer.css">
 
 </head>
-<body class="modal-open">
+<body>
 
 	<header>
 		<div class="logo">
@@ -51,66 +51,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 
 	<main class="workspace">
 
-		<dialog class="modal" id="modal-large">
-			<div class="modal-header">
-				<h2 class="story-name">Story</h2><button id="close-modal" command="close" commandfor="modal-large" autofocus><img src="media/x.svg" alt="Close Settings"></button>
-			</div>
-			<div class="modal-body dual-body">
-				<nav>
-					<label for="settings-navigation">Settings</label>
-					<ul id="settings-navigation">
-						<li>Branch</li>
-						<li>Story</li>
-					</ul>
-				</nav>
-				<div class="modal-content">
-					<h2>Branch Settings</h2>
-					<h3>General</h3>
-					<hr>
-					<div class="input-container input-text">
-						<label for="branch-name">Branch Name</label><br>
-						<input id="branch-name" name="branch-name" type="text" value="Branch Name">
-						<button id="save-branch-name">Save</button>
-					</div>
-					<div class="input-container input-text">
-						<label for="branch-background">Background Color</label><br>
-						<input id="branch-background" name="branch-background" type="text" value="ffffff">
-						<button id="save-branch-background">Save</button>
-					</div>
-					<h3>Branch Sizing</h3>
-					<hr>
-					<div class="input-container input-dropdown">
-						<label for="branch-orientation">Orientation</label><br>
-						<select name="branch-orientation" id="branch-orientation">
-							<option value="vertical" selected>Vertical</option>
-							<option value="horizontal">Horizontal</option>
-						</select>
-					</div>
-					<div class="input-container input-checkbox">
-						<input type="checkbox" name="branch-fullscreen" id="branch-fullscreen">
-						<div class="lable-groug">
-							<label for="branch-fullscreen">Fullscreen</label><br>
-							<span>Let your story take up the full <span class="story-orientation-size">width</span>.</span>
-						</div>
-					</div>
-					<div class="input-container input-text">
-						<label for="branch-max-width">Maximum width</label><br>
-						<input id="branch-max-width" name="branch-max-width" type="text" value="960">
-						<button id="save-branch-max-width">Save</button>
-					</div>
-					<h3>Danger Zone</h3>
-					<div class="danger-zone">
-						<div class="input-container input-danger">
-							<div class="lable-group">
-								<label for="branch-max-width">Delete Branch</label><br>
-								<span>Once you delete a branch, there is no going back. Please be certain!</span>
-							</div>
-							<button id="delete-branch">Save</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</dialog>
+		<dialog class="modal" id="modal-large"></dialog>
 
 		<dialog class="modal" id="modal-small">
 			<h2>Story</h2><button id="button-settings" command="close()" commandfor="modal-large" autofocus><img src="media/x.svg" alt="Close Settings"></button>
@@ -119,7 +60,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		<section class="branch-navigation">
 			<h2 class="story-name"><?= $storyName ?></h2>
 			<nav>
-				<button id="button-settings" command="show-modal" commandfor="modal-large"><img src="media/settings.svg" alt="Settings"></button>
+				<button id="button-settings" data-action="openSettings"><img src="media/settings.svg" alt="Settings"></button>
 				<button data-action="previousBranch"><img src="media/arrow-left.svg" alt="Previous Branch"></button>
 				<button popovertarget="branch-dropdown" id="branch-name-container">
 					<h3 id="current-branch-name">Branch</h3>

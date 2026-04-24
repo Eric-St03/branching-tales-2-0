@@ -5,6 +5,7 @@
 	--black: #000000;
 	--foreground: var(--black);
 	--background: var(--white);
+	--danger: #d70816;
 	
 	--gap-m: clamp(20px, 5vh, 80px);
 	--gap-s: calc(var(--gap-m) / 2);
@@ -334,8 +335,8 @@ button {
 }
 
 /* tools */
-
-.workspace .tools .active-tool {
+.workspace .tools .active-tool,
+.modal .active {
 	background: oklch(from var(--background) calc(l - 0.2) c h / 0.2);
 	border-radius: var(--gap-xs);
 }
@@ -445,8 +446,10 @@ body.modal-open {
 }
 
 .modal label {
+	display: block;
 	font-size: 18px;
 	font-weight: 700;
+	margin-bottom: 5px;
 }
 
 .modal-header button {
@@ -476,46 +479,65 @@ body.modal-open {
 	max-width: 750px;
 }
 
-.modal .input-container {
+.modal-content .input-container {
 	padding: var(--gap-xs) 0;
 	width: 100%;
 }
 
-.modal input,
-.modal button,
-.modal select {
+.modal-content input,
+.modal-content button,
+.modal-content select {
 	font-size: 18px;
 	background: oklch(from var(--background) calc(l + 0.1) c h);
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
-	padding: var(--gap-xs);
+	padding: calc(var(--gap-xs) / 2) var(--gap-xs);
 	border-radius: var(--gap-xs);
 }
 
-.modal input[type="checkbox"] {
+.modal-content input[type="checkbox"] {
 	width: var(--gap-s);
 	aspect-ratio: 1 / 1;
 }
 
-.modal .input-checkbox,
-.modal .input-danger {
+.modal-content .input-checkbox,
+.modal-content .input-danger {
 	display: flex;
 	gap: var(--gap-xs);
 }
 
-.modal .input-danger {
+.modal-content .input-danger {
 	justify-content: space-between;
 }
 
 .danger-zone {
-	border: 2px solid #d70816;
+	border: 2px solid var(--danger);
 	margin-top: var(--gap-xs);
 	padding: var(--gap-xs) var(--gap-s);
 	border-radius: var(--gap-s);
 }
 
 .danger-zone button {
-	color: #d70816;
-	border: 2px solid #d70816;
+	color: var(--danger);
+	border: 2px solid var(--danger);
+	background: oklch(from var(--danger) l c h / 0.1 );
+}
+
+.modal nav label {
+	margin-bottom: var(--gap-s);
+}
+
+.modal nav li {
+	margin-top: var(--gap-xs);
+}
+
+.modal nav button {
+	font-size: 18px;
+	text-align: left;
+	border: none;
+	background: transparent;
+	width: 100%;
+	padding: calc(var(--gap-xs) / 2) var(--gap-xs);
+	margin: 0 var(--gap-s) 0 -15px;
 }
 
 /* 	Footer

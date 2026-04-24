@@ -1,6 +1,6 @@
 import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode, showModalDialog, changeModalContent, closeModalDialog } from './edit.js';
 
 import {
 	scrollToStartTile,
@@ -104,7 +104,34 @@ export const actions = {
 		setActiveTool(el);
 		enableTileInsertMode("blankTile");
 	},
+	
+	// modals 
+	openSettings: () => {
+		const modal = "settings";
+		const modalType = "modal-large";
+		showModalDialog(modal, modalType);
+	},
 
+	closeSettings: () => {
+		const modalType = "modal-large";
+		closeModalDialog(modalType);
+	},
+
+	openBranchSettings: () => {
+		const modal = "settings";
+		const modalType = "modal-large";
+		const modalContent = "branch";
+		changeModalContent(modal, modalType, modalContent);
+	},
+
+	openStorySettings: () => {
+		const modal = "settings";
+		const modalType = "modal-large";
+		const modalContent = "story";
+		changeModalContent(modal, modalType, modalContent);
+	},
+
+	// note to me: store branch functions in a branch.js file for cleaner structure
 	// edit story actions
 	addBranch: async (el, state) => {
 		const name = prompt("Branch name?");
@@ -132,7 +159,7 @@ export const actions = {
 			type: "DELETE_BRANCH",
 			payload: {
 				storyId: state.storyId,
-				branchId
+				branchId: branchId
 			}
 		});
 	  
