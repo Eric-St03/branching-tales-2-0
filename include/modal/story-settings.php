@@ -2,9 +2,9 @@
 <h3>General</h3>
 <hr>
 <div class="input-container input-text">
-	<label for="branch-name">Story Name</label>
-	<input id="branch-name" name="branch-name" type="text" value="Branch Name">
-	<button id="save-branch-name">Save</button>
+	<label for="story-name">Story Name</label>
+	<input id="story-name" name="story-name" type="text" value="Story Name">
+	<button id="save-story-name">Save</button>
 </div>
 <h3>Danger Zone</h3>
 <div class="danger-zone">

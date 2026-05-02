@@ -1,6 +1,7 @@
 import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode, showModalDialog, changeModalContent, closeModalDialog } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
+import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
 
 import {
 	scrollToStartTile,
