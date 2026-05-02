@@ -2,6 +2,7 @@ import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
+import { saveBranchName } from './settings.js';
 
 import {
 	scrollToStartTile,
@@ -108,28 +109,19 @@ export const actions = {
 	
 	// modals 
 	openSettings: () => {
-		const modal = "settings";
-		const modalType = "modal-large";
-		showModalDialog(modal, modalType);
+		showModalDialog( "settings", "modal-large");
 	},
 
 	closeSettings: () => {
-		const modalType = "modal-large";
-		closeModalDialog(modalType);
+		closeModalDialog("modal-large");
 	},
 
 	openBranchSettings: () => {
-		const modal = "settings";
-		const modalType = "modal-large";
-		const modalContent = "branch";
-		changeModalContent(modal, modalType, modalContent);
+		changeModalContent("settings", "modal-large", "branch");
 	},
 
 	openStorySettings: () => {
-		const modal = "settings";
-		const modalType = "modal-large";
-		const modalContent = "story";
-		changeModalContent(modal, modalType, modalContent);
+		changeModalContent("settings", "modal-large", "story");
 	},
 
 	// note to me: store branch functions in a branch.js file for cleaner structure
@@ -175,5 +167,10 @@ export const actions = {
 			state.setBranch(result.nextBranchId);
 			location.reload();
 		}
+	},
+
+	// settings
+	saveBranchName: async () => {
+		saveBranchName()
 	}
 };

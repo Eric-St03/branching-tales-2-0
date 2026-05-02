@@ -3,10 +3,11 @@ header('Content-Type: text/html; charset=utf-8');
 require_once __DIR__ . '/../../front-controller.php';
 
 
-require_once  APP_ROOT . "/functions/story/getStoryData.php";
+require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/createBranch.php";
 require_once APP_ROOT . "/functions/branch/deleteBranch.php";
 require_once APP_ROOT . "/functions/tile/addTile.php";
+require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 
 // decode JSON body from ajax request
 $action = json_decode(file_get_contents("php://input"), true);
@@ -40,6 +41,17 @@ switch ($action["type"]) {
 			$action["payload"]["branchId"],
 			$action["payload"]["position"],
 			$action["payload"]["tileType"]
+		);
+	
+		echo json_encode($result);
+		break;
+
+	case "SAVE_BRANCH_NAME":
+
+		$result = saveBranchName(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["branchName"]
 		);
 	
 		echo json_encode($result);

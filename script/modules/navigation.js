@@ -1,3 +1,5 @@
+import { updateBranchName } from "./settings.js";
+
 let branchIds = [];
 let branchList = [];
 
@@ -61,9 +63,5 @@ export function renderBranchDropdown(branches, currentId) {
 
 export function updateCurrentBranchName(currentId) {
     let currentName = getBranchName(currentId);    
-
-    const el = document.getElementById("current-branch-name");
-    if (el && currentName) {
-        el.textContent = currentName;
-    }
+    updateBranchName(currentName);
 }

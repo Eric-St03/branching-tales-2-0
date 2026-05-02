@@ -4,12 +4,12 @@
 <div class="input-container input-text">
 	<label for="branch-name">Branch Name</label>
 	<input id="branch-name" name="branch-name" type="text" value="Branch Name">
-	<button id="save-branch-name">Save</button>
+	<button id="save-branch-name" data-action="saveBranchName">Save</button>
 </div>
 <div class="input-container input-text">
 	<label for="branch-background">Background Color</label>
 	<input id="branch-background" name="branch-background" type="text" value="ffffff">
-	<button id="save-branch-background">Save</button>
+	<button id="save-branch-background" data-action="saveBranchName">Save</button>
 </div>
 <h3>Branch Sizing</h3>
 <hr>
@@ -30,7 +30,7 @@
 <div class="input-container input-text">
 	<label for="branch-max-width">Maximum width</label>
 	<input id="branch-max-width" name="branch-max-width" type="text" value="960">
-	<button id="save-branch-max-width">Save</button>
+	<button id="save-branch-max-width" data-action="saveBranchMaxWidth">Save</button>
 </div>
 <h3>Danger Zone</h3>
 <div class="danger-zone">
