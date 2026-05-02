@@ -39,6 +39,24 @@ export async function saveBranchBackground() {
 	updateBranchBackground(branchBackground);
 }
 
+export async function saveBranchTileSize() {
+
+	const branchTileSize = document.getElementById("branch-max-width").value;
+	
+	const result = await dispatch({
+		type: "SAVE_BRANCH_TILE_SIZE",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			branchTileSize: branchTileSize
+		}
+	});
+	
+	if (!result) return;
+
+	updateBranchTileSize(branchTileSize, result.crossWidthType);
+}
+
 // update ui / preview
 
 export function updateBranchName(branchName) {
@@ -54,3 +72,23 @@ export function updateBranchBackground(branchBackground) {
 		el.style.background = branchBackground;
 	}
 }
+
+
+export function updateBranchTileSize(branchTileSize, crossWidthType, fullscreen) {
+	const els = document.querySelectorAll(".tile");
+	if (!els.length || crossWidthType == null || branchTileSize == null) return;
+  
+	let size;
+
+	if (fullscreen) size = branchTileSize + "%";
+	else size = branchTileSize + "px";
+  
+	const map = { "max-width": "maxWidth", "width": "width", "height": "height" };
+	const prop = map[crossWidthType];
+  
+	els.forEach(el => {
+	  if (prop) el.style[prop] = size;
+	  else el.style.setProperty(crossWidthType, size);
+	});
+  }
+  

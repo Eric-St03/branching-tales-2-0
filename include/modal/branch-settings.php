@@ -30,7 +30,7 @@
 <div class="input-container input-text">
 	<label for="branch-max-width">Maximum width</label>
 	<input id="branch-max-width" name="branch-max-width" type="text" value="960">
-	<button id="save-branch-max-width" data-action="saveBranchMaxWidth">Save</button>
+	<button id="save-branch-max-width" data-action="saveBranchTileSize">Save</button>
 </div>
 <h3>Danger Zone</h3>
 <div class="danger-zone">

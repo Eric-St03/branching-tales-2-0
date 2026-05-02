@@ -67,4 +67,15 @@ switch ($action["type"]) {
 	
 		echo json_encode($result);
 		break;
+	
+	case "SAVE_BRANCH_TILE_SIZE":
+
+		$result = saveBranchTileSize(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["branchTileSize"]
+		);
+	
+		echo json_encode($result);
+		break;
 }

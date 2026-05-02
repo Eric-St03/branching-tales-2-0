@@ -48,6 +48,8 @@ function getBranchTileSize($branch) {
 			$tileSize = "100%";
 		} else if (isset($branch["branchTileSize"])) {
 			$tileSize = $branch["branchTileSize"] . "px";
+		} else {
+			return;
 		}
 	}
 	return $tileSize;

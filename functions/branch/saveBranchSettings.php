@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../front-controller.php';
 
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
+require_once APP_ROOT . "/functions/ui/getStoryStyles.php";
 
 function saveBranchName($storyId, $branchId, $branchName) {
 
@@ -30,5 +31,28 @@ function saveBranchBackground($storyId, $branchId, $branchBackground) {
 
 	return [
 		"success" => $success
+	];
+}
+
+function saveBranchTileSize($storyId, $branchId, $branchTileSize) {
+
+	$storyData = getStoryData($storyId);
+
+	$branch = &getBranch($storyData, $branchId);
+
+	$branch["branchTileSize"] = $branchTileSize;
+
+	$success = saveStoryData($storyId, $storyData);
+
+	$crossWidth = getWidthDimention($branch, "crosswise");
+
+	$crossWidthType = $crossWidth;
+	if (getBranchOrientation($branch) == "column") {
+		$crossWidthType = "max-" . $crossWidth;
+	}
+
+	return [
+		"success" => $success,
+		"crossWidthType" => $crossWidthType
 	];
 }
