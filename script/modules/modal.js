@@ -12,11 +12,15 @@ export async function showModalDialog(modal, modalType) {
   
 	dialog.innerHTML = modalContentElement;
 
+	dialog.classList.add("loading");
+
 	if (modalType == "modal-large") {
 		changeModalContent(modal, modalType, "branch")
 	} else {
 		await populateModalContent(modal);
 	}
+
+	dialog.classList.remove("loading");
   
 	if (typeof dialog.showModal === 'function') {
 	  	dialog.showModal();

@@ -433,6 +433,8 @@ body.modal-open {
 	display: flex;
 	justify-content: space-between;
 	padding-bottom: var(--gap-s);
+	position: relative;
+	z-index: 20;
 }
 
 .modal h2{
@@ -538,6 +540,24 @@ body.modal-open {
 	width: 100%;
 	padding: calc(var(--gap-xs) / 2) var(--gap-xs);
 	margin: 0 var(--gap-s) 0 -15px;
+}
+
+.modal.loading::before {
+	content: "loading...";
+	box-sizing: border-box;
+	padding: 45vh 0;
+	text-align: center;
+	font-size: 28px;
+	font-weight: 700;
+	color: black;
+	width: 100%;
+	height: 100%;
+	background: rgba(79, 79, 79, 0.4);
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 19;
 }
 
 /* 	Footer
