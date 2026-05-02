@@ -31,3 +31,39 @@ export const state = {
     }));
   }
 };
+
+
+export async function getStoryData() {
+	
+	const res = await fetch("./api/story/data.php", {
+		method: "POST",
+		headers: {"Content-Type": "application/json"},
+		body: JSON.stringify({
+			storyId: state.storyId
+		})
+	});
+
+	const data = await res.json();
+	if (!data.success) return null;
+  console.log(data.story);
+
+	return data.story;
+}
+
+export async function getBranchData() {
+	
+	const res = await fetch("./api/branch/data.php", {
+		method: "POST",
+		headers: {"Content-Type": "application/json"},
+		body: JSON.stringify({
+			storyId: state.storyId,
+			branchId: state.branchId
+		})
+	});
+
+	const data = await res.json();
+	if (!data.success) return null;
+  console.log(data.branch);
+  
+	return data.branch;
+}

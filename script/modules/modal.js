@@ -1,4 +1,5 @@
-import { state } from "./state.js";
+import { state, getStoryData, getBranchData } from "./state.js";
+import { updateStoryName } from "./settings.js";
 
 export async function showModalDialog(modal, modalType) {
 	const body = document.getElementsByTagName("body")[0];
@@ -15,6 +16,8 @@ export async function showModalDialog(modal, modalType) {
 	dialog.classList.add("loading");
 
 	if (modalType == "modal-large") {
+		const storyData = await getStoryData();
+		updateStoryName(storyData["storyName"]);
 		changeModalContent(modal, modalType, "branch")
 	} else {
 		await populateModalContent(modal);
@@ -90,20 +93,8 @@ async function populateModalContent(modal) {
 	}
 		
 async function populateBranchSettings() {
-	
-	const res = await fetch("./api/branch/data.php", {
-		method: "POST",
-		headers: {"Content-Type": "application/json"},
-		body: JSON.stringify({
-			storyId: state.storyId,
-			branchId: state.branchId
-		})
-	});
 
-	const data = await res.json();
-	if (!data.success) return;
-
-	const branch = data.branch;
+	const branch = await getBranchData();
 
 	document.getElementById("branch-name").value = branch.branchName || "";
 	document.getElementById("branch-background").value = branch.branchBackground || "";
@@ -113,19 +104,8 @@ async function populateBranchSettings() {
 }
 
 async function populateStorySettings() {
-	
-	const res = await fetch("./api/story/data.php", {
-		method: "POST",
-		headers: {"Content-Type": "application/json"},
-		body: JSON.stringify({
-			storyId: state.storyId
-		})
-	});
 
-	const data = await res.json();
-	if (!data.success) return;
-
-	const story = data.story;
+	const story = await getStoryData();
 
 	document.getElementById("story-name").value = story.storyName || "";
 }

@@ -1,8 +1,9 @@
-import { state } from "./modules/state.js";
+import { state, getStoryData } from "./modules/state.js";
 import { loadBranch } from "./modules/load-branch.js";
 import { actions } from "./modules/actions.js";
 import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/navigation.js";
 import { enableTileEditMode } from "./modules/edit.js";
+import { updateStoryName } from "./modules/settings.js";
 
 // init state
 state.init();
@@ -45,6 +46,10 @@ function initBranches() {
 loadBranch(state.storyId, state.branchId).then(() => {
 	enableTileEditMode();
 });
+
+// load story name
+const storyData = await getStoryData();
+updateStoryName(storyData["storyName"]);
 
 // manage branch changes
 document.addEventListener("branchChanged", () => {

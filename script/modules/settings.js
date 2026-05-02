@@ -3,6 +3,23 @@ import { dispatch } from "./dispatch.js";
 
 // update story data
 
+export async function saveStoryName() {
+
+	const storyName = document.getElementById("story-name").value;
+
+	const result = await dispatch({
+		type: "SAVE_STORY_NAME",
+		payload: {
+			storyId: state.storyId,
+			storyName: storyName
+		}
+	});
+	
+	if (!result) return;
+
+	updateStoryName(storyName);
+}
+
 export async function saveBranchName() {
 
 	const branchName = document.getElementById("branch-name").value;
@@ -58,6 +75,16 @@ export async function saveBranchTileSize() {
 }
 
 // update ui / preview
+
+export function updateStoryName(storyName) {
+	const els = document.querySelectorAll(".story-name");
+
+	if (!els.length || storyName == null ) return;
+
+	els.forEach(el => {
+		el.textContent = storyName;
+	});
+}
 
 export function updateBranchName(branchName) {
 	const el = document.getElementById("current-branch-name");

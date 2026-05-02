@@ -58,7 +58,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 		</dialog>
 
 		<section class="branch-navigation">
-			<h2 class="story-name"><?= $storyName ?></h2>
+			<h2 class="story-name">Story</h2>
 			<nav>
 				<button id="button-settings" data-action="openSettings"><img src="media/settings.svg" alt="Settings"></button>
 				<button data-action="previousBranch"><img src="media/arrow-left.svg" alt="Previous Branch"></button>

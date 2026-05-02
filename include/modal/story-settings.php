@@ -4,7 +4,7 @@
 <div class="input-container input-text">
 	<label for="story-name">Story Name</label>
 	<input id="story-name" name="story-name" type="text" value="Story Name">
-	<button id="save-story-name">Save</button>
+	<button id="save-story-name" data-action="saveStoryName">Save</button>
 </div>
 <h3>Danger Zone</h3>
 <div class="danger-zone">
