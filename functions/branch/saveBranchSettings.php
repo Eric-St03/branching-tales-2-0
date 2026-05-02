@@ -17,3 +17,18 @@ function saveBranchName($storyId, $branchId, $branchName) {
 		"success" => $success
 	];
 }
+
+function saveBranchBackground($storyId, $branchId, $branchBackground) {
+
+	$storyData = getStoryData($storyId);
+
+	$branch = &getBranch($storyData, $branchId);
+
+	$branch["branchBackground"] = $branchBackground;
+
+	$success = saveStoryData($storyId, $storyData);
+
+	return [
+		"success" => $success
+	];
+}

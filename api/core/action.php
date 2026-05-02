@@ -56,4 +56,15 @@ switch ($action["type"]) {
 	
 		echo json_encode($result);
 		break;
+	
+	case "SAVE_BRANCH_BACKGROUND":
+
+		$result = saveBranchBackground(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["branchBackground"]
+		);
+	
+		echo json_encode($result);
+		break;
 }

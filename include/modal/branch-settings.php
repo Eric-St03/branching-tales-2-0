@@ -9,7 +9,7 @@
 <div class="input-container input-text">
 	<label for="branch-background">Background Color</label>
 	<input id="branch-background" name="branch-background" type="text" value="ffffff">
-	<button id="save-branch-background" data-action="saveBranchName">Save</button>
+	<button id="save-branch-background" data-action="saveBranchBackground">Save</button>
 </div>
 <h3>Branch Sizing</h3>
 <hr>
