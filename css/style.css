@@ -346,10 +346,10 @@ button {
 	position: absolute;
 	top: calc(50% - 30px);;
 	z-index: 9990;
-	width: 30px;
+	width: 28px;
 	aspect-ratio: 1 / 2;
 	border-radius: var(--gap-s);
-	right: -5px;
+	right: 0;
 	background: oklch(from var(--background) calc(l + 0.1) c h);
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
 	border-top-right-radius: 0;
