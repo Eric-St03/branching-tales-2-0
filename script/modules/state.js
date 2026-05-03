@@ -45,7 +45,6 @@ export async function getStoryData() {
 
 	const data = await res.json();
 	if (!data.success) return null;
-  console.log(data.story);
 
 	return data.story;
 }
@@ -63,7 +62,6 @@ export async function getBranchData() {
 
 	const data = await res.json();
 	if (!data.success) return null;
-  console.log(data.branch);
   
 	return data.branch;
 }
