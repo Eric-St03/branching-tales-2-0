@@ -1,0 +1,98 @@
+import { state } from "./state.js";
+import { actions } from "./actions.js";
+
+
+// Context management
+function getCurrentContext() {
+	const modalLarge = document.getElementById("modal-large");
+	const modalSmall = document.getElementById("modal-small");
+
+	if (modalSmall?.open) return "modal-small";
+	if (modalLarge?.open) return "modal-large";
+
+	return "editor";
+}
+
+// Key mapping
+const keymap = {
+	editor: {
+		"v": "setToolCursor",
+		"i": "setToolImage",
+		"t": "setToolText",
+		"y": "setToolVideo",
+		"a": "setToolAudio",
+		"l": "setToolLink",
+		"Shift+C": "setToolCanvasTile",
+		"Shift+T": "setToolTextTile",
+		"Shift+B": "setToolBlankTile",
+		"Ctrl+Shift+p": "preview",
+		"Ctrl+,": "openSettings",
+		"Ctrl+z": "undo",
+		"Ctrl+Shift+z": "redo",
+		"ArrowLeft": "previousBranch",
+		"ArrowRight": "nextBranch",
+		"Home": "scrollToStartTile",
+		"End": "scrollToEndTile",
+		"ArrowUp": "scrollToPreviousTile",
+		"ArrowDown": "scrollToNextTile"
+	},
+
+	"modal-large": {
+		Escape: "closeSettings"
+	},
+
+	"modal-small": {
+		Escape: "closeModal"
+	}
+};
+
+// Key handling
+
+function buildKeyString(e) {
+	let key = "";
+
+	if (e.ctrlKey) key += "Ctrl+";
+	if (e.shiftKey) key += "Shift+";
+	if (e.altKey) key += "Alt+";
+
+	key += e.key;
+
+	return key;
+}
+
+function handleKeydown(e) {
+	const context = getCurrentContext();
+	const map = keymap[context];
+	if (!map) return;
+  
+	const key = buildKeyString(e);
+	const actionName = map[key];
+	if (!actionName) return;
+  
+	const action = actions[actionName];
+	if (!action) return;
+  
+	let el = document.querySelector(`[data-action="${actionName}"]`) || null;
+  
+	e.preventDefault();
+	action(el, state, e);
+}
+
+// Click Handling
+
+function handleClick(e) {
+	const button = e.target.closest("[data-action]");
+	if (!button) return;
+
+	const action = button.dataset.action;
+
+	if (actions[action]) {
+		actions[action](button, state);
+	}
+}
+
+// Initialize the interactions
+export function initInteractions() {
+	document.addEventListener("click", handleClick);
+	document.addEventListener("keydown", handleKeydown);
+}

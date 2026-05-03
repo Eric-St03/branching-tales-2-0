@@ -108,8 +108,16 @@ export const actions = {
 	},
 	
 	// modals 
+	openModal: () => {
+		showModalDialog(modal, "modal-small");
+	},
+
+	closeModal: () => {
+		closeModalDialog("modal-small");
+	},
+
 	openSettings: () => {
-		showModalDialog( "settings", "modal-large");
+		showModalDialog("settings", "modal-large");
 	},
 
 	closeSettings: () => {

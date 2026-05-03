@@ -1,6 +1,6 @@
 import { state, getStoryData } from "./modules/state.js";
 import { loadBranch } from "./modules/load-branch.js";
-import { actions } from "./modules/actions.js";
+import { initInteractions } from "./modules/interactions.js";
 import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/navigation.js";
 import { enableTileEditMode } from "./modules/edit.js";
 import { updateStoryName } from "./modules/settings.js";
@@ -70,16 +70,7 @@ document.getElementById("filter-search")?.addEventListener("input", (e) => {
 
 
 // button actions
-document.addEventListener("click", (e) => {
-	const button = e.target.closest("[data-action]");
-	if (!button) return;
-
-	const action = button.dataset.action;
-
-	if (actions[action]) {
-		actions[action](button, state);
-	}
-});
+initInteractions()
 
 
 // browser navigation
