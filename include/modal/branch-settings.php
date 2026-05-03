@@ -16,8 +16,8 @@
 <div class="input-container input-dropdown">
 	<label for="branch-orientation">Orientation</label>
 	<select name="branch-orientation" id="branch-orientation">
-		<option value="vertical" selected>Vertical</option>
-		<option value="horizontal">Horizontal</option>
+		<option data-action="saveBranchOrientation" value="vertical" selected>Vertical</option>
+		<option data-action="saveBranchOrientation" value="horizontal">Horizontal</option>
 	</select>
 </div>
 <div class="input-container input-checkbox">

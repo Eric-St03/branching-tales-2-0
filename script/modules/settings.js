@@ -1,5 +1,7 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
+import { loadBranch } from "./load-branch.js";
+import { enableTileEditMode } from "./edit.js";
 
 // update story data
 
@@ -72,6 +74,29 @@ export async function saveBranchTileSize() {
 	if (!result) return;
 
 	updateBranchTileSize(branchTileSize, result.crossWidthType);
+}
+
+export async function saveBranchOrientation(el) {
+
+	const branchOrientation = el.value;
+	
+	const result = await dispatch({
+		type: "SAVE_BRANCH_ORIENTATION",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			branchOrientation: branchOrientation
+		}
+	});
+	
+	if (!result) return;
+
+	loadBranch(state.storyId, state.branchId).then(() => {
+		
+		if (state.activeTool == "cursor" || state.activeTool == null) {
+			enableTileEditMode();
+		}
+	});
 }
 
 // update ui / preview

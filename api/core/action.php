@@ -89,4 +89,15 @@ switch ($action["type"]) {
 	
 		echo json_encode($result);
 		break;
+
+	case "SAVE_BRANCH_ORIENTATION":
+
+		$result = saveBranchOrientation(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["branchOrientation"]
+		);
+	
+		echo json_encode($result);
+		break;
 }

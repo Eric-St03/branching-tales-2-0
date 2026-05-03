@@ -56,3 +56,18 @@ function saveBranchTileSize($storyId, $branchId, $branchTileSize) {
 		"crossWidthType" => $crossWidthType
 	];
 }
+
+function saveBranchOrientation($storyId, $branchId, $branchOrientation) {
+
+	$storyData = getStoryData($storyId);
+
+	$branch = &getBranch($storyData, $branchId);
+
+	$branch["branchOrientation"] = $branchOrientation;
+
+	$success = saveStoryData($storyId, $storyData);
+
+	return [
+		"success" => $success
+	];
+}
