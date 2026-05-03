@@ -1,7 +1,6 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
-import { loadBranch } from "./load-branch.js";
-import { enableTileEditMode } from "./edit.js";
+import { reloadBranch } from "./load-branch.js";
 
 // update story data
 
@@ -91,12 +90,26 @@ export async function saveBranchOrientation(el) {
 	
 	if (!result) return;
 
-	loadBranch(state.storyId, state.branchId).then(() => {
-		
-		if (state.activeTool == "cursor" || state.activeTool == null) {
-			enableTileEditMode();
+	reloadBranch();
+}
+
+export async function saveBranchFullscreen(el) {
+
+	const branchFullscreen = el.checked;
+	
+	const result = await dispatch({
+		type: "SAVE_BRANCH_FULLSCREEN",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			branchFullscreen: branchFullscreen
 		}
 	});
+	
+	if (!result) return;
+
+	reloadBranch();
+
 }
 
 // update ui / preview

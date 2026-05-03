@@ -7,7 +7,7 @@
             "1": {
                 "branchName": "scrollytelling-introduction",
                 "branchOrientation": "vertical",
-                "branchFullscreen": false,
+                "branchFullscreen": true,
                 "branchTileSize": "960",
                 "branchBackground": "#dcdefa",
                 "tiles": [

@@ -1,5 +1,7 @@
+import { state } from "./state.js";
 import { setupVisible, setupClick } from "./lottie-playmode.js";
 import { setTiles, updateTileUI } from "./tiles.js";
+import { enableTileEditMode } from "./edit.js";
 
 let controller = null;
 
@@ -120,4 +122,16 @@ function initInsertedLotties(container) {
         if (playmode === 'visible') setupVisible(anim);
         if (playmode === 'click') setupClick(anim);
     });
+}
+
+
+export function reloadBranch() {
+	
+	loadBranch(state.storyId, state.branchId).then(() => {
+		
+		if (state.activeTool == "cursor" || state.activeTool == null) {
+			enableTileEditMode();
+		}
+	});
+  
 }

@@ -100,4 +100,15 @@ switch ($action["type"]) {
 	
 		echo json_encode($result);
 		break;
+	
+	case "SAVE_BRANCH_FULLSCREEN":
+
+		$result = saveBranchFullscreen(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["branchFullscreen"]
+		);
+	
+		echo json_encode($result);
+		break;
 }

@@ -21,7 +21,7 @@
 	</select>
 </div>
 <div class="input-container input-checkbox">
-	<input type="checkbox" name="branch-fullscreen" id="branch-fullscreen">
+	<input type="checkbox" name="branch-fullscreen" id="branch-fullscreen" data-action="saveBranchFullscreen">
 	<div class="lable-groug">
 		<label for="branch-fullscreen">Fullscreen</label>
 		<span>Let your story take up the full <span class="story-orientation-size">width</span>.</span>

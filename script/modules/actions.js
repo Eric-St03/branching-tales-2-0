@@ -2,7 +2,7 @@ import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
-import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation } from './settings.js';
+import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 
 import {
 	scrollToStartTile,
@@ -188,5 +188,9 @@ export const actions = {
 
 	saveBranchOrientation: async (el) => {
 		saveBranchOrientation(el);
+	},
+	
+	saveBranchFullscreen: async (el) => {
+		saveBranchFullscreen(el);
 	}
 };

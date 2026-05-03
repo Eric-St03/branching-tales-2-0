@@ -71,3 +71,18 @@ function saveBranchOrientation($storyId, $branchId, $branchOrientation) {
 		"success" => $success
 	];
 }
+
+function saveBranchFullscreen ($storyId, $branchId, $branchFullscreen) {
+
+	$storyData = getStoryData($storyId);
+
+	$branch = &getBranch($storyData, $branchId);
+
+	$branch["branchFullscreen"] = $branchFullscreen;
+
+	$success = saveStoryData($storyId, $storyData);
+
+	return [
+		"success" => $success
+	];
+}
