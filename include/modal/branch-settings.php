@@ -39,6 +39,6 @@
 			<label for="delete-branch">Delete Branch</label>
 			<span>Once you delete a branch, there is no going back. Please be certain!</span>
 		</div>
-		<button id="delete-branch">Delete</button>
+		<button id="delete-branch" data-action="deleteBranch">Delete</button>
 	</div>
 </div>

@@ -3,13 +3,8 @@ import { getPrevBranchId, getNextBranchId } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
-
-import {
-	scrollToStartTile,
-	scrollToPreviousTile,
-	scrollToNextTile,
-	scrollToEndTile
-} from "./tiles.js";
+import { addBranch, deleteBranch } from "./branches.js";
+import { scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
 
 
 export const actions = {
@@ -135,46 +130,12 @@ export const actions = {
 	// note to me: store branch functions in a branch.js file for cleaner structure
 	// edit story actions
 	addBranch: async (el, state) => {
-		const name = prompt("Branch name?");
-		if (!name) return;
-	  
-		const result = await dispatch({
-			type: "CREATE_BRANCH",
-			payload: {
-				storyId: state.storyId,
-				branchName: name
-			}
-		});
-	  
-		if (!result) return;
-	  
-		state.setBranch(result.branchId);
+		addBranch(el, state);
 	},
-
+	
 	deleteBranch: async (el, state) => {
-		const branchId = state.branchId;
-	  
-		if (!confirm("Delete this branch?")) return;
-	  
-		const result = await dispatch({
-			type: "DELETE_BRANCH",
-			payload: {
-				storyId: state.storyId,
-				branchId: branchId
-			}
-		});
-	  
-		if (!result || !result.success) {
-			if (result?.error === "last_branch") {
-				alert("You cannot delete the last branch.");
-			}
-			return;
-		}
+		deleteBranch(el, state);
 		
-		if (result.nextBranchId) {
-			state.setBranch(result.nextBranchId);
-			location.reload();
-		}
 	},
 
 	// settings
