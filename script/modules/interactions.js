@@ -82,17 +82,36 @@ function handleKeydown(e) {
 
 function handleClick(e) {
 	const button = e.target.closest("[data-action]");
-	if (!button) return;
 
-	const action = button.dataset.action;
+	const objectEl = e.target.closest(".object");
 
-	if (actions[action]) {
-		actions[action](button, state);
+	if (button) {
+		const action = button.dataset.action;
+
+		if (actions[action]) {
+			actions[action](button, state);
+		}
+	} 
+
+	if (objectEl && state.activeTool === "cursor") {
+		e.stopPropagation();
+
+		state.setSelectedObject(objectEl);
+		console.log("select");
+		
+		return;
 	}
+
+	if (!e.target.closest(".object")) {
+		state.clearSelectedObject();
+	}
+	
 }
 
 // Initialize the interactions
 export function initInteractions() {
 	document.addEventListener("click", handleClick);
 	document.addEventListener("keydown", handleKeydown);
+	
+	
 }

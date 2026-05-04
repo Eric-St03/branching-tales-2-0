@@ -84,3 +84,16 @@ window.addEventListener("popstate", (e) => {
 		loadBranch(state.storyId, state.branchId);
 	}
 });
+
+// Object interaction management
+	document.addEventListener("objectSelected", (e) => {
+		document.querySelectorAll(".object.selected")
+		  .forEach(el => el.classList.remove("selected"));
+	  
+		e.detail.el.classList.add("selected");
+	  });
+	  
+	  document.addEventListener("objectDeselected", () => {
+		document.querySelectorAll(".object.selected")
+		  .forEach(el => el.classList.remove("selected"));
+	  });

@@ -3,6 +3,7 @@ export const state = {
   branchId: null,
 
   activeTool: null,
+  selectedObject: null,
 
   init() {
     const url = new URL(window.location);
@@ -29,6 +30,21 @@ export const state = {
     document.dispatchEvent(new CustomEvent("toolChanged", {
       detail: { tool }
     }));
+  },
+
+  setSelectedObject(el) {
+    this.selectedObject = el;
+
+    document.dispatchEvent(new CustomEvent("objectSelected", {
+      detail: { el }
+    }));
+    
+  },
+
+  clearSelectedObject() {
+    this.selectedObject = null;
+
+    document.dispatchEvent(new CustomEvent("objectDeselected"));
   }
 };
 
