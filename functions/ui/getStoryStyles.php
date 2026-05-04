@@ -57,7 +57,7 @@ function getBranchTileSize($branch) {
 
 function getHorizontalObjectSizing($branch) {
 	if (getBranchOrientation($branch) == "row") {
-		$horizontalObjectSizing = "max-height: var(--vertical-height); width: auto !important;";
+		$horizontalObjectSizing = "max-height: var(--vertical-height); width: fit-content !important;";
 	} else {
 		$horizontalObjectSizing = "";
 	}

@@ -61,7 +61,7 @@ function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $bra
 			$style = $object["style"];
 		}
 
-		$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: auto; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
+		$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: fit-content; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
 
 		if ($object["objectType"] == "image") {
 			$tileObjects .= renderImageObject($objectPath, $objectId, $objectPosition);
