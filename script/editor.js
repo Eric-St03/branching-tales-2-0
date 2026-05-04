@@ -2,7 +2,7 @@ import { state, getStoryData } from "./modules/state.js";
 import { loadBranch } from "./modules/load-branch.js";
 import { initInteractions } from "./modules/interactions.js";
 import { setBranchList, renderBranchDropdown, updateCurrentBranchName } from "./modules/navigation.js";
-import { enableTileEditMode } from "./modules/edit.js";
+import { selectDefaultCursor } from "./modules/edit.js";
 import { updateStoryName } from "./modules/settings.js";
 
 // init state
@@ -43,9 +43,7 @@ function initBranches() {
 }
 
 // initial load
-loadBranch(state.storyId, state.branchId).then(() => {
-	enableTileEditMode();
-});
+loadBranch(state.storyId, state.branchId)
 
 // load story name
 const storyData = await getStoryData();
@@ -71,7 +69,7 @@ document.getElementById("filter-search")?.addEventListener("input", (e) => {
 
 // button actions
 initInteractions()
-
+selectDefaultCursor();
 
 // browser navigation
 window.addEventListener("popstate", (e) => {
@@ -85,15 +83,3 @@ window.addEventListener("popstate", (e) => {
 	}
 });
 
-// Object interaction management
-	document.addEventListener("objectSelected", (e) => {
-		document.querySelectorAll(".object.selected")
-		  .forEach(el => el.classList.remove("selected"));
-	  
-		e.detail.el.classList.add("selected");
-	  });
-	  
-	  document.addEventListener("objectDeselected", () => {
-		document.querySelectorAll(".object.selected")
-		  .forEach(el => el.classList.remove("selected"));
-	  });

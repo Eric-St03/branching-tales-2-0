@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { setupVisible, setupClick } from "./lottie-playmode.js";
 import { setTiles, updateTileUI } from "./tiles.js";
-import { enableTileEditMode } from "./edit.js";
+import { selectDefaultCursor } from "./edit.js";
 
 let controller = null;
 
@@ -99,6 +99,7 @@ export async function loadBranch(storyId, branchId) {
             window.addEventListener("scroll", onScrollUpdate);
         }
     }
+    window.dispatchEvent(new CustomEvent('app-branch-ready', { detail: { branchId } }));
 }
 
 
@@ -130,7 +131,7 @@ export function reloadBranch() {
 	loadBranch(state.storyId, state.branchId).then(() => {
 		
 		if (state.activeTool == "cursor" || state.activeTool == null) {
-			enableTileEditMode();
+			selectDefaultCursor();
 		}
 	});
   

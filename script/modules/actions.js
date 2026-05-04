@@ -127,7 +127,6 @@ export const actions = {
 		changeModalContent("settings", "modal-large", "story");
 	},
 
-	// note to me: store branch functions in a branch.js file for cleaner structure
 	// edit story actions
 	addBranch: async (el, state) => {
 		addBranch(el, state);

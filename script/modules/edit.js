@@ -11,6 +11,65 @@ export function setActiveTool(el) {
 	removeAllDynamicButtons();
 }
 
+
+  export function waitForSelector(selector, { timeout = 5000, stableMs = 50 } = {}) {
+	return new Promise((resolve, reject) => {
+	  // immediate check
+	  let el = document.querySelector(selector);
+	  if (el) {
+		if (!stableMs) return resolve(el);
+		// ensure stability
+		const timer = setTimeout(() => resolve(document.querySelector(selector)), stableMs);
+		return;
+	  }
+  
+	  const obs = new MutationObserver(() => {
+		const found = document.querySelector(selector);
+		if (!found) return;
+		// stop observing and ensure the element remains for stableMs (to avoid transient nodes)
+		obs.disconnect();
+		if (!stableMs) return resolve(found);
+  
+		const stableTimer = setTimeout(() => {
+		  // element might have been removed during stable wait; verify again
+		  const stillThere = document.querySelector(selector);
+		  if (stillThere) resolve(stillThere);
+		  else reject(new Error('element disappeared during stability wait'));
+		}, stableMs);
+
+		const removalObs = new MutationObserver(() => {
+		  if (!document.contains(found)) {
+			removalObs.disconnect();
+			clearTimeout(stableTimer);
+			reject(new Error('element removed before becoming stable'));
+		  }
+		});
+		removalObs.observe(document.documentElement, { childList: true, subtree: true });
+	  });
+  
+	  obs.observe(document.documentElement, { childList: true, subtree: true });
+  
+	  // timeout handling
+	  let to;
+	  if (timeout) {
+		to = setTimeout(() => {
+		  obs.disconnect();
+		  reject(new Error('timeout waiting for selector: ' + selector));
+		}, timeout);
+	  }
+
+	});
+  }
+
+  export async function selectDefaultCursor() {
+	try {
+	  const cursorBtn = await waitForSelector('[data-action="setToolCursor"]', { timeout: 10000, stableMs: 50 });
+	  cursorBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
+	} catch (err) {
+	  console.error('selectDefaultCursor failed:', err);
+	}
+  }
+
 export function removeAllDynamicButtons() {
 	const buttonTypes = [".tile-insert-btn", ".tile-edit-btn"]
 	let buttons;

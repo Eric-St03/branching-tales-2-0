@@ -1,5 +1,5 @@
 import { dispatch } from "./dispatch.js";
-import { reloadBranch } from "./load-branch.js";
+import { enableTileEditMode } from "./edit.js";
 
 export async function addBranch(el, state) {
 	const name = prompt("Branch name?");
@@ -40,5 +40,8 @@ export async function deleteBranch(el, state) {
 	
 	if (result.nextBranchId) {
 		state.setBranch(result.nextBranchId);
+		if (state.activeTool == "cursor" || state.activeTool == null) {
+			enableTileEditMode();
+		}
 	}
 }

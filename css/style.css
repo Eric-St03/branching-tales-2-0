@@ -5,7 +5,9 @@
 	--black: #000000;
 	--foreground: var(--black);
 	--background: var(--white);
-	--danger: #d70816;
+	--danger: #BB4430;
+	--success: #527E3A;
+	--selected: #718AAD;
 	
 	--gap-m: clamp(20px, 5vh, 80px);
 	--gap-s: calc(var(--gap-m) / 2);
@@ -561,7 +563,7 @@ body.modal-open {
 /* Objects */
 
 .object.selected {
-	outline: 2px solid #00aaff;
+	outline: 2px solid var(--selected);
 	outline-offset: 2px;
 	cursor: move;
   }
@@ -569,6 +571,10 @@ body.modal-open {
 /* Links */
 .workspace #story-container .link {
 	pointer-events: none;
+	border: 4px solid var(--success);
+	background: transparent;
+	color: transparent;
+	opacity: 1;
 }
 
 /* 	Footer
