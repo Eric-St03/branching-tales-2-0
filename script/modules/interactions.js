@@ -95,7 +95,7 @@ function handleClick(e) {
 	} 
 
 	if (objectEl && state.activeTool === "cursor") {
-		e.stopPropagation();
+		e.preventDefault();
 
 		state.setSelectedObject(objectEl);
 		
@@ -131,10 +131,11 @@ export function initInteractions() {
 		
 		if (el.classList.contains("selected")) {
 			document.body.classList.add("object-movement");
-			moveObject(el);
+			e.preventDefault()
+			moveObject(el, e);
 		} else if (el.classList.contains("handle")) {
 			document.body.classList.add("object-movement");
-		  	resizeObject(el);
+		  	resizeObject(el, e);
 		}
 	});
 

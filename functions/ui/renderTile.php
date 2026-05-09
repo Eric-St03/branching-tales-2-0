@@ -41,6 +41,7 @@ function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $bra
 		$objectPath = "data/$storyId/$objectName";
 		$objectIndex = $object["objectIndex"];
 		$objectId = "object_" . $tileId .  "_" . $objectIndex;
+		$objectDataName = "data-object-name='$objectName'";
 
 
 		// determine cross wise width
@@ -64,33 +65,33 @@ function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $bra
 		$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: fit-content; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
 
 		if ($object["objectType"] == "image") {
-			$tileObjects .= renderImageObject($objectPath, $objectId, $objectPosition);
+			$tileObjects .= renderImageObject($objectPath, $objectId, $objectPosition, $objectDataName);
 		}
 		if ($object["objectType"] == "animation") {
-			$tileObjects .= renderAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch);
+			$tileObjects .= renderAnimationObject($objectPath, $objectId, $objectPosition, $objectDataName, $object, $branch);
 		}
 		if ($object["objectType"] == "text") {
-			$tileObjects .= renderTextObject($objectPath, $objectId, $objectPosition, $object, $branch);
+			$tileObjects .= renderTextObject($objectPath, $objectId, $objectPosition, $objectDataName, $object, $branch);
 		}
 	}
 	return $tileObjects;
 }
 
-function renderImageObject($objectPath, $objectId, $objectPosition) {
-	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' style='$objectPosition'>\n";
+function renderImageObject($objectPath, $objectId, $objectPosition, $objectDataName) {
+	$objectContent = "<img id='$objectId' class='object image' src='$objectPath' $objectDataName style='$objectPosition'>\n";
 	return $objectContent;
 }
 
-function renderAnimationObject($objectPath, $objectId, $objectPosition, $object, $branch) {
+function renderAnimationObject($objectPath, $objectId, $objectPosition, $objectDataName, $object, $branch) {
     $playmode = $object['playmode'];
 	$orientationClass = getBranchOrientation($branch) . "-animation";
 
-    $objectContent  = "<div id='$objectId' class='object animation $orientationClass' style='$objectPosition' "
+    $objectContent  = "<div id='$objectId' class='object animation $orientationClass' $objectDataName style='$objectPosition' "
                     . "data-animation-path='$objectPath' data-animation-playmode='$playmode'></div>\n";
     return $objectContent;
 }
 
-function renderTextObject($objectPath, $objectId, $objectPosition, $object, $branch) {
+function renderTextObject($objectPath, $objectId, $objectPosition, $objectDataName, $object, $branch) {
 
 	$colorContrast = pickContrastColor(getBranchBackground($branch));
 	$defultForegroundColor = $colorContrast["foreground"];
@@ -112,7 +113,7 @@ function renderTextObject($objectPath, $objectId, $objectPosition, $object, $bra
 		$style = str_replace(';', ' !important;', $object['style']);
 	}
 
-	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' style='$objectPosition'>
+	$objectContent = "<zero-md id='$objectId' class='object text' src='$objectPath' $objectDataName style='$objectPosition'>
 						<template>
 						    
 						    

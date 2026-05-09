@@ -248,6 +248,25 @@ function insertTileIntoDOM(position, html) {
 }
 
 // Object interactions
+export async function updateObjectPosition(tileId, objectName, left, top) {
+	if (!left || !top) return;
+	
+	const result = await dispatch({
+		type: "UPDATE_OBJECT_POSITION",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			tileId: tileId,
+			objectName: objectName,
+			left: left,
+			top: top
+		}
+	});
+	
+	if (!result) return;
+}
+
+
 const handlePositions = ["top-left", "top-right", "bottom-left", "bottom-right"];
 
 export function addHandles(target) {
@@ -281,19 +300,76 @@ export function removHandles() {
 	
 } 
 
-export function moveObject(el) {
-	console.log("move");
-	console.log("mtop: " +parseFloat(el.style.marginTop));
-	console.log("mleft: " +parseFloat(el.style.marginLeft));
 
-	const elSize = parseFloat(getComputedStyle(el).width);
-	const elParentSize = parseFloat(getComputedStyle(el.parentElement).width);
 
-	const currentSize = elSize / elParentSize * 100;
-	
+export function moveObject(el, mousedownEvent) {
+	if (!(el instanceof Element)) return;
+	const tile = el.parentElement;
+	if (!tile) return;
+	const tileId = tile?.getAttribute('data-tile-id');
+	const objectName = el.getAttribute('data-object-name');
 
-	//el.style.marginTop = Math.min(value, 100 - parseFloat(el.style.marginTop)) + '%';
-	//el.style.marginLeft = Math.min(value, 100 - parseFloat(el.style.marginLeft)) + '%';
+	const tileRect = tile.getBoundingClientRect();
+	const elRect = el.getBoundingClientRect();
+
+	const currentMarginLeftPct = isFinite(parseFloat(el.style.marginLeft)) ?
+		parseFloat(el.style.marginLeft) :
+		((elRect.left - tileRect.left) / tileRect.width) * 100;
+
+	const currentMarginTopCssPct = isFinite(parseFloat(el.style.marginTop)) ?
+		parseFloat(el.style.marginTop) :
+		((elRect.top - tileRect.top) / tileRect.width) * 100;
+
+	const currentTopPx = (currentMarginTopCssPct / 100) * tileRect.width;
+
+	const currentMarginTopPctByHeight = (currentTopPx / tileRect.height) * 100;
+
+	const elWidthPct = (elRect.width / tileRect.width) * 100;
+	const elHeightPctByHeight = (elRect.height / tileRect.height) * 100;
+
+	el.querySelectorAll('img').forEach(img => {
+		img.draggable = false;
+		img.addEventListener('dragstart', e => e.preventDefault());
+	});
+
+	const startMouseX = mousedownEvent.clientX;
+	const startMouseY = mousedownEvent.clientY;
+
+	let startLeftPct = currentMarginLeftPct;
+	let startTopPctByHeight = currentMarginTopPctByHeight;
+
+	let newLeftPct;
+	let newTopPct;
+
+	function onMouseMove(e) {
+		const dx = e.clientX - startMouseX;
+		const dy = e.clientY - startMouseY;
+
+		const dxPct = (dx / tileRect.width) * 100;
+		const dyPctByHeight = (dy / tileRect.height) * 100;
+
+		newLeftPct = startLeftPct + dxPct;
+		let newTopPctByHeight = startTopPctByHeight + dyPctByHeight;
+
+		newLeftPct = Math.max(0, Math.min(newLeftPct, 100 - elWidthPct));
+		newTopPctByHeight = Math.max(0, Math.min(newTopPctByHeight, 100 - elHeightPctByHeight));
+
+		const heightToWidthFactor = tileRect.height / tileRect.width;
+		newTopPct = newTopPctByHeight * heightToWidthFactor;
+
+		el.style.marginLeft = newLeftPct + '%';
+		el.style.marginTop = newTopPct + '%';
+
+	}
+
+	function onMouseUp() {
+		updateObjectPosition(tileId, objectName, newLeftPct, newTopPct);
+		document.removeEventListener('mousemove', onMouseMove);
+		document.removeEventListener('mouseup', onMouseUp);
+	}
+
+	document.addEventListener('mousemove', onMouseMove);
+	document.addEventListener('mouseup', onMouseUp);
 }
 
 export function resizeObject(el) {

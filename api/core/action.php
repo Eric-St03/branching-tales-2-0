@@ -7,6 +7,7 @@ require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/createBranch.php";
 require_once APP_ROOT . "/functions/branch/deleteBranch.php";
 require_once APP_ROOT . "/functions/tile/addTile.php";
+require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 require_once APP_ROOT . "/functions/story/saveStorySettings.php";
 
@@ -107,6 +108,20 @@ switch ($action["type"]) {
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"],
 			$action["payload"]["branchFullscreen"]
+		);
+	
+		echo json_encode($result);
+		break;
+
+	case "UPDATE_OBJECT_POSITION":
+
+		$result = updateObjectPosition(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"],
+			$action["payload"]["objectName"],
+			$action["payload"]["left"],
+			$action["payload"]["top"]
 		);
 	
 		echo json_encode($result);
