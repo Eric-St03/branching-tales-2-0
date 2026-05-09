@@ -247,3 +247,72 @@ function insertTileIntoDOM(position, html) {
 	enableTileInsertMode(state.activeTool);
 }
 
+// Object interactions
+const handlePositions = ["top-left", "top-right", "bottom-left", "bottom-right"];
+
+export function addHandles(target) {
+	removHandles();
+
+	target.classList.add("selected");
+	
+	let handles = [];
+	let handle;
+	
+	handlePositions.forEach(handlePosition => {
+		handle = document.createElement("div");
+		handle.classList.add("handle");
+		handle.classList.add("handle-" + handlePosition);
+		document.body.appendChild(handle);
+		handles.push(handle);
+	});
+	
+}
+
+export function removHandles() {
+	
+	handlePositions.forEach(handlePosition => {
+		const handles = document.querySelectorAll(".handle-" + handlePosition);
+		handles.forEach(h => h.remove()); // safe even if NodeList is empty
+	});
+	
+	
+	document.querySelectorAll(".object.selected")
+	.forEach(el => el.classList.remove("selected"));
+	
+} 
+
+export function moveObject(el) {
+	console.log("move");
+	console.log("mtop: " +parseFloat(el.style.marginTop));
+	console.log("mleft: " +parseFloat(el.style.marginLeft));
+
+	const elSize = parseFloat(getComputedStyle(el).width);
+	const elParentSize = parseFloat(getComputedStyle(el.parentElement).width);
+
+	const currentSize = elSize / elParentSize * 100;
+	
+
+	//el.style.marginTop = Math.min(value, 100 - parseFloat(el.style.marginTop)) + '%';
+	//el.style.marginLeft = Math.min(value, 100 - parseFloat(el.style.marginLeft)) + '%';
+}
+
+export function resizeObject(el) {
+	console.log("resize");
+	
+	const elSize = parseFloat(getComputedStyle(el).width);
+	const elParentSize = parseFloat(getComputedStyle(el.parentElement).width);
+
+	console.log(elSize / elParentSize * 100);
+	
+}
+
+function getObjectType(el) {
+	if (el.classList.contains("image")) return "image";
+	if (el.classList.contains("animation")) return "animation";
+	if (el.classList.contains("text")) return "text";
+	if (el.classList.contains("video")) return "video";
+	if (el.classList.contains("audio")) return "audio";
+	if (el.classList.contains("link")) return "link";
+	return "unknown";
+}
+

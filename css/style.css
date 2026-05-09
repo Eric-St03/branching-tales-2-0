@@ -7,7 +7,7 @@
 	--background: var(--white);
 	--danger: #BB4430;
 	--success: #527E3A;
-	--selected: #718AAD;
+	--selected: #8AA0BC;
 	
 	--gap-m: clamp(20px, 5vh, 80px);
 	--gap-s: calc(var(--gap-m) / 2);
@@ -555,18 +555,60 @@ body.modal-open {
 .workspace.horizontal #story-container {
 	max-height: 55vh;
 	--vertical-height: 55vh;
-	overflow-x: scroll;
 	grid-column: 1 / 5;
 	grid-row: 2 / 3;
 }
 
 /* Objects */
 
+.object {
+	position: relative;
+}
+
 .object.selected {
 	outline: 2px solid var(--selected);
-	outline-offset: 2px;
+	outline-offset: 0;
 	cursor: move;
-  }
+	position: relative;
+	z-index: 10000;
+	user-select: none;
+	anchor-name: --selected-object;
+}
+
+
+.handle {
+	position: absolute;
+  	position-anchor: --selected-object;
+	width: 12px;
+	height: 12px;
+	background: var(--background);
+	border: 2px solid var(--selected);
+	cursor: nwse-resize;
+	z-index: 9999;
+}
+
+.handle-top-left {
+	position-area: top left;
+	translate: 6px 6px;
+}
+.handle-top-right {
+	position-area: top right;
+	translate: -6px 6px;
+	cursor: nesw-resize;
+}
+.handle-bottom-left {
+	position-area: bottom left;
+	translate: 6px -6px;
+	cursor: nesw-resize;
+}
+.handle-bottom-right {
+	position-area: bottom right;
+	translate: -6px -6px;
+}
+
+body.object-movement {
+  user-select: none;
+}
 
 /* Links */
 .workspace #story-container .link {

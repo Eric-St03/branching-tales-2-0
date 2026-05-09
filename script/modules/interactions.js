@@ -1,5 +1,6 @@
 import { state } from "./state.js";
 import { actions } from "./actions.js";
+import { addHandles, removHandles, moveObject, resizeObject } from "./edit.js";
 
 
 // Context management
@@ -97,7 +98,6 @@ function handleClick(e) {
 		e.stopPropagation();
 
 		state.setSelectedObject(objectEl);
-		console.log("select");
 		
 		return;
 	}
@@ -115,14 +115,31 @@ export function initInteractions() {
 	
 	// Object interaction management
 	document.addEventListener("objectSelected", (e) => {
-		document.querySelectorAll(".object.selected")
-		  .forEach(el => el.classList.remove("selected"));
+		const el = e.detail.el;
+	
+		removHandles();
+		addHandles(el);
+	});
 	  
-		e.detail.el.classList.add("selected");
-	  });
+	document.addEventListener("objectDeselected", () => {
+		removHandles();
+	});
+
+	document.addEventListener("mousedown", (e) => {
+		const el = e.target.closest(".object");
+		if (!(el instanceof Element)) return;
+		
+		if (el.classList.contains("selected")) {
+			document.body.classList.add("object-movement");
+			moveObject(el);
+		} else if (el.classList.contains("handle")) {
+			document.body.classList.add("object-movement");
+		  	resizeObject(el);
+		}
+	});
+
+	document.addEventListener("mouseup", () => {
+		document.body.classList.remove("object-movement");
+	});
 	  
-	  document.addEventListener("objectDeselected", () => {
-		document.querySelectorAll(".object.selected")
-		  .forEach(el => el.classList.remove("selected"));
-	  });
 }
