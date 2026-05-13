@@ -1,4 +1,4 @@
-import { state } from "./state.js";
+import { state, getBranchOrientation } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { refreshTiles } from "./tiles.js";
 
@@ -249,23 +249,27 @@ function insertTileIntoDOM(position, html) {
 
 // Object interactions
 export async function updateObjectPosition(tileId, objectName, left, top) {
-	if (!left || !top) return;
-	
+	if (
+		left == null ||
+		top == null ||
+		!Number.isFinite(left) ||
+		!Number.isFinite(top)
+	) return;
+
 	const result = await dispatch({
 		type: "UPDATE_OBJECT_POSITION",
 		payload: {
 			storyId: state.storyId,
 			branchId: state.branchId,
-			tileId: tileId,
-			objectName: objectName,
-			left: left,
-			top: top
+			tileId,
+			objectName,
+			left,
+			top
 		}
 	});
-	
+
 	if (!result) return;
 }
-
 
 const handlePositions = ["top-left", "top-right", "bottom-left", "bottom-right"];
 
@@ -302,74 +306,213 @@ export function removHandles() {
 
 
 
-export function moveObject(el, mousedownEvent) {
+export async function moveObject(el, mousedownEvent) {
 	if (!(el instanceof Element)) return;
+
 	const tile = el.parentElement;
 	if (!tile) return;
-	const tileId = tile?.getAttribute('data-tile-id');
-	const objectName = el.getAttribute('data-object-name');
+
+	const tileId = tile.dataset.tileId;
+	const objectName = el.dataset.objectName;
 
 	const tileRect = tile.getBoundingClientRect();
 	const elRect = el.getBoundingClientRect();
 
-	const currentMarginLeftPct = isFinite(parseFloat(el.style.marginLeft)) ?
-		parseFloat(el.style.marginLeft) :
-		((elRect.left - tileRect.left) / tileRect.width) * 100;
+	// --------------------------------------------------
+	// Orientation
+	// --------------------------------------------------
 
-	const currentMarginTopCssPct = isFinite(parseFloat(el.style.marginTop)) ?
-		parseFloat(el.style.marginTop) :
-		((elRect.top - tileRect.top) / tileRect.width) * 100;
+	let orientation = "vertical";
 
-	const currentTopPx = (currentMarginTopCssPct / 100) * tileRect.width;
+	try {
+		const o = await getBranchOrientation();
+		if (o === "horizontal") orientation = "horizontal";
+	} catch {}
 
-	const currentMarginTopPctByHeight = (currentTopPx / tileRect.height) * 100;
+	const isHorizontal = orientation === "horizontal";
 
-	const elWidthPct = (elRect.width / tileRect.width) * 100;
-	const elHeightPctByHeight = (elRect.height / tileRect.height) * 100;
+	// --------------------------------------------------
+	// Helpers
+	// --------------------------------------------------
 
-	el.querySelectorAll('img').forEach(img => {
-		img.draggable = false;
-		img.addEventListener('dragstart', e => e.preventDefault());
-	});
+	function clamp(v, min, max) {
+		return Math.max(min, Math.min(v, max));
+	}
+
+	function round(v) {
+		return Math.round(v * 100) / 100;
+	}
+
+	function parseStoredValue(value) {
+		if (!value) return NaN;
+
+		value = value.trim();
+
+		// calc(var(--vertical-height) / 100 * X)
+		const calcMatch = value.match(
+			/calc\(\s*var\(--vertical-height\)\s*\/\s*100\s*\*\s*([0-9.\-]+)\s*\)/i
+		);
+
+		if (calcMatch) {
+			return parseFloat(calcMatch[1]);
+		}
+
+		// XX%
+		const percentMatch = value.match(/^([0-9.\-]+)%$/);
+
+		if (percentMatch) {
+			return parseFloat(percentMatch[1]);
+		}
+
+		return NaN;
+	}
+
+	function widthPctToHeightPct(widthPct) {
+		if (!tileRect.width || !tileRect.height) return 0;
+	
+		const px = (widthPct / 100) * tileRect.width;
+	
+		return (px / tileRect.height) * 100;
+	}
+	
+	function heightPctToWidthPct(heightPct) {
+		if (!tileRect.width || !tileRect.height) return 0;
+	
+		const px = (heightPct / 100) * tileRect.height;
+	
+		return (px / tileRect.width) * 100;
+	}
+
+	function applyPosition(leftPct, topPct) {
+		if (isHorizontal) {
+			el.style.marginLeft =
+				`calc(var(--vertical-height) / 100 * ${leftPct})`;
+
+			el.style.marginTop =
+				`calc(var(--vertical-height) / 100 * ${heightPctToWidthPct(topPct)})`;
+		} else {
+			el.style.marginLeft = `${leftPct}%`;
+			el.style.marginTop = `${topPct}%`;
+		}
+	}
+
+	// --------------------------------------------------
+	// Initial Position
+	// --------------------------------------------------
+
+	const computed = getComputedStyle(el);
+
+	const rawLeft = el.style.marginLeft || computed.marginLeft;
+	const rawTop = el.style.marginTop || computed.marginTop;
+
+	let startLeftPct = parseStoredValue(rawLeft);
+	let startTopPct = parseStoredValue(rawTop);
+
+	// Fallback from geometry
+	if (!isFinite(startLeftPct)) {
+		startLeftPct =
+			((elRect.left - tileRect.left) / tileRect.width) * 100;
+	}
+
+	if (!isFinite(startTopPct)) {
+		startTopPct =
+			((elRect.top - tileRect.top) / tileRect.height) * 100;
+	} else if (isHorizontal) {
+		// convert stored width-based top into height-based top
+		startTopPct = widthPctToHeightPct(startTopPct);
+	}
+
+	// --------------------------------------------------
+	// Bounds
+	// --------------------------------------------------
+
+	const elWidthPct =
+		(el.offsetWidth / tileRect.width) * 100;
+
+	const elHeightPct =
+		(el.offsetHeight / tileRect.height) * 100;
+
+	function getMaxLeftPct() {
+		if (!isHorizontal) {
+			return 100 - elWidthPct;
+		}
+	
+		// horizontal uses vertical-height coordinate system
+		const scaleX = tileRect.width / tileRect.height;
+	
+		// convert width-bound into "vertical-height space"
+		return (100 - elWidthPct) * scaleX;
+	}
+
+	// --------------------------------------------------
+	// Drag Start
+	// --------------------------------------------------
 
 	const startMouseX = mousedownEvent.clientX;
 	const startMouseY = mousedownEvent.clientY;
 
-	let startLeftPct = currentMarginLeftPct;
-	let startTopPctByHeight = currentMarginTopPctByHeight;
+	let currentLeftPct = startLeftPct;
+	let currentTopPct = startTopPct;
 
-	let newLeftPct;
-	let newTopPct;
+	// Disable image dragging
+	el.querySelectorAll("img").forEach(img => {
+		img.draggable = false;
+		img.addEventListener("dragstart", e => e.preventDefault());
+	});
+
+	// --------------------------------------------------
+	// Mouse Move
+	// --------------------------------------------------
 
 	function onMouseMove(e) {
-		const dx = e.clientX - startMouseX;
-		const dy = e.clientY - startMouseY;
+		const dx =
+			((e.clientX - startMouseX) / tileRect.width) * 100;
 
-		const dxPct = (dx / tileRect.width) * 100;
-		const dyPctByHeight = (dy / tileRect.height) * 100;
+		const dy =
+			((e.clientY - startMouseY) / tileRect.height) * 100;
 
-		newLeftPct = startLeftPct + dxPct;
-		let newTopPctByHeight = startTopPctByHeight + dyPctByHeight;
+		currentLeftPct = startLeftPct + dx;
+		currentTopPct = startTopPct + dy;
 
-		newLeftPct = Math.max(0, Math.min(newLeftPct, 100 - elWidthPct));
-		newTopPctByHeight = Math.max(0, Math.min(newTopPctByHeight, 100 - elHeightPctByHeight));
 
-		const heightToWidthFactor = tileRect.height / tileRect.width;
-		newTopPct = newTopPctByHeight * heightToWidthFactor;
+		// Keep inside tile
+		currentLeftPct = Math.max(
+			0,
+			Math.min(currentLeftPct, getMaxLeftPct())
+		);
+		
+		
+		currentTopPct = Math.max(0, currentTopPct);
 
-		el.style.marginLeft = newLeftPct + '%';
-		el.style.marginTop = newTopPct + '%';
-
+		applyPosition(currentLeftPct, currentTopPct);
 	}
+
+	// --------------------------------------------------
+	// Mouse Up
+	// --------------------------------------------------
 
 	function onMouseUp() {
-		updateObjectPosition(tileId, objectName, newLeftPct, newTopPct);
-		document.removeEventListener('mousemove', onMouseMove);
-		document.removeEventListener('mouseup', onMouseUp);
+		const saveLeft = round(currentLeftPct);
+
+		const saveTop = round(
+			isHorizontal
+				? heightPctToWidthPct(currentTopPct)
+				: currentTopPct
+		);
+
+		updateObjectPosition(
+			tileId,
+			objectName,
+			saveLeft,
+			saveTop
+		);
+
+		document.removeEventListener("mousemove", onMouseMove);
+		document.removeEventListener("mouseup", onMouseUp);
 	}
 
-	document.addEventListener('mousemove', onMouseMove);
-	document.addEventListener('mouseup', onMouseUp);
+	document.addEventListener("mousemove", onMouseMove);
+	document.addEventListener("mouseup", onMouseUp);
 }
 
 export function resizeObject(el) {

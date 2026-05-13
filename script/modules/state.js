@@ -81,3 +81,10 @@ export async function getBranchData() {
   
 	return data.branch;
 }
+
+export async function getBranchOrientation() {
+	
+  const branchData = await getBranchData();
+  
+	return branchData.branchOrientation || "vertical";;
+}
