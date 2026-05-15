@@ -126,4 +126,19 @@ switch ($action["type"]) {
 	
 		echo json_encode($result);
 		break;
+	
+	case "UPDATE_OBJECT_SIZE":
+
+		$result = updateObjectSize(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"],
+			"object",
+			$action["payload"]["objectName"],
+			$action["payload"]["width"],
+			$action["payload"]["height"]
+		);
+	
+		echo json_encode($result);
+		break;
 }

@@ -27,3 +27,28 @@ function updateObjectPosition($storyId, $branchId, $tileId, $objectName, $left, 
 	];
 }
 
+function updateObjectSize($storyId, $branchId, $tileId, $type, $objectName, $width, $height) {
+
+	$storyData = getStoryData($storyId);
+
+    $branch = &getBranch($storyData, $branchId);
+
+    $tile = &getTile($branch, $tileId);
+
+    $object = &getObject($tile, $objectName);
+
+	if ($type == "object") {
+		$object["size"] = $width;
+	} else {
+		$object["width"] = $width;
+		$object["height"] = $height;
+	}
+
+
+	$success = saveStoryData($storyId, $storyData);
+
+	return [
+		"success" => $success
+	];
+}
+

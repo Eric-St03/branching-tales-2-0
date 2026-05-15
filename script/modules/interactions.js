@@ -126,18 +126,22 @@ export function initInteractions() {
 	});
 
 	document.addEventListener("mousedown", (e) => {
-		const el = e.target.closest(".object");
-		if (!(el instanceof Element)) return;
-		
-		if (el.classList.contains("selected")) {
-			document.body.classList.add("object-movement");
-			e.preventDefault()
-			moveObject(el, e);
-		} else if (el.classList.contains("handle")) {
-			document.body.classList.add("object-movement");
-		  	resizeObject(el, e);
+		const object = e.target.closest(".object");
+	  
+		if (object instanceof Element && object.classList.contains("selected")) {
+		  document.body.classList.add("object-movement");
+		  e.preventDefault();
+		  moveObject(object, e);
 		}
-	});
+
+		const handle = e.target.closest(".handle");
+		if (handle instanceof Element) {
+		  document.body.classList.add("object-movement");
+		  e.preventDefault();
+		  resizeObject(handle.targetObject, handle, e);
+		  return;
+		}
+	  });	  
 
 	document.addEventListener("mouseup", () => {
 		document.body.classList.remove("object-movement");
