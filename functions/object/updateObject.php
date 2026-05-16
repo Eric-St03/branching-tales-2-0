@@ -39,7 +39,7 @@ function updateObjectSize($storyId, $branchId, $tileId, $type, $objectName, $wid
 
 	if ($type == "object") {
 		$object["size"] = $width;
-	} else {
+	} else if ($type == "link") {
 		$object["width"] = $width;
 		$object["height"] = $height;
 	}
