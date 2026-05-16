@@ -140,62 +140,65 @@ function renderTextObject($objectPath, $objectId, $objectPosition, $objectDataNa
 function renderLinks($tile, $tileId) {
 
 	$tileLinks = "";
-	foreach ($tile["links"] as $link) {
+	foreach ($tile["links"] as $linkWrapper) {
+        foreach ($linkWrapper as $linkId => $link) {
 
-		if (isset($link['linkContent'])) {
-			$linkContent = $link['linkContent'];
-		} else {
-			return;
-		}
-
-
-		$linkIndex = 1;
-		if (isset($link['linkIndex'])) {
-			$linkIndex = $link['linkIndex'];
-		}
-		$linkIndex += 1000;
-
-		$linkId = "link_" . $tileId .  "_" . $linkIndex;
-
-		$linkText = $linkContent;
-		if (isset($link['linkText'])) {
-			$linkText = $link['linkText'];
-		}
-
-
-		// determine link size
-		if (isset($link["tileFullscreen"]) && $link["tileFullscreen"] == true) {
-			$width = "100%";
-			$height = "100%";
-			$left = "0";
-			$top = "0";
-		} else {
-			$width = $link["width"] . "%";
-			$height = $link["height"] . "%";
-			$left = $link["left"] . "%";
-			$top = $link["top"] . "%";
-		}
-
-
-		$linkPosition = "width: $width; height: $height; left: $left; top: $top; z-index: $linkIndex;";
-
-		if ($link["linkType"] == "url") {
-			$linkTarget = "_self";
-			if (isset($link['linkTarget'])) {
-				$linkTarget = $link['linkTarget'];
+			if (isset($link['linkContent'])) {
+				$linkContent = $link['linkContent'];
+			} else {
+				return;
 			}
 
-			$tileLinks .= "<a id='$linkId' class='link' href='$linkContent' target='$linkTarget' style='$linkPosition'>$linkText</a>";
+
+			$linkIndex = 1;
+			if (isset($link['linkIndex'])) {
+				$linkIndex = $link['linkIndex'];
+			}
+			$linkIndex += 1000;
+
+			$linkId = "link_" . $tileId .  "_" . $linkIndex;
+
+			$linkText = $linkContent;
+			if (isset($link['linkText'])) {
+				$linkText = $link['linkText'];
+			}
+
+
+			// determine link size
+			if (isset($link["tileFullscreen"]) && $link["tileFullscreen"] == true) {
+				$width = "100%";
+				$height = "100%";
+				$left = "0";
+				$top = "0";
+			} else {
+				$width = $link["width"] . "%";
+				$height = $link["height"] . "%";
+				$left = $link["left"] . "%";
+				$top = $link["top"] . "%";
+			}
+
+
+			$linkPosition = "width: $width; height: $height; left: $left; top: $top; z-index: $linkIndex;";
+
+			if ($link["linkType"] == "url") {
+				$linkTarget = "_self";
+				if (isset($link['linkTarget'])) {
+					$linkTarget = $link['linkTarget'];
+				}
+
+				$tileLinks .= "<a id='$linkId' class='link' href='$linkContent' target='$linkTarget' style='$linkPosition'>$linkText</a>";
+			}
+			if ($link["linkType"] == "tel") {
+				$tileLinks .= "<a id='$linkId' class='link' href='tel:$linkContent' style='$linkPosition'>$linkText</a>";
+			}
+			if ($link["linkType"] == "mailto") {
+				$tileLinks .= "<a id='$linkId' class='link' href='mailto:$linkContent' style='$linkPosition'>$linkText</a>";
+			}
+			if ($link["linkType"] == "branch") {
+				$tileLinks .= "<button id='$linkId' class='link branch-button' data-branch='$linkContent' style='$linkPosition'>$linkText</button>";
+			}
 		}
-		if ($link["linkType"] == "tel") {
-			$tileLinks .= "<a id='$linkId' class='link' href='tel:$linkContent' style='$linkPosition'>$linkText</a>";
-		}
-		if ($link["linkType"] == "mailto") {
-			$tileLinks .= "<a id='$linkId' class='link' href='mailto:$linkContent' style='$linkPosition'>$linkText</a>";
-		}
-		if ($link["linkType"] == "branch") {
-			$tileLinks .= "<button id='$linkId' class='link branch-button' data-branch='$linkContent' style='$linkPosition'>$linkText</button>";
-		}
+		
 	}
 	return $tileLinks;
 }

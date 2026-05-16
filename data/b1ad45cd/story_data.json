@@ -65,7 +65,7 @@
                                     "tileFullscreen": true,
                                     "size": 100,
                                     "left": 0,
-                                    "top": 0
+                                    "top": 15.54
                                 },
                                 {
                                     "objectName": "02-home-middle-section-girl-left.png",
@@ -113,33 +113,37 @@
                                     "tileFullscreen": true,
                                     "size": 100,
                                     "left": 0,
-                                    "top": 0
+                                    "top": 43.05
                                 }
                             ],
                             "links": [
                                 {
-                                    "linkType": "branch",
-                                    "linkContent": "3",
-                                    "linkText": "Multi Media",
-                                    "linkIndex": 1,
-                                    "linkTarget": "_self",
-                                    "tileFullscreen": false,
-                                    "width": 26,
-                                    "height": 18,
-                                    "left": 12,
-                                    "top": 52
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "3",
+                                        "linkText": "Multi Media",
+                                        "linkIndex": 1,
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 26,
+                                        "height": 18,
+                                        "left": 12,
+                                        "top": 52
+                                    }
                                 },
                                 {
-                                    "linkType": "branch",
-                                    "linkContent": "2",
-                                    "linkText": "Text Article",
-                                    "linkIndex": 2,
-                                    "linkTarget": "_self",
-                                    "tileFullscreen": false,
-                                    "width": 25,
-                                    "height": 18,
-                                    "left": 63,
-                                    "top": 52
+                                    "2": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkText": "Text Article",
+                                        "linkIndex": 2,
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 25,
+                                        "height": 18,
+                                        "left": 63,
+                                        "top": 52
+                                    }
                                 }
                             ]
                         }
@@ -319,16 +323,18 @@
                             ],
                             "links": [
                                 {
-                                    "linkType": "branch",
-                                    "linkContent": "1",
-                                    "linkText": "Back",
-                                    "linkIndex": 1,
-                                    "linkTarget": "_self",
-                                    "tileFullscreen": false,
-                                    "width": 24,
-                                    "height": 41,
-                                    "left": 38,
-                                    "top": 13
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "1",
+                                        "linkText": "Back",
+                                        "linkIndex": 1,
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 24,
+                                        "height": 41,
+                                        "left": 38,
+                                        "top": 13
+                                    }
                                 }
                             ]
                         }
@@ -422,40 +428,46 @@
                             ],
                             "links": [
                                 {
-                                    "linkType": "url",
-                                    "linkContent": "https://estuder.ch",
-                                    "linkText": "estuder.ch",
-                                    "linkIndex": 1,
-                                    "linkTarget": "_blank",
-                                    "tileFullscreen": false,
-                                    "width": 26,
-                                    "height": 18,
-                                    "left": 37,
-                                    "top": 18
+                                    "1": {
+                                        "linkType": "url",
+                                        "linkContent": "https://estuder.ch",
+                                        "linkText": "estuder.ch",
+                                        "linkIndex": 1,
+                                        "linkTarget": "_blank",
+                                        "tileFullscreen": false,
+                                        "width": 26,
+                                        "height": 18,
+                                        "left": 37,
+                                        "top": 18
+                                    }
                                 },
                                 {
-                                    "linkType": "branch",
-                                    "linkContent": "1",
-                                    "linkText": "Home",
-                                    "linkIndex": 2,
-                                    "linkTarget": "_self",
-                                    "tileFullscreen": false,
-                                    "width": 26,
-                                    "height": 18,
-                                    "left": 12,
-                                    "top": 52
+                                    "2": {
+                                        "linkType": "branch",
+                                        "linkContent": "1",
+                                        "linkText": "Home",
+                                        "linkIndex": 2,
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 26,
+                                        "height": 18,
+                                        "left": 12,
+                                        "top": 52
+                                    }
                                 },
                                 {
-                                    "linkType": "branch",
-                                    "linkContent": "2",
-                                    "linkText": "Text Article",
-                                    "linkIndex": 3,
-                                    "linkTarget": "_self",
-                                    "tileFullscreen": false,
-                                    "width": 26,
-                                    "height": 18,
-                                    "left": 62,
-                                    "top": 52
+                                    "3": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkText": "Text Article",
+                                        "linkIndex": 3,
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 26,
+                                        "height": 18,
+                                        "left": 62,
+                                        "top": 52
+                                    }
                                 }
                             ]
                         }
