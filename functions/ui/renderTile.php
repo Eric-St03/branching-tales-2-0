@@ -141,7 +141,7 @@ function renderLinks($tile, $tileId) {
 
 	$tileLinks = "";
 	foreach ($tile["links"] as $linkWrapper) {
-        foreach ($linkWrapper as $linkId => $link) {
+        foreach ($linkWrapper as $id => $link) {
 
 			if (isset($link['linkContent'])) {
 				$linkContent = $link['linkContent'];
@@ -156,7 +156,7 @@ function renderLinks($tile, $tileId) {
 			}
 			$linkIndex += 1000;
 
-			$linkId = "link_" . $tileId .  "_" . $linkIndex;
+			$linkId = "link_" . $id;
 
 			$linkText = $linkContent;
 			if (isset($link['linkText'])) {
@@ -186,16 +186,16 @@ function renderLinks($tile, $tileId) {
 					$linkTarget = $link['linkTarget'];
 				}
 
-				$tileLinks .= "<a id='$linkId' class='link' href='$linkContent' target='$linkTarget' style='$linkPosition'>$linkText</a>";
+				$tileLinks .= "<a id='$linkId' class='link' data-link-id='$id' href='$linkContent' target='$linkTarget' style='$linkPosition'>$linkText</a>";
 			}
 			if ($link["linkType"] == "tel") {
-				$tileLinks .= "<a id='$linkId' class='link' href='tel:$linkContent' style='$linkPosition'>$linkText</a>";
+				$tileLinks .= "<a id='$linkId' class='link' data-link-id='$id' href='tel:$linkContent' style='$linkPosition'>$linkText</a>";
 			}
 			if ($link["linkType"] == "mailto") {
-				$tileLinks .= "<a id='$linkId' class='link' href='mailto:$linkContent' style='$linkPosition'>$linkText</a>";
+				$tileLinks .= "<a id='$linkId' class='link' data-link-id='$id' href='mailto:$linkContent' style='$linkPosition'>$linkText</a>";
 			}
 			if ($link["linkType"] == "branch") {
-				$tileLinks .= "<button id='$linkId' class='link branch-button' data-branch='$linkContent' style='$linkPosition'>$linkText</button>";
+				$tileLinks .= "<button id='$linkId' class='link branch-button' data-link-id='$id' data-branch='$linkContent' style='$linkPosition'>$linkText</button>";
 			}
 		}
 		

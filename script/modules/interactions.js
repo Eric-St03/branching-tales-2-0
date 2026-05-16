@@ -84,7 +84,7 @@ function handleKeydown(e) {
 function handleClick(e) {
 	const button = e.target.closest("[data-action]");
 
-	const objectEl = e.target.closest(".object");
+	const selectedElement = e.target.closest(".object, .link");
 
 	if (button) {
 		const action = button.dataset.action;
@@ -92,17 +92,15 @@ function handleClick(e) {
 		if (actions[action]) {
 			actions[action](button, state);
 		}
-	} 
+	}
 
-	if (objectEl && state.activeTool === "cursor") {
+	if (selectedElement && state.activeTool === "cursor") {
 		e.preventDefault();
-
-		state.setSelectedObject(objectEl);
-		
+		state.setSelectedObject(selectedElement);
 		return;
 	}
 
-	if (!e.target.closest(".object")) {
+	if (!e.target.closest(".object, .link")) {
 		state.clearSelectedObject();
 	}
 	
@@ -115,10 +113,10 @@ export function initInteractions() {
 	
 	// Object interaction management
 	document.addEventListener("objectSelected", (e) => {
-		const el = e.detail.el;
-	
+		const selectedElement = e.detail.el;
+
 		removHandles();
-		addHandles(el);
+		addHandles(selectedElement);
 	});
 	  
 	document.addEventListener("objectDeselected", () => {
@@ -126,12 +124,12 @@ export function initInteractions() {
 	});
 
 	document.addEventListener("mousedown", (e) => {
-		const object = e.target.closest(".object");
+		const selectedElement = e.target.closest(".object, .link");
 	  
-		if (object instanceof Element && object.classList.contains("selected")) {
+		if (selectedElement instanceof Element && selectedElement.classList.contains("selected")) {
 		  document.body.classList.add("object-movement");
 		  e.preventDefault();
-		  moveObject(object, e);
+		  moveObject(selectedElement, e);
 		}
 
 		const handle = e.target.closest(".handle");
@@ -143,7 +141,7 @@ export function initInteractions() {
 		}
 	  });	  
 
-	document.addEventListener("mouseup", () => {
+	document.addEventListener("mouseup", () => { 
 		document.body.classList.remove("object-movement");
 	});
 	  

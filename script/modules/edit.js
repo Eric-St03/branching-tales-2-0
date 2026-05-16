@@ -248,7 +248,7 @@ function insertTileIntoDOM(position, html) {
 }
 
 // Object interactions
-export async function updateObjectPosition(tileId, objectName, left, top) {
+export async function updateObjectPosition(tileId, type, elementId, left, top) {
 	if (
 		left == null ||
 		top == null ||
@@ -262,7 +262,8 @@ export async function updateObjectPosition(tileId, objectName, left, top) {
 			storyId: state.storyId,
 			branchId: state.branchId,
 			tileId,
-			objectName,
+			type,
+			elementId,
 			left,
 			top
 		}
@@ -271,7 +272,7 @@ export async function updateObjectPosition(tileId, objectName, left, top) {
 	if (!result) return;
 }
 
-export async function updateObjectSize(tileId, objectName, width, height) {
+export async function updateObjectSize(tileId, type, elementId, width, height) {
 	if (
 		width == null ||
 		height == null ||
@@ -285,7 +286,8 @@ export async function updateObjectSize(tileId, objectName, width, height) {
 			storyId: state.storyId,
 			branchId: state.branchId,
 			tileId,
-			objectName,
+			type,
+			elementId,
 			width,
 			height
 		}
@@ -323,7 +325,7 @@ export function removHandles() {
 	});
 	
 	
-	document.querySelectorAll(".object.selected")
+	document.querySelectorAll(".selected")
 	.forEach(el => el.classList.remove("selected"));
 	
 } 
@@ -333,6 +335,21 @@ export function removHandles() {
 export async function createTransformContext(el) {
 
 	if (!(el instanceof Element)) return null;
+
+	let type;
+	let isObject = false;
+	let isLink = false;
+	let elId;
+	if (el.classList.contains("object")) {
+		type = "object";
+		isObject = true
+		elId = el.dataset.objectName;
+		
+	} else if (el.classList.contains("link")) {
+		type = "link";
+		isLink = true;
+		elId = el.dataset.linkId;
+	}
 
 	const tile = el.parentElement;
 	if (!tile) return null;
@@ -356,6 +373,7 @@ export async function createTransformContext(el) {
 	} catch {}
 
 	const isHorizontal = orientation === "horizontal";
+	const useVerticalHeightCoords =	isObject && isHorizontal;
 
 	// --------------------------------------------------
 	// Helpers
@@ -399,7 +417,7 @@ export async function createTransformContext(el) {
 		const elWidthPct =
 			(el.offsetWidth / tileRect.width) * 100;
 	
-		if (!isHorizontal) {
+		if (!useVerticalHeightCoords) {
 			return 100 - elWidthPct;
 		}
 	
@@ -472,7 +490,7 @@ export async function createTransformContext(el) {
 		top =
 			((elRect.top - tileRect.top) / tileRect.height) * 100;
 
-	} else if (isHorizontal) {
+	} else if (useVerticalHeightCoords) {
 
 		top = widthPctToHeightPct(top);
 	}
@@ -501,7 +519,11 @@ export async function createTransformContext(el) {
 
 	function applyPosition(x, y) {
 
-		if (isHorizontal) {
+		if (isLink) {
+			el.style.left = `${x}%`;
+			el.style.top = `${y}%`;
+		}
+		else if (useVerticalHeightCoords) {
 
 			el.style.marginLeft =
 				`calc(var(--vertical-height) / 100 * ${x})`;
@@ -530,7 +552,7 @@ export async function createTransformContext(el) {
 
 	function applySize(w, h) {
 
-		if (isHorizontal) {
+		if (useVerticalHeightCoords) {
 
 			el.style.width =
 				`calc(var(--vertical-height) / 100 * ${w})`;
@@ -554,7 +576,7 @@ export async function createTransformContext(el) {
 		return {
 			left: round(ctx.left),
 			top: round(
-				isHorizontal
+				useVerticalHeightCoords
 					? heightPctToWidthPct(ctx.top)
 					: ctx.top
 			)
@@ -566,7 +588,7 @@ export async function createTransformContext(el) {
 		return {
 			width: round(ctx.width),
 			height: round(
-				isHorizontal
+				useVerticalHeightCoords
 					? heightPctToWidthPct(ctx.height)
 					: ctx.height
 			)
@@ -581,6 +603,8 @@ export async function createTransformContext(el) {
 
 		el,
 		tile,
+		elId,
+		type,
 	
 		tileRect,
 		elRect,
@@ -666,7 +690,8 @@ export async function moveObject(el, mousedownEvent) {
 
 		updateObjectPosition(
 			ctx.tile.dataset.tileId,
-			ctx.el.dataset.objectName,
+			ctx.type,
+			ctx.elId,
 			save.left,
 			save.top
 		);
@@ -788,7 +813,7 @@ export async function resizeObject(el, handle, mousedownEvent) {
 		// Proportional Scaling
 		// --------------------------------------------------
 
-		if (e.ctrlKey || el.tagName === "IMG") {
+		if (e.ctrlKey || ctx.type == "object") {
 
 			if (Math.abs(dx) > Math.abs(dy)) {
 
@@ -885,14 +910,16 @@ export async function resizeObject(el, handle, mousedownEvent) {
 
 		updateObjectPosition(
 			ctx.tile.dataset.tileId,
-			ctx.el.dataset.objectName,
+			ctx.type,
+			ctx.elId,
 			savePos.left,
 			savePos.top
 		);
 
 		updateObjectSize(
 			ctx.tile.dataset.tileId,
-			ctx.el.dataset.objectName,
+			ctx.type,
+			ctx.elId,
 			saveSize.width,
 			saveSize.height
 		);

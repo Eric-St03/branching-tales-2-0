@@ -5,9 +5,10 @@ require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/getBranch.php";
 require_once APP_ROOT . "/functions/tile/getTile.php";
 require_once APP_ROOT . "/functions/object/getObject.php";
+require_once APP_ROOT . "/functions/object/getLink.php";
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
 
-function updateObjectPosition($storyId, $branchId, $tileId, $objectName, $left, $top) {
+function updateObjectPosition($storyId, $branchId, $tileId, $type, $elementId, $left, $top) {
 
 	$storyData = getStoryData($storyId);
 
@@ -15,7 +16,12 @@ function updateObjectPosition($storyId, $branchId, $tileId, $objectName, $left, 
 
     $tile = &getTile($branch, $tileId);
 
-    $object = &getObject($tile, $objectName);
+	if ($type == "object") {
+		$object = &getObject($tile, $elementId);
+
+	} elseif ($type == "link") {
+		$object = &getLink($tile, $elementId);
+	}
 
 	$object["left"] = $left;
 	$object["top"] = $top;
@@ -27,7 +33,7 @@ function updateObjectPosition($storyId, $branchId, $tileId, $objectName, $left, 
 	];
 }
 
-function updateObjectSize($storyId, $branchId, $tileId, $type, $objectName, $width, $height) {
+function updateObjectSize($storyId, $branchId, $tileId, $type, $elementId, $width, $height) {
 
 	$storyData = getStoryData($storyId);
 
@@ -35,11 +41,14 @@ function updateObjectSize($storyId, $branchId, $tileId, $type, $objectName, $wid
 
     $tile = &getTile($branch, $tileId);
 
-    $object = &getObject($tile, $objectName);
-
 	if ($type == "object") {
+		$object = &getObject($tile, $elementId);
+
 		$object["size"] = $width;
-	} else if ($type == "link") {
+
+	} elseif ($type == "link") {
+		$object = &getLink($tile, $elementId);
+		
 		$object["width"] = $width;
 		$object["height"] = $height;
 	}

@@ -565,16 +565,20 @@ body.modal-open {
 	position: relative;
 }
 
+
+.object.selected,
+.link.selected {
+	user-select: none;
+	anchor-name: --selected-object;
+	cursor: move;
+	z-index: 10000;
+}
+
 .object.selected {
 	outline: 2px solid var(--selected);
 	outline-offset: 0;
-	cursor: move;
 	position: relative;
-	z-index: 10000;
-	user-select: none;
-	anchor-name: --selected-object;
 }
-
 
 .handle {
 	position: absolute;
@@ -612,8 +616,11 @@ body.object-movement {
 
 /* Links */
 .workspace #story-container .link {
-	pointer-events: none;
-	border: 4px solid var(--success);
+	/* pointer-events: none; */
+	border: none;
+	outline: 3px solid var(--success);
+	box-shadow: var(--selected) 0 0 2px;
+	outline-offset: 0;
 	background: transparent;
 	color: transparent;
 	opacity: 1;

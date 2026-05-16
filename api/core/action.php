@@ -119,7 +119,8 @@ switch ($action["type"]) {
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"],
 			$action["payload"]["tileId"],
-			$action["payload"]["objectName"],
+			$action["payload"]["type"],
+			$action["payload"]["elementId"],
 			$action["payload"]["left"],
 			$action["payload"]["top"]
 		);
@@ -133,8 +134,8 @@ switch ($action["type"]) {
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"],
 			$action["payload"]["tileId"],
-			"object",
-			$action["payload"]["objectName"],
+			$action["payload"]["type"],
+			$action["payload"]["elementId"],
 			$action["payload"]["width"],
 			$action["payload"]["height"]
 		);

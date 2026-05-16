@@ -43,8 +43,8 @@
                                     "objectIndex": 3,
                                     "tileFullscreen": false,
                                     "size": 80,
-                                    "left": 10,
-                                    "top": 30,
+                                    "left": 9.69,
+                                    "top": 22.78,
                                     "style": "h1 {text-align: center; font-size: min(5vw,3em); font-weight: 700;}"
                                 }
                             ],
@@ -125,9 +125,9 @@
                                         "linkIndex": 1,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
-                                        "width": 26,
-                                        "height": 18,
-                                        "left": 12,
+                                        "width": 24.92,
+                                        "height": 17.38,
+                                        "left": 12.61,
                                         "top": 52
                                     }
                                 },
@@ -140,8 +140,8 @@
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
                                         "width": 25,
-                                        "height": 18,
-                                        "left": 63,
+                                        "height": 17.79,
+                                        "left": 62.53,
                                         "top": 52
                                     }
                                 }
