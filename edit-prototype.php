@@ -86,9 +86,7 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 				<button data-action="setToolAudio" class="tool"><img src="media/audio.svg" alt="Audio Tool"></button>
 				<button data-action="setToolLink" class="tool"><img src="media/link.svg" alt="Link Tool"></button>
 				<hr>
-				<button data-action="setToolCanvasTile" class="tool"><img src="media/image-block.svg" alt="Add Canvas Tile"></button>
-				<button data-action="setToolTextTile" class="tool"><img src="media/text-block.svg" alt="Add Text Tile"></button>
-				<button data-action="setToolBlankTile" class="tool"><img src="media/blank-block.svg" alt="Add Blank Tile"></button>
+				<button data-action="setToolNewTile" class="tool"><img src="media/new-tile.svg" alt="Add New Tile"></button>
 			</div>
 		</aside>
 		

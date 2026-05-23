@@ -5,35 +5,115 @@ require_once APP_ROOT . "/functions/core/generateId.php";
 require_once APP_ROOT . "/functions/branch/getBranch.php";
 require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
+require_once APP_ROOT . "/functions/object/uploadObject.php";
+require_once APP_ROOT . "/functions/object/saveMarkdownObject.php";
 
-function addTile($storyId, $branchId, $position, $tileType) {
 
+function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
     $storyData = getStoryData($storyId);
 
     $branch = &getBranch($storyData, $branchId);
 
-    $tileId = generateId();
+    $createdTileIds = [];
 
-	$aspectRation = $tileType == "blank" ? "1 / 1" : "auto";
+    // blank tile
+    if ($tileType === "blank") {
 
-    $newTile = [
-        $tileId => [
-            "tileName" => "New Tile",
-            "tileContainer" => "branch",
-            "tileType" => $tileType,
-            "tileAspectRatio" => $aspectRation,
-            "objects" => [],
-            "links" => []
-        ]
-    ];
+        $tileId = generateId();
 
-    // insert at position
-    array_splice($branch["tiles"], $position, 0, [$newTile]);
+        $newTile = [
+            $tileId => [
+                "tileName" => "blank-" . $tileId,
+                "tileContainer" => "branch",
+                "tileType" => "blank",
+                "tileAspectRatio" => $tileContent["aspectRatio"],
+                "objects" => [],
+                "links" => []
+            ]
+        ];
+
+        array_splice($branch["tiles"], $position, 0, [$newTile]);
+
+        $createdTileIds[] = $tileId;
+    }
+
+    // text tile
+    if ($tileType === "text") {
+
+        $object = saveMarkdownObject(
+            $storyId,
+            $tileContent["markdown"]
+        );
+
+        $tileId = generateId();
+
+        $newTile = [
+            $tileId => [
+                "tileName" => "text-" . $tileId,
+                "tileContainer" => "branch",
+                "tileType" => "text",
+                "tileAspectRatio" => "auto",
+                "objects" => [[
+                    "objectName" => $object["objectName"],
+                    "objectType" => "text",
+                    "objectIndex" => 1,
+                    "tileFullscreen" => true,
+                    "size" => 100,
+                    "left" => 0,
+                    "top" => 0
+                ]],
+                "links" => []
+            ]
+        ];
+
+        array_splice($branch["tiles"], $position, 0, [$newTile]);
+
+        $createdTileIds[] = $tileId;
+    }
+
+    // canvas tile
+    if ($tileType === "canvas") {
+
+        $uploadedObjects = uploadObjects(
+            $storyId,
+            normalizeFilesArray($_FILES["files"])
+        );
+
+        foreach ($uploadedObjects as $object) {
+
+            $tileId = generateId();
+
+            $newTile = [
+                $tileId => [
+                    "tileName" => "canvas-" . $tileId,
+                    "tileContainer" => "branch",
+                    "tileType" => "canvas",
+                    "tileAspectRatio" => "auto",
+                    "objects" => [[
+                        "objectName" => $object["objectName"],
+                        "objectType" => $object["objectType"],
+                        "objectIndex" => 1,
+                        "tileFullscreen" => true,
+                        "size" => 100,
+                        "left" => 0,
+                        "top" => 0
+                    ]],
+                    "links" => []
+                ]
+            ];
+
+            array_splice($branch["tiles"], $position, 0, [$newTile]);
+
+            $position++;
+
+            $createdTileIds[] = $tileId;
+        }
+    }
 
     saveStoryData($storyId, $storyData);
 
     return [
         "success" => true,
-        "tileId" => $tileId
+        "tileIds" => $createdTileIds
     ];
 }

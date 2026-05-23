@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
+header('Content-Type: application/json');
 require_once __DIR__ . '/../../front-controller.php';
 
 
@@ -11,9 +11,24 @@ require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 require_once APP_ROOT . "/functions/story/saveStorySettings.php";
 
-// decode JSON body from ajax request
-$action = json_decode(file_get_contents("php://input"), true);
 
+$isJson = str_contains($_SERVER["CONTENT_TYPE"] ?? "", "application/json");
+
+if ($isJson) {
+
+	// decode JSON body from ajax request
+	$action = json_decode(file_get_contents("php://input"), true);
+
+} else {
+
+	$action = [
+		"type" => $_POST["type"] ?? null,
+		"payload" => $_POST
+	];
+}
+
+
+// trigger action
 switch ($action["type"]) {
 
 	case "CREATE_BRANCH":
@@ -39,13 +54,18 @@ switch ($action["type"]) {
 	case "ADD_TILE":
 
 		$result = addTile(
+	
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"],
 			$action["payload"]["position"],
-			$action["payload"]["tileType"]
+			$action["payload"]["tileType"],
+	
+			$action["payload"],
+			$_FILES
 		);
 	
 		echo json_encode($result);
+	
 		break;
 
 	case "SAVE_STORY_NAME":

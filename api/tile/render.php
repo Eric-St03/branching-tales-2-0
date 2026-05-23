@@ -13,6 +13,8 @@ $storyId = $input['storyId'] ?? null;
 $branchId = $input['branchId'] ?? null;
 $tileId = $input['tileId'] ?? null;
 
+error_log(json_encode($input));
+
 if (!$storyId || !$branchId || !$tileId) {
     http_response_code(400);
     echo "<div>Error</div>";

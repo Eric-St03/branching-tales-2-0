@@ -4,6 +4,7 @@ export const state = {
 
   activeTool: null,
   selectedObject: null,
+  newTilePosition: null,
 
   init() {
     const url = new URL(window.location);

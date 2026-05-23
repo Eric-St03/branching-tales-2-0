@@ -468,7 +468,9 @@ body.modal-open {
 
 .modal-content input,
 .modal-content button,
-.modal-content select {
+.modal-content select,
+.modal-content textarea,
+.tiles-modal .aspect-ratio-group {
 	font-size: 18px;
 	background: oklch(from var(--background) calc(l + 0.1) c h);
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
@@ -539,6 +541,81 @@ body.modal-open {
 	top: 0;
 	z-index: 19;
 }
+
+/* modal small */
+
+#modal-small h3 {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 6px;
+	justify-content: center;
+  	padding-bottom: var(--gap-xs);
+}
+
+#modal-small h3>img {
+	height: 26px;
+	width: auto;
+}
+
+.modal .tiles-modal {
+	display: flex;
+	gap: var(--gap-s);
+	height: 75%;
+}
+
+.modal .tiles-modal>div {
+	width: 30%;
+  	flex-grow: 1;
+}
+
+.modal .tile-content {
+	width: 100%;
+	margin: var(--gap-s) 0;
+}
+
+.modal .tile-content button {
+	margin-top: var(--gap-m);
+}
+
+.tiles-modal .aspect-ratio-group {
+	display: flex;
+	justify-content: space-between;
+}
+
+.tiles-modal .aspect-ratio-group input {
+	display: inline;
+	width: 45%;
+	background: none;
+	border: none;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.tiles-modal .aspect-ratio-group input:focus {
+	outline: none;
+}
+
+.tiles-modal .aspect-ratio-group  input::-webkit-outer-spin-button,
+.tiles-modal .aspect-ratio-group  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.tiles-modal .aspect-ratio-group  input[type=number] {
+    -moz-appearance:textfield;
+}
+
+.tiles-modal .aspect-ratio-group span {
+	display: inline;
+	width: 5%;
+}
+
+.tiles-modal #text-tile-content {
+	height: 50%;
+}
+
 /* 	Story
 	===================================================*/
 

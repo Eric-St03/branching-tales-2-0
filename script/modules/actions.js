@@ -1,6 +1,5 @@
-import { dispatch } from "./dispatch.js";
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode, createTile } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
@@ -83,23 +82,11 @@ export const actions = {
 		state.setTool("link");
 		setActiveTool(el);
 	},
-
-	setToolCanvasTile: (el, state) => {
-		state.setTool("canvasTile");
-		setActiveTool(el);
-		enableTileInsertMode("canvasTile");
-	},
 	
-	setToolTextTile: (el, state) => {
-		state.setTool("textTile");
+	setToolNewTile: (el, state) => {
+		state.setTool("newTile");
 		setActiveTool(el);
-		enableTileInsertMode("textTile");
-	},
-	
-	setToolBlankTile: (el, state) => {
-		state.setTool("blankTile");
-		setActiveTool(el);
-		enableTileInsertMode("blankTile");
+		enableTileInsertMode("newTile");
 	},
 	
 	// modals 
@@ -135,6 +122,18 @@ export const actions = {
 	deleteBranch: async (el, state) => {
 		deleteBranch(el, state);
 		
+	},
+
+	createCanvaskTile: async () => {
+		createTile("canvas")
+	},
+
+	createBlankTile: async () => {
+		createTile("blank")
+	},
+
+	createTextTile: async () => {
+		createTile("text")
 	},
 
 	// settings

@@ -1,6 +1,7 @@
 import { state, getBranchOrientation } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { refreshTiles } from "./tiles.js";
+import { showModalDialog } from "./modal.js";
 
 export function setActiveTool(el) {
 	if (!(el instanceof Element)) return;
@@ -77,7 +78,6 @@ export function removeAllDynamicButtons() {
 	buttonTypes.forEach(buttonType => {
 		buttons = document.querySelectorAll(buttonType);	
 		buttons.forEach(btn => {
-			btn.removeEventListener?.("click", handleTileInsert);
 			btn.remove();
 		});
 	});
@@ -107,10 +107,6 @@ export function createTileEditButton(position) {
 	btn.textContent = '';
 	
 	btn.dataset.position = position;
-	
-	btn.addEventListener("click", () => {
-		// handleTileInsert(position, tool);
-	});
 	
 	const img = document.createElement('img');
 
@@ -166,65 +162,98 @@ export function createInsertButton(position, tool, extraClass) {
 	btn.dataset.position = position;
 
 	btn.addEventListener("click", () => {
-	handleTileInsert(position, tool);
+		showModalDialog("new-tile", "modal-small");
+		state.newTilePosition = position;
 	});
 
 	return btn;
 }
 
-function handleTileInsert(position, tool) {
-	let tileType;
-	switch (tool) {
-		case "canvasTile":
-			tileType = "canvas"
-			
-			break;
+export async function createTile(tileType) {
 
-		case "textTile":
-			tileType = "text"
-			break;
+	const formData = await getTileContent(tileType);
 
-		case "blankTile":
-			tileType = "blank"
-			break;
-	
-		default:
-			break;
-	}
-	
-	createTile(position , tileType);
-}
+	formData.append("type", "ADD_TILE");
 
-async function createTile(position, tileType) {
+	formData.append("storyId", state.storyId);
+	formData.append("branchId", state.branchId);
+	formData.append("position", state.newTilePosition);
+	formData.append("tileType", tileType);
 
-	const result = await dispatch({
-	type: "ADD_TILE",
-	payload: {
-		storyId: state.storyId,
-		branchId: state.branchId,
-		position: position,
-		tileType: tileType
-	}
-	});
+	const result = await dispatch(formData);
 
 	if (!result || !result.success) return;
 
-	const res = await fetch("api/tile/render.php", {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({
-		storyId: state.storyId,
-		branchId: state.branchId,
-		tileId: result.tileId
-		})
+	const tileIds = result.tileIds || [];
+
+	const renderedTiles = await Promise.all(
+		tileIds.map(tileId =>
+			fetch("api/tile/render.php", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					storyId: state.storyId,
+					branchId: state.branchId,
+					tileId
+				})
+			}).then(res => res.text())
+		)
+	);
+
+	renderedTiles.forEach((html, i) => {
+		insertTileIntoDOM(
+			state.newTilePosition + i,
+			html,
+			false
+		);
 	});
 	
-	const html = await res.text();
-	
-	insertTileIntoDOM(position, html);
+	const container = document.querySelector(".branch-container");
+	refreshTiles(container);
+	enableTileInsertMode(state.activeTool);
 }
 
-function insertTileIntoDOM(position, html) {
+function getTileContent(tileType) {
+
+	const formData = new FormData();
+
+	switch (tileType) {
+
+		case "blank":
+
+			formData.append(
+				"aspectRatio",
+				document.getElementById("aspect-ratio-width").value
+				+ " / " +
+				document.getElementById("aspect-ratio-height").value
+			);
+
+			break;
+
+		case "text":
+
+			formData.append(
+				"markdown",
+				document.getElementById("text-tile-content").value
+			);
+
+			break;
+
+		case "canvas":
+
+			const files = Array.from(document.getElementById("canvas-file").files);
+
+			files.forEach(file => {
+			formData.append("files[]", file);
+			});
+	}
+
+	return formData;
+}
+
+function insertTileIntoDOM(position, html, refresh = true) {
 	const container = document.querySelector(".branch-container");
 	if (!container) return;
 
@@ -242,9 +271,10 @@ function insertTileIntoDOM(position, html) {
 	tiles[position].before(newTile);
 	}
 
-	refreshTiles(container);
-
-	enableTileInsertMode(state.activeTool);
+	if (refresh) {
+		refreshTiles(container);
+		enableTileInsertMode(state.activeTool);
+	}
 }
 
 // Object interactions
