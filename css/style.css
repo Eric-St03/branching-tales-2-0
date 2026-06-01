@@ -470,7 +470,8 @@ body.modal-open {
 .modal-content button,
 .modal-content select,
 .modal-content textarea,
-.tiles-modal .aspect-ratio-group {
+.tiles-modal .aspect-ratio-group,
+.tiles-modal .custom-file-input {
 	font-size: 18px;
 	background: oklch(from var(--background) calc(l + 0.1) c h);
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
@@ -614,6 +615,17 @@ body.modal-open {
 
 .tiles-modal #text-tile-content {
 	height: 50%;
+}
+
+.tiles-modal #canvas-file {
+	display: none;
+}
+
+.tiles-modal .custom-file-input {
+	display: block;
+	cursor: pointer;
+	font-weight: normal;
+	font-style: italic;
 }
 
 /* 	Story

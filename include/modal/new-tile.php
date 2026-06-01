@@ -5,7 +5,8 @@
 	<div id="canvas-tile">
 		<h3><img src="media/image-block.svg" alt="canvas tile"> Image</h3>
 		<div class="tile-content">
-			<label for="tile-image-upload">Image</label>
+			<label for="canvas-file">Image</label>
+			<label for="canvas-file" class="custom-file-input">Select images</label>
 			<input type="file" id="canvas-file" name="canvas-file" accept="image/*, .json" multiple/>
 			<button id="new-canvas-tile" data-action="createCanvaskTile">Save</button>
 		</div>
