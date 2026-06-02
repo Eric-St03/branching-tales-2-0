@@ -3,9 +3,6 @@ require_once __DIR__ . '/../../front-controller.php';
 
 require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/getBranch.php";
-require_once APP_ROOT . "/functions/tile/getTile.php";
-require_once APP_ROOT . "/functions/object/getObject.php";
-require_once APP_ROOT . "/functions/object/getLink.php";
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
 
 function moveTile($storyId, $branchId, $tileId, $direction) {

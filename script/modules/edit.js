@@ -1,6 +1,6 @@
 import { state, getBranchOrientation } from "./state.js";
 import { dispatch } from "./dispatch.js";
-import { refreshTiles } from "./tiles.js";
+import { refreshTiles, createTilePlaceholder } from "./tiles.js";
 import { showModalDialog } from "./modal.js";
 
 export function setActiveTool(el) {
@@ -317,6 +317,32 @@ export async function moveTile(el, direction) {
         container.insertBefore(nextTile, tile);
     }
 
+
+}
+
+export async function deleteTile(el) {
+
+	const tileId = el.closest('[data-tile-id]').dataset.tileId;
+	const branch = document.querySelector(".branch-container");
+	const tile = branch.querySelector('[data-tile-id="' + tileId + '"]');
+
+	if (!confirm("Delete this tile?")) return;
+
+	const result = await dispatch({
+		type: "DELETE_TILE",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			tileId: tileId
+		}
+	});
+
+	if (!result || !result.success) return;
+
+	tile.remove();
+	if (result.lastTile) {
+		createTilePlaceholder();
+	}
 
 }
 

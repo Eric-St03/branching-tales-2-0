@@ -7,13 +7,17 @@ export function setTiles(newContainer) {
     tiles = Array.from(container.querySelectorAll("[data-tile-id]"));
 
     if (tiles.length == 0) {
-        const placeholder = document.createElement("div");
-        placeholder.className = "tile-placeholder";
-        placeholder.textContent = "Add your first tile";
-        
-        container.appendChild(placeholder);
+        createTilePlaceholder();
     }
 
+}
+
+export function createTilePlaceholder() {
+    const placeholder = document.createElement("div");
+    placeholder.className = "tile-placeholder";
+    placeholder.textContent = "Add your first tile";
+    
+    container.appendChild(placeholder);
 }
 
 

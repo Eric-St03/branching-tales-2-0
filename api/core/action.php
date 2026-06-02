@@ -7,6 +7,7 @@ require_once APP_ROOT . "/functions/story/getStoryData.php";
 require_once APP_ROOT . "/functions/branch/createBranch.php";
 require_once APP_ROOT . "/functions/branch/deleteBranch.php";
 require_once APP_ROOT . "/functions/tile/addTile.php";
+require_once APP_ROOT . "/functions/tile/deleteTile.php";
 require_once APP_ROOT . "/functions/tile/moveTile.php";
 require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
@@ -77,6 +78,19 @@ switch ($action["type"]) {
 			$action["payload"]["branchId"],
 			$action["payload"]["tileId"],
 			$action["payload"]["direction"]
+		);
+	
+		echo json_encode($result);
+	
+		break;
+
+	case "DELETE_TILE":
+
+		$result = deleteTile(
+	
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"]
 		);
 	
 		echo json_encode($result);
