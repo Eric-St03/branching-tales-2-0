@@ -129,8 +129,16 @@ export function enableTileInsertMode(tool) {
 
 	// button for empty branch
 	if (tiles.length === 0) {
-		const btn = createInsertButton(0, tool);
-		container.appendChild(btn);
+		const btn = createInsertButton(0, tool, "last");
+		const tilePlaceholder = document.querySelector(".tile-placeholder");
+		if (tilePlaceholder) {
+			
+			tilePlaceholder.appendChild(btn);
+		} else {
+			container.appendChild(btn);
+		}
+		
+		console.log(tilePlaceholder);
 		return;
 	}
 
@@ -139,6 +147,7 @@ export function enableTileInsertMode(tool) {
 		if (index === 0) {
 			const beforeBtn = createInsertButton(index, tool, "first");
 			tile.insertBefore(beforeBtn, tile.firstChild)
+			
 		} else {
 		// button before each tile
 		const beforeBtn = createInsertButton(index, tool);
