@@ -77,7 +77,7 @@ export async function closeModalDialog(modalType) {
 }
 
 
-export function positionModal(element) {
+export function positionModal(el) {
 
 	document.querySelectorAll("*").forEach(el => {
 		if (el.style && el.style.anchorName === "--modal-small") {
@@ -86,8 +86,11 @@ export function positionModal(element) {
 			
 		}
 	});
-
-	element.style.anchorName = "--modal-small";
+	
+	const modal = document.getElementById("modal-small");
+	modal.dataset.tileId = el.closest(".tile").dataset.tileId;
+	
+	el.style.anchorName = "--modal-small";
 }
 
 

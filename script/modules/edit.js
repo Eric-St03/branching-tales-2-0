@@ -93,20 +93,19 @@ export function enableTileEditMode() {
 
 	const tiles = container.querySelectorAll(".tile");
 
-	tiles.forEach((tile, index) => {
-		const beforeBtn = createTileEditButton(index);
+	tiles.forEach((tile) => {
+		const beforeBtn = createTileEditButton();
 		tile.appendChild(beforeBtn, tile.firstChild)
 
 	});
   }
 
-export function createTileEditButton(position) {
+export function createTileEditButton() {
 	const btn = document.createElement("button");
 	
 	btn.className = "tile-edit-btn";
 	btn.textContent = '';
 	
-	btn.dataset.position = position;
 	btn.dataset.action = "openTileSettings";
 	
 	const img = document.createElement('img');
@@ -276,6 +275,49 @@ function insertTileIntoDOM(position, html, refresh = true) {
 		refreshTiles(container);
 		enableTileInsertMode(state.activeTool);
 	}
+}
+
+export async function moveTile(el, direction) {
+
+	const tileId = el.closest('[data-tile-id]').dataset.tileId;
+	const branch = document.querySelector(".branch-container");
+	const tile = branch.querySelector('[data-tile-id="' + tileId + '"]');
+
+
+	const result = await dispatch({
+		type: "MOVE_TILE",
+		payload: {
+			storyId: state.storyId,
+			branchId: state.branchId,
+			tileId: tileId,
+			direction: direction
+		}
+	});
+
+	if (!result || !result.success) return;
+
+	const container = tile.parentElement;
+
+
+    const tiles = [...container.querySelectorAll('.tile')];
+
+    const index = tiles.indexOf(tile);
+	
+    if (index === -1) return;
+    if (direction === "up" && index > 0) {
+        const previousTile = tiles[index - 1];
+
+        container.insertBefore(tile, previousTile);
+    }	
+
+
+    if (direction === "down" && index < tiles.length - 1) {
+        const nextTile = tiles[index + 1];
+
+        container.insertBefore(nextTile, tile);
+    }
+
+
 }
 
 // Object interactions
