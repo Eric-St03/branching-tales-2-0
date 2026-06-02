@@ -107,6 +107,7 @@ export function createTileEditButton(position) {
 	btn.textContent = '';
 	
 	btn.dataset.position = position;
+	btn.dataset.action = "openTileSettings";
 	
 	const img = document.createElement('img');
 
@@ -162,7 +163,7 @@ export function createInsertButton(position, tool, extraClass) {
 	btn.dataset.position = position;
 
 	btn.addEventListener("click", () => {
-		showModalDialog("new-tile", "modal-small");
+		showModalDialog("new-tile", "modal-medium");
 		state.newTilePosition = position;
 	});
 

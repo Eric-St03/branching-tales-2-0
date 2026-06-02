@@ -6,9 +6,9 @@ import { addHandles, removHandles, moveObject, resizeObject } from "./edit.js";
 // Context management
 function getCurrentContext() {
 	const modalLarge = document.getElementById("modal-large");
-	const modalSmall = document.getElementById("modal-small");
+	const modalSmall = document.getElementById("modal-medium");
 
-	if (modalSmall?.open) return "modal-small";
+	if (modalSmall?.open) return "modal-medium";
 	if (modalLarge?.open) return "modal-large";
 
 	return "editor";
@@ -42,7 +42,7 @@ const keymap = {
 		Escape: "closeSettings"
 	},
 
-	"modal-small": {
+	"modal-medium": {
 		Escape: "closeModal"
 	}
 };

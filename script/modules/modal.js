@@ -27,7 +27,9 @@ export async function showModalDialog(modal, modalType) {
   
 	if (typeof dialog.showModal === 'function') {
 	  	dialog.showModal();
-		body.classList.add("modal-open");
+		if (modalType != "modal-small") {
+			body.classList.add("modal-open");
+		}
 	} 
 }
   
@@ -72,6 +74,20 @@ export async function closeModalDialog(modalType) {
 	  	dialog.close();
 		body.classList.remove("modal-open");
 	} 
+}
+
+
+export function positionModal(element) {
+
+	document.querySelectorAll("*").forEach(el => {
+		if (el.style && el.style.anchorName === "--modal-small") {
+			
+			el.style.anchorName = "";
+			
+		}
+	});
+
+	element.style.anchorName = "--modal-small";
 }
 
 

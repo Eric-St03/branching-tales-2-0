@@ -1,6 +1,6 @@
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode, createTile } from './edit.js';
-import { showModalDialog, changeModalContent, closeModalDialog } from './modal.js';
+import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
 import { scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
@@ -91,11 +91,11 @@ export const actions = {
 	
 	// modals 
 	openModal: () => {
-		showModalDialog(modal, "modal-small");
+		showModalDialog(modal, "modal-medium");
 	},
 
 	closeModal: () => {
-		closeModalDialog("modal-small");
+		closeModalDialog("modal-medium");
 	},
 
 	openSettings: () => {
@@ -112,6 +112,10 @@ export const actions = {
 
 	openStorySettings: () => {
 		changeModalContent("settings", "modal-large", "story");
+	},
+	openTileSettings: (el) => {
+		positionModal(el)
+		showModalDialog("tile-settings", "modal-small");
 	},
 
 	// edit story actions

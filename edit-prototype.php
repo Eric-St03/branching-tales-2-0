@@ -53,9 +53,9 @@ include_once APP_ROOT . "/functions/fun-get-story-infos.php";
 
 		<dialog class="modal" id="modal-large"></dialog>
 
-		<dialog class="modal" id="modal-small">
-			<h2>Story</h2><button id="button-settings" autofocus><img src="media/x.svg" alt="Close Settings"></button>
-		</dialog>
+		<dialog class="modal" id="modal-medium"></dialog>
+
+		<dialog class="modal" id="modal-small" closedby="any"></dialog>
 
 		<section class="branch-navigation">
 			<h2 class="story-name">Story</h2>

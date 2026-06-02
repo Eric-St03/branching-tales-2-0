@@ -194,6 +194,10 @@ main.workspace {
 	transform: rotate(-90deg);
 }
 
+.horizontal .rotate-left {
+	transform: rotate(90deg);
+}
+
 
 /* general */
 
@@ -208,7 +212,8 @@ button {
 
 
 .workspace .tools,
-.workspace .scroll-navigation {
+.workspace .scroll-navigation,
+#modal-small {
 	background: oklch(from var(--background) calc(l + 0.1) c h / 0.4);
 	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h / 0.4);
 	box-shadow: oklch(from var(--background) calc(l - 0.2) c h / 0.2) 0px 5px 10px;
@@ -224,7 +229,8 @@ button {
 
 .workspace .branch-navigation button,
 .workspace .tools button,
-.workspace .scroll-navigation button {
+.workspace .scroll-navigation button,
+#modal-small button {
 	border: none;
 	background: transparent;
 	aspect-ratio: 1 / 1;
@@ -404,7 +410,7 @@ body.modal-open {
 	padding: var(--gap-s) var(--gap-m);
 }
 
-#modal-small {
+#modal-medium {
 	width: min(calc(100% - (2 * var(--gap-m))), 800px);
 	height: min(calc(100% - (2 * var(--gap-m))), 500px);
 }
@@ -543,9 +549,9 @@ body.modal-open {
 	z-index: 19;
 }
 
-/* modal small */
+/* modal medium */
 
-#modal-small h3 {
+#modal-medium h3 {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
@@ -554,7 +560,7 @@ body.modal-open {
   	padding-bottom: var(--gap-xs);
 }
 
-#modal-small h3>img {
+#modal-medium h3>img {
 	height: 26px;
 	width: auto;
 }
@@ -626,6 +632,27 @@ body.modal-open {
 	cursor: pointer;
 	font-weight: normal;
 	font-style: italic;
+}
+
+
+/* modal small */
+
+#modal-small {
+	position: absolute;
+  	position-anchor: --modal-small;
+	position-area: span-all left;
+	margin-right: var(--gap-xs);
+	background: oklch(from var(--background) calc(l + 0.1) c h);
+}
+
+#modal-small::backdrop {
+	opacity: 0;
+}
+
+.tiles-settings {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap-xs);
 }
 
 /* 	Story
