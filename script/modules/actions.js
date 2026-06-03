@@ -1,9 +1,9 @@
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode, createTile, moveTile, deleteTile } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
-import { scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
+import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
 
 
 export const actions = {
