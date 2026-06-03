@@ -878,3 +878,106 @@ export async function resizeObject(el, handle, mousedownEvent) {
 		onMouseUp
 	);
 }
+
+
+// context menu
+
+export function handleContextMenu(e) {
+	const selectedElement = e.target.closest(".object, .link");
+
+	if (!selectedElement) return;
+	
+	e.preventDefault();
+
+	// Select the object if it isn't already selected
+	state.setSelectedObject(selectedElement);
+
+	showContextMenu(
+		e.clientX,
+		e.clientY,
+		selectedElement
+	);
+}
+
+async function showContextMenu(x, y, target) {
+	removeContextMenu();
+
+	const menu = document.createElement("div");
+	menu.className = "context-menu";
+
+	let modalFile;
+
+	if (target.classList.contains("object")) {
+		modalFile = "include/modal/object-context-menu.php";
+	} else if (target.classList.contains("link")) {
+		modalFile = "include/modal/link-context-menu.php";
+	} else {
+		return false;
+	}
+
+	const res = await fetch(modalFile, { cache: 'no-store' });
+	if (!res.ok) throw new Error(`Failed to load ${modalFile}: ${res.status}`);
+  
+	const modalContentElement = await res.text();
+  
+	menu.innerHTML = modalContentElement;
+
+
+	menu.style.left = `${x}px`;
+	menu.style.top = `${y}px`;
+
+	document.body.appendChild(menu);
+	document.body.classList.add("context-menu-open");
+
+	document.body.appendChild(menu);
+
+	const padding = 8;
+
+	// Hide while measuring
+	menu.style.visibility = "hidden";
+
+	let left = x;
+	let top = y;
+	
+	const rect = menu.getBoundingClientRect();
+	
+	if (left + rect.width > window.innerWidth) {
+		left = x - rect.width;
+	}
+	
+	if (top + rect.height > window.innerHeight) {
+		top = y - rect.height;
+	}
+	
+	left = Math.max(padding, left);
+	top = Math.max(padding, top);
+
+	menu.style.left = `${left}px`;
+	menu.style.top = `${top}px`;
+	menu.style.visibility = "visible";
+
+    function handleOutsideClick(e) {
+        if (!menu.contains(e.target)) {
+            removeContextMenu();
+        }
+    }
+
+    setTimeout(() => {
+        document.addEventListener("mousedown", handleOutsideClick);
+    });
+
+    menu.cleanup = () => {
+        document.removeEventListener("mousedown", handleOutsideClick);
+    };
+}
+
+function removeContextMenu() {
+    const menu = document.querySelector(".context-menu");
+
+    if (!menu) return;
+
+    menu.cleanup?.();
+    menu.remove();
+
+	document.body.classList.remove("context-menu-open");
+}

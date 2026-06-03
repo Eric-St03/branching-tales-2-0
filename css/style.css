@@ -230,7 +230,8 @@ button {
 .workspace .branch-navigation button,
 .workspace .tools button,
 .workspace .scroll-navigation button,
-#modal-small button {
+#modal-small button,
+.context-menu button {
 	border: none;
 	background: transparent;
 	aspect-ratio: 1 / 1;
@@ -327,6 +328,12 @@ button {
 	border-radius: var(--gap-xs);
 }
 
+.workspace .tool:hover,
+.context-menu .tool:hover {
+	background: oklch(from var(--background) calc(l - 0.1) c h / 0.2);
+	border-radius: var(--gap-xs);
+}
+
 /* story container */
 .tile-edit-btn {
 	position: absolute;
@@ -393,7 +400,8 @@ button {
 
 /* Modal */
 
-body.modal-open {
+body.modal-open,
+body.context-menu-open {
     overflow: hidden;
 }
 
@@ -654,6 +662,37 @@ body.modal-open {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gap-xs);
+}
+
+/* Context Menu */
+
+.context-menu {
+	position: fixed;
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap-xs);
+	background: oklch(from var(--background) calc(l + 0.1) c h);
+	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h / 0.4);
+	border-radius: var(--gap-xs);
+	padding: var(--gap-xs);
+	z-index: 100000;
+}
+
+.context-menu button {
+	display: flex;
+	flex-wrap: nowrap;
+	aspect-ratio: auto;
+	height: var(--gap-s);
+	font-size: 16px;
+	gap: var(--gap-xs);
+	align-items: center;
+	justify-content: left;
+	padding: calc(var(--gap-xs) / 2);
+	box-sizing: content-box;
+}
+
+.context-menu button img {
+	height: 100%;
 }
 
 /* 	Story

@@ -1,6 +1,6 @@
 import { state } from "./state.js";
 import { actions } from "./actions.js";
-import { addHandles, removHandles, moveObject, resizeObject } from "./edit.js";
+import { addHandles, removHandles, moveObject, resizeObject, handleContextMenu } from "./edit.js";
 
 
 // Context management
@@ -110,6 +110,7 @@ function handleClick(e) {
 export function initInteractions() {
 	document.addEventListener("click", handleClick);
 	document.addEventListener("keydown", handleKeydown);
+	document.addEventListener("contextmenu", handleContextMenu);
 	
 	// Object interaction management
 	document.addEventListener("objectSelected", (e) => {
