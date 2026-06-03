@@ -125,24 +125,28 @@ export function initInteractions() {
 	});
 
 	document.addEventListener("mousedown", (e) => {
+		if (e.button !== 0) return;
+	
 		const selectedElement = e.target.closest(".object, .link");
-	  
+	
 		if (selectedElement instanceof Element && selectedElement.classList.contains("selected")) {
-		  document.body.classList.add("object-movement");
-		  e.preventDefault();
-		  moveObject(selectedElement, e);
+			document.body.classList.add("object-movement");
+			e.preventDefault();
+			moveObject(selectedElement, e);
 		}
-
+	
 		const handle = e.target.closest(".handle");
 		if (handle instanceof Element) {
-		  document.body.classList.add("object-movement");
-		  e.preventDefault();
-		  resizeObject(handle.targetObject, handle, e);
-		  return;
+			document.body.classList.add("object-movement");
+			e.preventDefault();
+			resizeObject(handle.targetObject, handle, e);
+			return;
 		}
-	  });	  
+	});	  
 
-	document.addEventListener("mouseup", () => { 
+	document.addEventListener("mouseup", (e) => {
+		if (e.button !== 0) return;
+	
 		document.body.classList.remove("object-movement");
 	});
 	  
