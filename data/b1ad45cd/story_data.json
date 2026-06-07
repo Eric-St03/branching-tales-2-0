@@ -22,7 +22,6 @@
                                     "1": {
                                         "objectName": "01-home-top-section.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -33,7 +32,6 @@
                                     "2": {
                                         "objectName": "01-home-top-section.json",
                                         "objectType": "animation",
-                                        "objectIndex": 2,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -45,7 +43,6 @@
                                     "3": {
                                         "objectName": "01-home-top-section-header.md",
                                         "objectType": "text",
-                                        "objectIndex": 3,
                                         "tileFullscreen": false,
                                         "size": 80,
                                         "left": 9.69,
@@ -68,7 +65,6 @@
                                     "1": {
                                         "objectName": "02-home-middle-section.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -79,7 +75,6 @@
                                     "2": {
                                         "objectName": "02-home-middle-section-girl-left.png",
                                         "objectType": "image",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 25,
                                         "left": 7.92,
@@ -90,7 +85,6 @@
                                     "3": {
                                         "objectName": "02-home-middle-section-animation.json",
                                         "objectType": "animation",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 25,
                                         "left": 35.6,
@@ -102,7 +96,6 @@
                                     "4": {
                                         "objectName": "02-home-middle-section-boy-right.svg",
                                         "objectType": "image",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 25,
                                         "left": 64.2,
@@ -124,7 +117,6 @@
                                     "1": {
                                         "objectName": "03-home-bottom-section.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -138,7 +130,6 @@
                                         "linkType": "branch",
                                         "linkContent": "3",
                                         "linkText": "Multi Media",
-                                        "linkIndex": 1,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
                                         "width": 24.92,
@@ -152,7 +143,6 @@
                                         "linkType": "branch",
                                         "linkContent": "2",
                                         "linkText": "Text Article",
-                                        "linkIndex": 2,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
                                         "width": 25,
@@ -186,7 +176,6 @@
                                     "1": {
                                         "objectName": "01-text-article-header-image.svg",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -198,7 +187,6 @@
                                     "2": {
                                         "objectName": "01-text-article.md",
                                         "objectType": "text",
-                                        "objectIndex": 2,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -221,7 +209,6 @@
                                     "1": {
                                         "objectName": "02-text-article.md",
                                         "objectType": "text",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -244,7 +231,6 @@
                                     "1": {
                                         "objectName": "03-text-article.md",
                                         "objectType": "text",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 65,
                                         "left": 35,
@@ -256,7 +242,6 @@
                                     "2": {
                                         "objectName": "02-home-middle-section-girl-left.png",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": false,
                                         "size": 50,
                                         "left": 0,
@@ -278,7 +263,6 @@
                                     "1": {
                                         "objectName": "04-text-article.md",
                                         "objectType": "text",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -301,7 +285,6 @@
                                     "1": {
                                         "objectName": "05-text-article-image.svg",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": false,
                                         "size": 80,
                                         "left": 10,
@@ -323,7 +306,6 @@
                                     "1": {
                                         "objectName": "06-text-article.md",
                                         "objectType": "text",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -346,7 +328,6 @@
                                     "1": {
                                         "objectName": "07-text-article-link.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -361,7 +342,6 @@
                                         "linkType": "branch",
                                         "linkContent": "1",
                                         "linkText": "Back",
-                                        "linkIndex": 1,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
                                         "width": 24,
@@ -377,7 +357,7 @@
             }
         },
         {
-            "2": {
+            "3": {
                 "branchName": "multimedia-in-storys",
                 "branchOrientation": "horizontal",
                 "branchFullscreen": true,
@@ -395,7 +375,6 @@
                                     "1": {
                                         "objectName": "01-multimedia-left.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -417,7 +396,6 @@
                                     "1": {
                                         "objectName": "02-home-middle-section-girl-left.png",
                                         "objectType": "image",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 30,
                                         "left": 10,
@@ -428,7 +406,6 @@
                                     "2": {
                                         "objectName": "02-home-middle-section-animation.json",
                                         "objectType": "animation",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 30,
                                         "left": 33,
@@ -440,7 +417,6 @@
                                     "3": {
                                         "objectName": "02-home-middle-section-boy-right.svg",
                                         "objectType": "image",
-                                        "objectIndex": 2,
                                         "tileFullscreen": false,
                                         "size": 30,
                                         "left": 60,
@@ -462,7 +438,6 @@
                                     "1": {
                                         "objectName": "03-multimedia-right.webp",
                                         "objectType": "image",
-                                        "objectIndex": 1,
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
@@ -476,13 +451,12 @@
                                         "linkType": "url",
                                         "linkContent": "https://estuder.ch",
                                         "linkText": "estuder.ch",
-                                        "linkIndex": 1,
                                         "linkTarget": "_blank",
                                         "tileFullscreen": false,
-                                        "width": 26,
-                                        "height": 18,
-                                        "left": 37,
-                                        "top": 18
+                                        "width": 25.01,
+                                        "height": 17.78,
+                                        "left": 37.49,
+                                        "top": 17.99
                                     }
                                 },
                                 {
@@ -490,12 +464,11 @@
                                         "linkType": "branch",
                                         "linkContent": "1",
                                         "linkText": "Home",
-                                        "linkIndex": 2,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
-                                        "width": 26,
-                                        "height": 18,
-                                        "left": 12,
+                                        "width": 24.85,
+                                        "height": 17.11,
+                                        "left": 12.49,
                                         "top": 52
                                     }
                                 },
@@ -504,12 +477,11 @@
                                         "linkType": "branch",
                                         "linkContent": "2",
                                         "linkText": "Text Article",
-                                        "linkIndex": 3,
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
-                                        "width": 26,
-                                        "height": 18,
-                                        "left": 62,
+                                        "width": 24.51,
+                                        "height": 17.99,
+                                        "left": 62.49,
                                         "top": 52
                                     }
                                 }

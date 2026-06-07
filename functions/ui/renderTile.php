@@ -143,7 +143,7 @@ function renderTextObject($objectPath, $id, $objectId, $objectPosition, $object,
 function renderLinks($tile, $tileId) {
 
 	$tileLinks = "";
-	foreach ($tile["links"] as $linkWrapper) {
+	foreach ($tile["links"] as $linkIndex => $linkWrapper) {
         foreach ($linkWrapper as $id => $link) {
 
 			if (isset($link['linkContent'])) {
@@ -153,11 +153,7 @@ function renderLinks($tile, $tileId) {
 			}
 
 
-			$linkIndex = 1;
-			if (isset($link['linkIndex'])) {
-				$linkIndex = $link['linkIndex'];
-			}
-			$linkIndex += 1000;
+			$linkIndex += 1001;
 
 			$linkId = "link_" . $id;
 

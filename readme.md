@@ -48,30 +48,32 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 							"tileAspectRatio": " int / int | auto",
 							"objects": [
 								{
-									"objectName": "(str) file name",
-									"objectType": "image | animation | video",
-									"objectIndex": (int),
-									"tileFullscreen": true | false,
-									"size": (int),
-									"left": (int),
-									"top": (int),
-									"coreObject": true | false,
-									"style": "(objectType: text mainly) css style code",
-									"playmode": "(objectType: animation only) autoplay | visible | click"
+									"1": {
+										"objectName": "(str) file name",
+										"objectType": "image | animation | video",
+										"tileFullscreen": true | false,
+										"size": (int),
+										"left": (int),
+										"top": (int),
+										"coreObject": true | false,
+										"style": "(objectType: text mainly) css style code",
+										"playmode": "(objectType: animation only) autoplay | visible | click"
+									}
 								},
 							]
 							"links": [
 								{
-									"linkType": "(str) url | tel | mailto | branch",
-									"linkContent": "(str) full url | tel-nr | e-mail | branch-nr",
-									"linkText": "(str) alt text for link",
-									"linkIndex": (int),
-									"linkTarget": "_self | _blank ",
-									"tileFullscreen": true | false,
-									"width": (int),
-									"height": (int),
-									"left": (int),
-									"top": (int)
+									"1": {
+										"linkType": "(str) url | tel | mailto | branch",
+										"linkContent": "(str) full url | tel-nr | e-mail | branch-nr",
+										"linkText": "(str) alt text for link",
+										"linkTarget": "_self | _blank ",
+										"tileFullscreen": true | false,
+										"width": (int),
+										"height": (int),
+										"left": (int),
+										"top": (int)
+									}
 								}
 							]
 						}
