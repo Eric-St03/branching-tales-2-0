@@ -46,6 +46,7 @@ function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
         );
 
         $tileId = generateId();
+        $objectId = generateId();
 
         $newTile = [
             $tileId => [
@@ -53,15 +54,19 @@ function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
                 "tileContainer" => "branch",
                 "tileType" => "text",
                 "tileAspectRatio" => "auto",
-                "objects" => [[
-                    "objectName" => $object["objectName"],
-                    "objectType" => "text",
-                    "objectIndex" => 1,
-                    "tileFullscreen" => true,
-                    "size" => 100,
-                    "left" => 0,
-                    "top" => 0
-                ]],
+                "objects" => [
+                    [
+                        $objectId => [
+                            "objectName" => $object["objectName"],
+                            "objectType" => "text",
+                            "objectIndex" => 1,
+                            "tileFullscreen" => true,
+                            "size" => 100,
+                            "left" => 0,
+                            "top" => 0
+                        ]
+                    ]
+                ],
                 "links" => []
             ]
         ];
@@ -73,42 +78,50 @@ function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
 
     // canvas tile
     if ($tileType === "canvas") {
-
+    
         $uploadedObjects = uploadObjects(
             $storyId,
             normalizeFilesArray($_FILES["files"])
         );
-
-        foreach ($uploadedObjects as $object) {
-
-            $tileId = generateId();
-
-            $newTile = [
-                $tileId => [
-                    "tileName" => "canvas-" . $tileId,
-                    "tileContainer" => "branch",
-                    "tileType" => "canvas",
-                    "tileAspectRatio" => "auto",
-                    "objects" => [[
-                        "objectName" => $object["objectName"],
-                        "objectType" => $object["objectType"],
-                        "objectIndex" => 1,
-                        "tileFullscreen" => true,
-                        "size" => 100,
-                        "left" => 0,
-                        "top" => 0
-                    ]],
-                    "links" => []
-                ]
-            ];
-
-            array_splice($branch["tiles"], $position, 0, [$newTile]);
-
-            $position++;
-
-            $createdTileIds[] = $tileId;
+    
+        foreach ($uploadedObjects as $uploadedObject) {
+            
+            foreach ($uploadedObject as $object) {
+    
+                $tileId = generateId();
+                $objectId = generateId();
+    
+                $newTile = [
+                    $tileId => [
+                        "tileName" => "canvas-" . $tileId,
+                        "tileContainer" => "branch",
+                        "tileType" => "canvas",
+                        "tileAspectRatio" => "auto",
+                        "objects" => [
+                            [
+                                $objectId => [
+                                    "objectName" => $object["objectName"],
+                                    "objectType" => $object["objectType"],
+                                    "objectIndex" => 1,
+                                    "tileFullscreen" => true,
+                                    "size" => 100,
+                                    "left" => 0,
+                                    "top" => 0
+                                ]
+                            ]
+                        ],
+                        "links" => []
+                    ]
+                ];
+    
+                array_splice($branch["tiles"], $position, 0, [$newTile]);
+    
+                $position++;
+    
+                $createdTileIds[] = $tileId;
+            }
         }
-    }
+    }    
 
     saveStoryData($storyId, $storyData);
 

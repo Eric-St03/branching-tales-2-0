@@ -28,11 +28,13 @@ function deleteBranch($storyId, $branchId) {
                 foreach ($branchData["tiles"] as $tileWrapper) {
                     foreach ($tileWrapper as $tile) {
                         if (isset($tile["objects"])) {
-                            foreach ($tile["objects"] as $obj) {
-                                if (isset($obj["objectName"])) {
-                                    $filePath = APP_ROOT . "/data/" . $storyId . "/" . $obj["objectName"];
-                                    if (file_exists($filePath)) {
-                                        unlink($filePath);
+                            foreach ($tile["objects"] as $objectWrapper) {
+                                foreach ($objectWrapper as $obj) {
+                                    if (isset($obj["objectName"])) {
+                                        $filePath = APP_ROOT . "/data/" . $storyId . "/" . $obj["objectName"];
+                                        if (file_exists($filePath)) {
+                                            unlink($filePath);
+                                        }
                                     }
                                 }
                             }
@@ -66,13 +68,14 @@ function deleteBranch($storyId, $branchId) {
                 foreach ($tileWrapper as &$tile) {
 
                     if (isset($tile["links"])) {
-                        foreach ($tile["links"] as $key => $link) {
-
-                            if (
-                                $link["linkType"] === "branch" &&
-                                $link["linkContent"] == $branchId
-                            ) {
-                                unset($tile["links"][$key]);
+                        foreach ($tile["links"] as $key => $linkWrapper) {
+                            foreach ($linkWrapper as $link) {
+                                if (
+                                    $link["linkType"] === "branch" &&
+                                    $link["linkContent"] == $branchId
+                                ) {
+                                    unset($tile["links"][$key]);
+                                }
                             }
                         }
 
