@@ -52,16 +52,19 @@ function uploadObjects($storyId, $files) {
         }
 
         $type = detectObjectType($extension);
+        $objectId = generateId();
 
         $uploaded[] = [
-            "objectId" => generateId(),
-            "objectName" => $finalName,
-            "objectType" => $type
+            $objectId => [
+                "objectName" => $finalName,
+                "objectType" => $type
+            ]
         ];
     }
 
     return $uploaded;
 }
+
 
 function detectObjectType($extension) {
 

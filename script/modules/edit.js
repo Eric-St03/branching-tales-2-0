@@ -276,7 +276,7 @@ export async function createTransformContext(el) {
 	if (el.classList.contains("object")) {
 		type = "object";
 		isObject = true
-		elId = el.dataset.objectName;
+		elId = el.dataset.objectId
 		
 	} else if (el.classList.contains("link")) {
 		type = "link";
@@ -909,11 +909,15 @@ async function showContextMenu(x, y, target) {
 
 	if (target.classList.contains("object")) {
 		modalFile = "include/modal/object-context-menu.php";
+		menu.dataset.objectId = target.dataset.objectId;
 	} else if (target.classList.contains("link")) {
 		modalFile = "include/modal/link-context-menu.php";
+		menu.dataset.linkId = target.dataset.linkId;
 	} else {
 		return false;
 	}
+
+	menu.dataset.tileId = target.closest(".tile").dataset.tileId;
 
 	const res = await fetch(modalFile, { cache: 'no-store' });
 	if (!res.ok) throw new Error(`Failed to load ${modalFile}: ${res.status}`);
@@ -973,6 +977,13 @@ async function showContextMenu(x, y, target) {
 
 function removeContextMenu() {
     const menu = document.querySelector(".context-menu");
+
+	if (menu == null) {
+		return;
+	}
+
+	delete menu.dataset.objectId;
+	delete menu.dataset.linkId;
 
     if (!menu) return;
 
