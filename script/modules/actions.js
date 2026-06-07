@@ -4,7 +4,7 @@ import { showModalDialog, changeModalContent, closeModalDialog, positionModal } 
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
-import { deleteObject } from "./objects.js";
+import { changeObjectOrder, deleteObject } from "./objects.js";
 
 
 export const actions = {

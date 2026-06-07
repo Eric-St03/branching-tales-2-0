@@ -172,11 +172,24 @@ switch ($action["type"]) {
 			$action["payload"]["branchId"],
 			$action["payload"]["tileId"],
 			$action["payload"]["type"],
-			$action["payload"]["objectId"],
+			$action["payload"]["elementId"],
 		);
 	
 		echo json_encode($result);
 	
+		break;
+
+	case "CHANGE_OBJECT_ORDER":
+
+		$result = changeObjectOrder(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"],
+			$action["payload"]["objectId"],
+			$action["payload"]["position"]
+		);
+	
+		echo json_encode($result);
 		break;
 
 	case "UPDATE_OBJECT_POSITION":

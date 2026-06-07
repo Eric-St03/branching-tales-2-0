@@ -11,7 +11,7 @@
 	<img class="tool" src="media/arrow-up.svg" alt="Move object one layer up" >
 	Move up
 </button>
-<button data-action="moveObjecDown" class="tool">
+<button data-action="moveObjectDown" class="tool">
 	<img class="tool" src="media/arrow-down.svg" alt="Move object one layer down" >
 	Move down
 </button>

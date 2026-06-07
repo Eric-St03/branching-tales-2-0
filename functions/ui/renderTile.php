@@ -35,18 +35,18 @@ function renderTile($tile, $tileId, $storyId, $branch) {
 function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $branch) {
 
 	$tileObjects = "";
-	foreach ($tile["objects"] as $objectWrapper) {
-        foreach ($objectWrapper as $id => $object) {
-
+	foreach ($tile["objects"] as $objectIndex => $objectWrapper) {
+		foreach ($objectWrapper as $id => $object) {
+	
 			$objectName = $object["objectName"];
 			$objectPath = "data/$storyId/$objectName";
-			$objectIndex = $object["objectIndex"];
+			$objectZIndex = $objectIndex + 1;
 			$objectId = "object_" . $id;
 			$objectDataName = "data-object-name='$objectName'";
 
 
 			// determine cross wise width
-			if ($object["tileFullscreen"] == true) { // add || coreObject true if nessesary
+			if ($object["tileFullscreen"] == true) {
 				$objectSize = formatSize(100, $branch);
 				$left = "0";
 				$top = "0";
@@ -63,7 +63,7 @@ function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $bra
 				$style = $object["style"];
 			}
 
-			$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: fit-content; margin-left: $left; margin-top: $top; z-index: $objectIndex;$style";
+			$objectPosition = "$crossWidth: $objectSize; $lenghtWidth: fit-content; margin-left: $left; margin-top: $top; z-index: $objectZIndex;$style";
 
 			if ($object["objectType"] == "image") {
 				$tileObjects .= renderImageObject($objectPath, $id, $objectId, $objectPosition);
