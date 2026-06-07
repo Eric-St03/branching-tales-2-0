@@ -9,6 +9,7 @@ require_once APP_ROOT . "/functions/branch/deleteBranch.php";
 require_once APP_ROOT . "/functions/tile/addTile.php";
 require_once APP_ROOT . "/functions/tile/deleteTile.php";
 require_once APP_ROOT . "/functions/tile/moveTile.php";
+require_once APP_ROOT . "/functions/object/deleteObject.php";
 require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 require_once APP_ROOT . "/functions/story/saveStorySettings.php";
@@ -160,6 +161,22 @@ switch ($action["type"]) {
 		);
 	
 		echo json_encode($result);
+		break;
+
+		
+	case "DELETE_OBJECT":
+
+		$result = deleteObject(
+	
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"],
+			$action["payload"]["type"],
+			$action["payload"]["objectId"],
+		);
+	
+		echo json_encode($result);
+	
 		break;
 
 	case "UPDATE_OBJECT_POSITION":
