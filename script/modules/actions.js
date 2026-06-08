@@ -4,7 +4,7 @@ import { showModalDialog, changeModalContent, closeModalDialog, positionModal } 
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
-import { changeObjectOrder, deleteObject } from "./objects.js";
+import { changeObjectOrder, deleteObject, updateObject } from "./objects.js";
 
 
 export const actions = {
@@ -155,6 +155,14 @@ export const actions = {
 
 	editObject: (el) => {
 		showEditObjectModal(el);
+	},
+
+	updateImage: (el) => {
+		updateObject(el, "image");
+	},
+	
+	updateText: (el) => {
+		updateObject(el, "text");
 	},
 
 	toggleAdvancedDropdown: (el) => {

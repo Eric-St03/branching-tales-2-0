@@ -11,5 +11,5 @@
 			<textarea name="custom-css" id="custom-css"></textarea>
 		</div>
 	</div>
-	<button id="replace-text-content" data-action="replaceText">Save</button>
+	<button id="update-text-content" data-action="updateText">Save</button>
 </div>

@@ -1,5 +1,6 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
+import { reloadBranch } from "./load-branch.js";
 
 export async function changeObjectOrder(el, position) {
 	const tileId = el.closest('[data-tile-id]').dataset.tileId;
@@ -99,4 +100,65 @@ export async function deleteObject(el, type) {
 	
 	element.remove();
 
+}
+
+export async function updateObject(el, objectType) {
+
+	const { tileId, objectId, object } = resolveTileAndObject(el);
+
+	const formData = await getUpdatedObjectData(objectType);
+
+	formData.append("type", "UPDATE_OBJECT");
+
+	formData.append("storyId", state.storyId);
+	formData.append("branchId", state.branchId);
+	formData.append("tileId", tileId);
+	formData.append("objectId", objectId);
+	formData.append("objectType", objectType);
+
+	const result = await dispatch(formData);
+
+	if (!result || !result.success) return;
+
+	reloadBranch()
+	
+}
+
+
+function getUpdatedObjectData(objectType) {
+
+	const formData = new FormData();
+
+	if (objectType == "image") {
+		const files = Array.from(document.getElementById("image-file").files);
+
+		files.forEach(file => {
+			formData.append("files[]", file);
+		});
+		
+	} else if (objectType == "text") {
+		formData.append(
+			"text",
+			document.getElementById("text-content").value
+		);
+	}
+
+	formData.append(
+		"custom-css",
+		document.getElementById("custom-css").value
+	);
+
+	return formData;
+}
+
+export function resolveTileAndObject(el) {
+	const tileEl = el.closest('[data-tile-id]');
+	if (!tileEl) return {};
+	const tileId = tileEl.dataset.tileId;
+	const branch = document.querySelector('.branch-container');
+	const tile = branch?.querySelector(`[data-tile-id="${tileId}"]`);
+	const objEl = el.closest('[data-object-id]');
+	const objectId = objEl?.dataset.objectId;
+	const object = tile?.querySelector(`[data-object-id="${objectId}"]`);
+	return { tileId, tile, objectId, object };
 }

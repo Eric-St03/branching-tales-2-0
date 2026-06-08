@@ -1,6 +1,7 @@
 import { state, getBranchOrientation, getObjectData } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { showModalDialog } from "./modal.js";
+import { resolveTileAndObject } from "./objects.js";
 
 export function setActiveTool(el) {
 	if (!(el instanceof Element)) return;
@@ -993,22 +994,13 @@ function removeContextMenu() {
 	document.body.classList.remove("context-menu-open");
 }
 
-function resolveTileAndObject(el) {
-	const tileEl = el.closest('[data-tile-id]');
-	if (!tileEl) return {};
-	const tileId = tileEl.dataset.tileId;
-	const branch = document.querySelector('.branch-container');
-	const tile = branch?.querySelector(`[data-tile-id="${tileId}"]`);
-	const objEl = el.closest('[data-object-id]');
-	const objectId = objEl?.dataset.objectId;
-	const object = tile?.querySelector(`[data-object-id="${objectId}"]`);
-	return { tileId, tile, objectId, object };
-}
-
 function getModalInfoForObject(object) {
 	if (!object) return null;
-	if (object.classList.contains('image') || object.classList.contains('animation')) {
+	if (object.classList.contains('image')) {
 		return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'image' };
+	}
+	if (object.classList.contains('animation')) {
+		return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'animation' };
 	}
 	if (object.classList.contains('text')) {
 		return { modalId: 'edit-text-object', modalSize: 'modal-medium', type: 'text' };
@@ -1029,6 +1021,11 @@ export async function populateEditObjectModal({ tileId, objectId, object }, type
 	if (!object) throw new Error('Object not found');
 
 	const objectData = await getObjectData(tileId, objectId);
+
+	const modal = document.getElementById("modal-medium");
+
+	modal.dataset.tileId = tileId;
+	modal.dataset.objectId = objectId;
 	
 	if (!objectData) throw new Error('Object data not found in branch');
 
@@ -1047,8 +1044,6 @@ export async function populateEditObjectModal({ tileId, objectId, object }, type
 		const targetContainer = document.getElementById('image-content');
 		if (!targetContainer) throw new Error('#image-content not found');
 
-		targetContainer.innerHTML = '';
-
 		const img = new Image();
 		img.src = src;
 		img.classList.add('edit-image');
@@ -1057,8 +1052,6 @@ export async function populateEditObjectModal({ tileId, objectId, object }, type
 	} else if (type === 'animation') {
 		const targetContainer = document.getElementById('image-content');
 		if (!targetContainer) throw new Error('#image-content not found');
-
-		targetContainer.innerHTML = '';
 
 		const animationContainer = document.createElement('div');
 		targetContainer.appendChild(animationContainer);

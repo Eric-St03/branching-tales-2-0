@@ -670,6 +670,28 @@ body.context-menu-open {
 .modal-content.edit-object #image-content {
 	display: flex;
 	justify-content: center;
+	position: relative;
+}
+
+.modal-content.edit-object #image-content #image-file {
+	display: none;
+}
+
+.modal-content.edit-object #image-content .replace-file {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	background: oklch(from var(--background) calc(l - 0.6) c h / 0.4);
+	border-radius: var(--gap-xs);
+	border: dashed 4px oklch(from var(--background) calc(l + 0.1) c h);
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 28px;
 }
 
 .modal-content.edit-object #image-content.open {
@@ -678,6 +700,9 @@ body.context-menu-open {
 
 .modal-content.edit-object #image-content .edit-image {
 	height: 100%;
+	max-width: 100%;
+	object-fit: contain;
+	z-index: 1;
 }
 
 .advanced-dropdown-container.open {

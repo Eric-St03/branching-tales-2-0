@@ -40,13 +40,16 @@ function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
     // text tile
     if ($tileType === "text") {
 
+        $tileId = generateId();
+        $objectId = generateId();
+
         $object = saveMarkdownObject(
             $storyId,
+            $objectId,
             $tileContent["markdown"]
         );
 
-        $tileId = generateId();
-        $objectId = generateId();
+
 
         $newTile = [
             $tileId => [
@@ -113,6 +116,10 @@ function addTile($storyId, $branchId, $position, $tileType, $tileContent) {
                         "links" => []
                     ]
                 ];
+
+                if ($object["objectType"] === "animation") {
+                    $newTile[$tileId]["objects"][0][$objectId]["playmode"] = "visible";
+                }
     
                 array_splice($branch["tiles"], $position, 0, [$newTile]);
     

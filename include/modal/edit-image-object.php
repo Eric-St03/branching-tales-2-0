@@ -14,5 +14,5 @@
 			<textarea name="custom-css" id="custom-css"></textarea>
 		</div>
 	</div>
-	<button id="replace-image-file" data-action="replaceImage">Save</button>
+	<button id="update-image-file" data-action="updateImage">Save</button>
 </div>

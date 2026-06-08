@@ -178,6 +178,23 @@ switch ($action["type"]) {
 		echo json_encode($result);
 	
 		break;
+	
+	case "UPDATE_OBJECT":
+
+		$result = updateObject(
+			$action["payload"]["storyId"],
+			$action["payload"]["branchId"],
+			$action["payload"]["tileId"],
+			$action["payload"]["objectId"],
+			$action["payload"]["objectType"],
+	
+			$action["payload"],
+			$_FILES
+		);
+	
+		echo json_encode($result);
+	
+		break;
 
 	case "CHANGE_OBJECT_ORDER":
 

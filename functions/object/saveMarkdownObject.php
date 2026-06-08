@@ -1,9 +1,7 @@
 <?php
 require_once __DIR__ . '/../../front-controller.php';
 
-require_once APP_ROOT . "/functions/core/generateId.php";
-
-function saveMarkdownObject($storyId, $markdown) {
+function saveMarkdownObject($storyId, $objectId, $markdown, $objectName = false) {
 
     $uploadDir = APP_ROOT . "/data/$storyId/";
 
@@ -11,7 +9,12 @@ function saveMarkdownObject($storyId, $markdown) {
         mkdir($uploadDir, 0777, true);
     }
 
-    $filename = "text-" . generateId() . ".md";
+    if ($objectName) {
+       $filename = $objectName;
+    } else {
+        $filename = "text-" . $objectId . ".md";
+    }
+
 
     file_put_contents(
         $uploadDir . $filename,
