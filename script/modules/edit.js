@@ -1,4 +1,4 @@
-import { state, getBranchOrientation } from "./state.js";
+import { state, getBranchOrientation, getObjectData } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { showModalDialog } from "./modal.js";
 
@@ -991,4 +991,106 @@ function removeContextMenu() {
     menu.remove();
 
 	document.body.classList.remove("context-menu-open");
+}
+
+function resolveTileAndObject(el) {
+	const tileEl = el.closest('[data-tile-id]');
+	if (!tileEl) return {};
+	const tileId = tileEl.dataset.tileId;
+	const branch = document.querySelector('.branch-container');
+	const tile = branch?.querySelector(`[data-tile-id="${tileId}"]`);
+	const objEl = el.closest('[data-object-id]');
+	const objectId = objEl?.dataset.objectId;
+	const object = tile?.querySelector(`[data-object-id="${objectId}"]`);
+	return { tileId, tile, objectId, object };
+}
+
+function getModalInfoForObject(object) {
+	if (!object) return null;
+	if (object.classList.contains('image') || object.classList.contains('animation')) {
+		return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'image' };
+	}
+	if (object.classList.contains('text')) {
+		return { modalId: 'edit-text-object', modalSize: 'modal-medium', type: 'text' };
+	}
+	return null;
+}
+
+export function showEditObjectModal(el) {
+	const { tileId, objectId, object } = resolveTileAndObject(el);
+	const modalInfo = getModalInfoForObject(object);
+	if (!modalInfo) return;
+
+	showModalDialog(modalInfo.modalId, modalInfo.modalSize)
+		.then(() => populateEditObjectModal({ tileId, objectId, object }, modalInfo.type))
+}
+
+export async function populateEditObjectModal({ tileId, objectId, object }, type) {
+	if (!object) throw new Error('Object not found');
+
+	const objectData = await getObjectData(tileId, objectId);
+	
+	if (!objectData) throw new Error('Object data not found in branch');
+
+
+	const src = `data/${state.storyId}/${objectData.objectName}`;
+
+	// Apply custom CSS if it exists
+	if (objectData.style) {
+		const styleContainer = document.getElementById('custom-css');
+		if (styleContainer) {
+			styleContainer.innerHTML = objectData.style;
+		}
+	}
+
+	if (type === 'image') {
+		const targetContainer = document.getElementById('image-content');
+		if (!targetContainer) throw new Error('#image-content not found');
+
+		targetContainer.innerHTML = '';
+
+		const img = new Image();
+		img.src = src;
+		img.classList.add('edit-image');
+		targetContainer.appendChild(img);
+
+	} else if (type === 'animation') {
+		const targetContainer = document.getElementById('image-content');
+		if (!targetContainer) throw new Error('#image-content not found');
+
+		targetContainer.innerHTML = '';
+
+		const animationContainer = document.createElement('div');
+		targetContainer.appendChild(animationContainer);
+
+		const animation = lottie.loadAnimation({
+			container: animationContainer,
+			renderer: 'svg',
+			loop: true,
+			autoplay: true,
+			path: src
+		});
+
+		return animation;
+
+	} else if (type === 'text') {
+		const target = document.getElementById('text-content');
+		if (!target) throw new Error('#text-content not found');
+
+		const res = await fetch(src);
+		if (!res.ok) throw new Error(`Failed to load ${src}: ${res.status}`);
+		target.value = await res.text();
+
+	} else {
+		throw new Error('Unsupported type: ' + type);
+	}
+}
+
+export function toggleAdvancedDropdown(el) {
+	const container = el.closest(".advanced-dropdown-container");
+	container.classList.toggle("open");
+
+	if (document.getElementById("image-content")) {
+		document.getElementById("image-content").classList.toggle("open");
+	}
 }

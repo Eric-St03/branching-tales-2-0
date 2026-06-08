@@ -83,6 +83,30 @@ export async function getBranchData() {
 	return data.branch;
 }
 
+export async function getObjectData(tileId, objectId) {
+
+  const branchData = await getBranchData();
+  
+	if (!branchData.tiles) return null;
+
+	// Find the tile by tileId
+	for (const tileWrapper of branchData.tiles) {
+		const tile = tileWrapper[tileId];
+		if (!tile || !tile.objects) continue;
+
+		// Find the object by objectId within the tile
+		for (const objectWrapper of tile.objects) {
+			const foundObject = objectWrapper[objectId];
+			if (foundObject) {
+				return foundObject;
+			}
+		}
+	}
+
+	return null;
+}
+
+
 export async function getBranchOrientation() {
 	
   const branchData = await getBranchData();

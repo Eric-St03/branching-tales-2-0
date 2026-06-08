@@ -1,5 +1,5 @@
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode, showEditObjectModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
@@ -154,7 +154,11 @@ export const actions = {
 	},
 
 	editObject: (el) => {
-		editObject(el, "up");
+		showEditObjectModal(el);
+	},
+
+	toggleAdvancedDropdown: (el) => {
+		toggleAdvancedDropdown(el);
 	},
 
 	moveObjectUp: (el) => {

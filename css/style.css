@@ -620,7 +620,7 @@ body.context-menu-open {
 }
 
 .tiles-modal .aspect-ratio-group  input[type=number] {
-    -moz-appearance:textfield;
+    appearance:textfield;
 }
 
 .tiles-modal .aspect-ratio-group span {
@@ -642,6 +642,80 @@ body.context-menu-open {
 	font-weight: normal;
 	font-style: italic;
 }
+
+.modal-content.edit-object {
+	height: 85%;
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap-s);
+}
+
+
+
+.modal-content.edit-object textarea {
+	display: block;
+	width: 100%;
+	resize: none;
+}
+
+.modal-content.edit-object textarea:focus {
+	outline: none;
+}
+
+.modal-content.edit-object #text-content,
+.modal-content.edit-object #image-content {
+	height: 68%;
+}
+
+.modal-content.edit-object #image-content {
+	display: flex;
+	justify-content: center;
+}
+
+.modal-content.edit-object #image-content.open {
+	height: 22%;
+}
+
+.modal-content.edit-object #image-content .edit-image {
+	height: 100%;
+}
+
+.advanced-dropdown-container.open {
+	min-height: 60%;
+}
+
+.advanced-dropdown-container button {
+	margin-top: var(--gap-xs);
+	border: none;
+	outline: none;
+	background: none;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+
+.advanced-dropdown-container button img {
+	width: 24px;
+	transition: transform 250ms;
+}
+
+.advanced-dropdown-container.open button img {
+	transform: rotate(180deg);
+	transition: transform 250ms;
+}
+
+.advanced-dropdown {
+	display: none;
+	height: 70%;
+}
+
+.advanced-dropdown-container.open .advanced-dropdown {
+	display: block;
+}
+
+.advanced-dropdown #custom-css {
+	height: 100%;
+} 
 
 
 /* modal small */
