@@ -2,11 +2,6 @@ import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { reloadBranch } from "./load-branch.js";
 
-export async function createElement(tileId, activeTool, left, top, width, height) {
-	console.log(tileId, activeTool, left, top, width, height);
-	
-}
-
 export async function changeObjectOrder(el, position) {
 	const tileId = el.closest('[data-tile-id]').dataset.tileId;
 	const branch = document.querySelector(".branch-container");
@@ -65,6 +60,35 @@ export async function changeObjectOrder(el, position) {
 	});
 }
 
+export async function addElement(el, elementType) {
+
+	const modal = el.closest('[data-tile-id]');
+	
+	const tileId = modal.dataset.tileId;
+	const left = modal.dataset.left;
+	const top = modal.dataset.top;
+	const width = modal.dataset.width;
+	const height = modal.dataset.height;
+
+	const formData = await getUpdatedElementData(elementType);
+
+	formData.append("type", "ADD_ELEMENT");
+
+	formData.append("storyId", state.storyId);
+	formData.append("branchId", state.branchId);
+	formData.append("tileId", tileId);
+	formData.append("elementType", elementType);
+	formData.append("left", left);
+	formData.append("top", top);
+	formData.append("width", width);
+	formData.append("height", height);
+
+	const result = await dispatch(formData);
+
+	if (!result || !result.success) return;
+
+	reloadBranch()
+}
 
 export async function deleteObject(el, type) {
 

@@ -1139,7 +1139,7 @@ export function toggleAdvancedDropdown(el) {
 	}
 }
 
-export function showCreateElementModal(tileId, activeTool, left, top, width, height) {
+export async function showCreateElementModal(tileId, activeTool, left, top, width, height) {
 	console.log(tileId, activeTool, left, top, width, height);
 	state.setTool("cursor");
 
@@ -1166,6 +1166,9 @@ export function showCreateElementModal(tileId, activeTool, left, top, width, hei
 			break;
 	}
 
+	
+	const storyData = await getStoryData();
+
 	showModalDialog(modal, "modal-medium")
 		.then(() => {
 			const modal = document.getElementById("modal-medium");
@@ -1176,6 +1179,19 @@ export function showCreateElementModal(tileId, activeTool, left, top, width, hei
 			modal.dataset.top = top;
 			modal.dataset.width = width;
 			modal.dataset.height = height;
+
+			if (type == "link") {
+				const datalist = document.getElementById('branchesList');
+
+				for (const branchWrapper of storyData.branches) {
+					const branchKey = Object.keys(branchWrapper)[0];
+					const branch = branchWrapper[branchKey];
+					
+					const option = document.createElement('option');
+					option.value = branch.branchName;
+					datalist.appendChild(option);
+				}	
+			}
 	});
 }
 

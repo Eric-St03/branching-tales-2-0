@@ -161,9 +161,7 @@ function updateLink($storyId, $branchId, $tileId, $linkId, $linkContent ) {
 			$newLinkContent = $linkType[1];
 		}
 	} else {
-		return [
-			"success" => false
-		];
+		return false;
 	}
 
 	$link["linkType"] = $linkType[0];
