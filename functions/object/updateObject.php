@@ -136,11 +136,9 @@ function updateObject($storyId, $branchId, $tileId, $objectId, $objectType, $obj
 		$object["style"] = $objectContent["custom-css"];
 	}
 
-    $success = saveStoryData($storyId, $storyData);
-
-	return [
-		"success" => $success
-	];
+    if (saveStoryData($storyId, $storyData)) {
+		return true;
+	}
 }
 
 function updateLink($storyId, $branchId, $tileId, $linkId, $linkContent ) {
@@ -197,9 +195,11 @@ function updateObjectPosition($storyId, $branchId, $tileId, $type, $elementId, $
 	$object["left"] = $left;
 	$object["top"] = $top;
 
-	if (saveStoryData($storyId, $storyData)) {
-		return true;
-	}
+	$success = saveStoryData($storyId, $storyData);
+
+	return [
+		"success" => $success
+	];
 }
 
 function updateObjectSize($storyId, $branchId, $tileId, $type, $elementId, $width, $height) {

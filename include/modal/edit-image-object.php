@@ -1,9 +1,9 @@
 <div class="modal-header">
-	<h2>Object</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
+	<h2>Image</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
 </div>
 <div class="modal-content edit-object">
 	<div id="image-content">
-		<label for="image-file" class="replace-file">Replace</label>
+		<label for="image-file" class="upload-file">Replace</label>
 		<input type="file" id="image-file" name="image-file" accept="image/*, .json"/>
 	</div>
 	<div class="advanced-dropdown-container">

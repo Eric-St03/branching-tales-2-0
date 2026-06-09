@@ -1,6 +1,6 @@
 import { state } from "./state.js";
 import { actions } from "./actions.js";
-import { addHandles, removHandles, moveObject, resizeObject, handleContextMenu } from "./edit.js";
+import { addHandles, removHandles, moveObject, resizeObject, handleContextMenu, handleObjectCreation } from "./edit.js";
 
 
 // Context management
@@ -23,9 +23,7 @@ const keymap = {
 		"y": "setToolVideo",
 		"a": "setToolAudio",
 		"l": "setToolLink",
-		"Shift+C": "setToolCanvasTile",
-		"Shift+T": "setToolTextTile",
-		"Shift+B": "setToolBlankTile",
+		"Shift+T": "setToolNewTile",
 		"Ctrl+Shift+p": "preview",
 		"Ctrl+,": "openSettings",
 		"Ctrl+z": "undo",
@@ -123,6 +121,8 @@ export function initInteractions() {
 	document.addEventListener("objectDeselected", () => {
 		removHandles();
 	});
+
+	document.addEventListener("mousedown", handleObjectCreation);
 
 	document.addEventListener("mousedown", (e) => {
 		if (e.button !== 0) return;

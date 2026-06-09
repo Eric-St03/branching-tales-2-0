@@ -1138,3 +1138,301 @@ export function toggleAdvancedDropdown(el) {
 		document.getElementById("image-content").classList.toggle("open");
 	}
 }
+
+export function showCreateElementModal(tileId, activeTool, left, top, width, height) {
+	console.log(tileId, activeTool, left, top, width, height);
+	state.setTool("cursor");
+
+	let type;
+	let modal;
+
+	switch (activeTool) {
+		case "image":
+			type = "image"
+			modal = "add-image-object";
+			break;
+			
+		case "text":
+			type = "text"
+			modal = "add-text-object";
+			break;
+				
+		case "link":
+			type = "link"
+			modal = "add-link";
+			break;
+	
+		default:
+			break;
+	}
+
+	showModalDialog(modal, "modal-medium")
+		.then(() => {
+			const modal = document.getElementById("modal-medium");
+
+			modal.dataset.tileId = tileId;
+			modal.dataset.type = type;
+			modal.dataset.left = left;
+			modal.dataset.top = top;
+			modal.dataset.width = width;
+			modal.dataset.height = height;
+	});
+}
+
+export function handleObjectCreation(e) {
+
+	// only when a creation tool is active
+	if (!["image", "text", "link"].includes(state.activeTool)) {
+		return;
+	}
+
+	if (e.button !== 0) return;
+
+	const tile =
+		e.target.closest("[data-tile-id]");
+
+	if (!tile) return;
+
+	e.preventDefault();
+
+	startCreationDrag(tile, e);
+}
+
+async function startCreationDrag(tile, startEvent) {
+
+	const tileRect =
+		tile.getBoundingClientRect();
+
+	const tileId =
+		tile.dataset.tileId;
+
+	// --------------------------------------------------
+	// Orientation
+	// --------------------------------------------------
+
+	let orientation = "vertical";
+
+	try {
+		const o = await getBranchOrientation();
+
+		if (o === "horizontal") {
+			orientation = "horizontal";
+		}
+	} catch {}
+
+	const isHorizontal =
+		orientation === "horizontal";
+
+	const isLink =
+		state.activeTool === "link";
+
+	// --------------------------------------------------
+	// Start Position
+	// --------------------------------------------------
+
+	const startX =
+		startEvent.clientX - tileRect.left;
+
+	const startY =
+		startEvent.clientY - tileRect.top;
+
+	// --------------------------------------------------
+	// Preview Element
+	// --------------------------------------------------
+
+	const selectionBox =
+		document.createElement("div");
+
+	selectionBox.classList.add(
+		"creation-preview"
+	);
+
+	tile.appendChild(selectionBox);
+
+	// --------------------------------------------------
+	// Values shared between move/up
+	// --------------------------------------------------
+
+	let left = startX;
+	let top = startY;
+
+	let width = 0;
+	let height = 0;
+
+	// --------------------------------------------------
+	// Helpers
+	// --------------------------------------------------
+
+	function heightPctToWidthPct(heightPct) {
+
+		if (!tileRect.width || !tileRect.height) {
+			return 0;
+		}
+
+		const px =
+			(heightPct / 100) *
+			tileRect.height;
+
+		return (
+			px / tileRect.width
+		) * 100;
+	}
+
+	// --------------------------------------------------
+	// Mouse Move
+	// --------------------------------------------------
+
+	function onMouseMove(e) {
+
+		const currentX = Math.max(
+			0,
+			Math.min(
+				e.clientX - tileRect.left,
+				tileRect.width
+			)
+		);
+
+		const currentY = Math.max(
+			0,
+			Math.min(
+				e.clientY - tileRect.top,
+				tileRect.height
+			)
+		);
+
+		left =
+			Math.min(
+				startX,
+				currentX
+			);
+
+		top =
+			Math.min(
+				startY,
+				currentY
+			);
+
+		width =
+			Math.abs(
+				currentX - startX
+			);
+
+		height =
+			Math.abs(
+				currentY - startY
+			);
+
+		selectionBox.style.left =
+			left + "px";
+
+		selectionBox.style.top =
+			top + "px";
+
+		selectionBox.style.width =
+			width + "px";
+
+		selectionBox.style.height =
+			height + "px";
+	}
+
+	// --------------------------------------------------
+	// Mouse Up
+	// --------------------------------------------------
+
+	function onMouseUp() {
+
+		document.removeEventListener(
+			"mousemove",
+			onMouseMove
+		);
+
+		document.removeEventListener(
+			"mouseup",
+			onMouseUp
+		);
+
+		// Ignore clicks
+		if (
+			width < 5 ||
+			height < 5
+		) {
+			selectionBox.remove();
+			return;
+		}
+
+		selectionBox.remove();
+
+		// --------------------------------------------------
+		// Convert to percentages
+		// --------------------------------------------------
+
+		const leftPct =
+			(left / tileRect.width) * 100;
+
+		const topPct =
+			(top / tileRect.height) * 100;
+
+		const widthPct =
+			(width / tileRect.width) * 100;
+
+		const heightPct =
+			(height / tileRect.height) * 100;
+
+		// --------------------------------------------------
+		// Match editor storage format
+		// --------------------------------------------------
+
+		let saveLeft =
+			leftPct;
+
+		let saveTop =
+			topPct;
+
+		let saveWidth =
+			widthPct;
+
+		let saveHeight =
+			heightPct;
+
+		// Horizontal objects use
+		// vertical-height coordinate space
+		if (
+			isHorizontal &&
+			!isLink
+		) {
+
+			saveTop =
+				heightPctToWidthPct(
+					topPct
+				);
+
+			saveHeight =
+				heightPctToWidthPct(
+					heightPct
+				);
+		}
+
+		// --------------------------------------------------
+		// Dispatch
+		// --------------------------------------------------
+
+		showCreateElementModal(
+			tileId,
+			state.activeTool,
+			saveLeft,
+			saveTop,
+			saveWidth,
+			saveHeight
+		);
+	}
+
+	document.addEventListener(
+		"mousemove",
+		onMouseMove
+	);
+
+	document.addEventListener(
+		"mouseup",
+		onMouseUp
+	);
+}

@@ -1,5 +1,5 @@
 <div class="modal-header">
-	<h2>Object</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
+	<h2>link</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
 </div>
 <div class="modal-content edit-object">
 	<div class="input-container input-text">

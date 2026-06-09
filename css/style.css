@@ -398,6 +398,16 @@ button {
 	font-style: italic;
 }
 
+.creation-preview {
+	position: absolute;
+
+	border: 2px dashed var(--selected);
+	background: oklch(from var(--background) l c h / 0.4);
+
+	pointer-events: none;
+	z-index: 2000;
+}
+
 /* Modal */
 
 body.modal-open,
@@ -677,7 +687,7 @@ body.context-menu-open {
 	display: none;
 }
 
-.modal-content.edit-object #image-content .replace-file {
+.modal-content.edit-object #image-content .upload-file {
 	position: absolute;
 	width: 100%;
 	height: 100%;

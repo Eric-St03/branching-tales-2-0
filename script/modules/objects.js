@@ -2,6 +2,11 @@ import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { reloadBranch } from "./load-branch.js";
 
+export async function createElement(tileId, activeTool, left, top, width, height) {
+	console.log(tileId, activeTool, left, top, width, height);
+	
+}
+
 export async function changeObjectOrder(el, position) {
 	const tileId = el.closest('[data-tile-id]').dataset.tileId;
 	const branch = document.querySelector(".branch-container");

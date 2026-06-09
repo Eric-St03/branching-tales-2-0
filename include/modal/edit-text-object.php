@@ -1,5 +1,5 @@
 <div class="modal-header">
-	<h2>Object</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
+	<h2>Text</h2><button data-action="closeModal" autofocus><img src="media/x.svg" alt="Close Modal"></button>
 </div>
 <div class="modal-content edit-object">
 	<textarea name="text-content" id="text-content"></textarea>
