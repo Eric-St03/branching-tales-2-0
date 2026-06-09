@@ -8,6 +8,7 @@
 			<label for="canvas-file">Image</label>
 			<label for="canvas-file" class="custom-file-input">Select images</label>
 			<input type="file" id="canvas-file" name="canvas-file" accept="image/*, .json" multiple/>
+			<span class="accepted-files">Accepted: <br>- images <br>- lottie-files (.json)</span>
 			<button id="new-canvas-tile" data-action="createCanvaskTile">Save</button>
 		</div>
 	</div>

@@ -3,7 +3,15 @@
 </div>
 <div class="modal-content edit-object">
 	<div id="image-content">
-		<label for="image-file" class="upload-file">Replace</label>
+		<label for="image-file" class="upload-file">
+			Replace <br>
+			<span>Accepted: 
+				<ul>
+					<li>- images</li>
+					<li>- lottie-files (.json)</li>
+				</ul>
+			</span>
+		</label>
 		<input type="file" id="image-file" name="image-file" accept="image/*, .json"/>
 	</div>
 	<div class="advanced-dropdown-container">

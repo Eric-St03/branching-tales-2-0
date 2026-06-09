@@ -445,6 +445,10 @@ body.context-menu-open {
 	z-index: 20;
 }
 
+#modal-medium .modal-header {
+	padding-bottom: var(--gap-xs);
+}
+
 .modal h2{
 	font-size: 30px;
 }
@@ -467,6 +471,11 @@ body.context-menu-open {
 	width: var(--gap-m);
 	border: none;
 	background: transparent;
+}
+
+#modal-medium .modal-header button {
+	height: var(--gap-s);
+	width: var(--gap-s);
 }
 
 .modal-body.dual-body {
@@ -657,7 +666,7 @@ body.context-menu-open {
 }
 
 .modal-content.edit-object {
-	height: 85%;
+	height: 78%;
 	display: flex;
 	flex-direction: column;
 	gap: var(--gap-s);
@@ -677,7 +686,7 @@ body.context-menu-open {
 
 .modal-content.edit-object #text-content,
 .modal-content.edit-object #image-content {
-	height: 68%;
+	height: 65%;
 }
 
 .modal-content.edit-object #image-content {
@@ -701,14 +710,27 @@ body.context-menu-open {
 	border: dashed 4px oklch(from var(--background) calc(l + 0.1) c h);
 	z-index: 2;
 	display: flex;
+	flex-direction: column;
 	justify-content: center;
 	align-items: center;
 	color: white;
 	font-size: 28px;
+	gap: var(--gap-xs);
+}
+
+.modal-content.edit-object #image-content .upload-file span,
+.accepted-files {
+	font-size: 16px;
+	font-weight: 400;
+	font-style: italic;
 }
 
 .modal-content.edit-object #image-content.open {
 	height: 22%;
+}
+
+.modal-content.edit-object #image-content.open .upload-file span {
+	display: none;
 }
 
 .modal-content.edit-object #image-content .edit-image {

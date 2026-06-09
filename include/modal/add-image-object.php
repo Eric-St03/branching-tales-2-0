@@ -3,7 +3,10 @@
 </div>
 <div class="modal-content edit-object">
 	<div id="image-content">
-		<label for="image-file" class="upload-file">Upload</label>
+		<label for="image-file" class="upload-file">
+			Upload <br>
+			<span>images/lottie-files (.json)</span>
+		</label>
 		<input type="file" id="image-file" name="image-file" accept="image/*, .json"/>
 	</div>
 	<div class="advanced-dropdown-container">
