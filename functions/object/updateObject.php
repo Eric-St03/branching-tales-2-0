@@ -6,6 +6,7 @@ require_once APP_ROOT . "/functions/branch/getBranch.php";
 require_once APP_ROOT . "/functions/tile/getTile.php";
 require_once APP_ROOT . "/functions/object/getObject.php";
 require_once APP_ROOT . "/functions/object/saveMarkdownObject.php";
+require_once APP_ROOT . "/functions/object/getLinkType.php";
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
 
 function changeObjectOrder($storyId, $branchId, $tileId, $objectId, $position) {
@@ -58,6 +59,20 @@ function changeObjectOrder($storyId, $branchId, $tileId, $objectId, $position) {
 	return [
 		"success" => $success
 	];
+}
+
+function updateElement($storyId, $branchId, $tileId, $elementId, $elementType, $elementContent ) {
+	if ($elementType === "text" || $elementType === "image") {
+		$success = updateObject($storyId, $branchId, $tileId, $elementId, $elementType, $elementContent);
+		return [
+			"success" => $success
+		];
+	} else if ($elementType === "link") {
+		$success = updateLink($storyId, $branchId, $tileId, $elementId, $elementContent );
+		return [
+			"success" => $success
+		];
+	}
 }
 
 function updateObject($storyId, $branchId, $tileId, $objectId, $objectType, $objectContent ) {
@@ -121,13 +136,47 @@ function updateObject($storyId, $branchId, $tileId, $objectId, $objectType, $obj
 		$object["style"] = $objectContent["custom-css"];
 	}
 
-    saveStoryData($storyId, $storyData);
+    $success = saveStoryData($storyId, $storyData);
 
-    return [
-        "success" => true
-    ];
+	return [
+		"success" => $success
+	];
 }
 
+function updateLink($storyId, $branchId, $tileId, $linkId, $linkContent ) {
+	$storyData = getStoryData($storyId);
+
+	$branch = &getBranch($storyData, $branchId);
+
+    $tile = &getTile($branch, $tileId);
+
+	$link = &getLink($tile, $linkId);
+
+	$newLinkContent = strval($linkContent["linkContent"]);
+	$newLinkText = $linkContent["linkText"];
+	$newLinkTarget = $linkContent["linkTarget"];
+
+	$linkType = getLinkType($storyId, $newLinkContent);
+
+	if ($linkType) {
+		if ($linkType[0] == "branch") {
+			$newLinkContent = $linkType[1];
+		}
+	} else {
+		return [
+			"success" => false
+		];
+	}
+
+	$link["linkType"] = $linkType[0];
+	$link["linkContent"] = strval($newLinkContent);
+	$link["linkText"] = $newLinkText;
+	$link["linkTarget"] = $newLinkTarget;
+
+	if (saveStoryData($storyId, $storyData)) {
+		return true;
+	}
+}
 
 
 function updateObjectPosition($storyId, $branchId, $tileId, $type, $elementId, $left, $top) {
@@ -148,11 +197,9 @@ function updateObjectPosition($storyId, $branchId, $tileId, $type, $elementId, $
 	$object["left"] = $left;
 	$object["top"] = $top;
 
-	$success = saveStoryData($storyId, $storyData);
-
-	return [
-		"success" => $success
-	];
+	if (saveStoryData($storyId, $storyData)) {
+		return true;
+	}
 }
 
 function updateObjectSize($storyId, $branchId, $tileId, $type, $elementId, $width, $height) {

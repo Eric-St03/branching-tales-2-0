@@ -1,10 +1,10 @@
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode, showEditObjectModal, toggleAdvancedDropdown } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
-import { changeObjectOrder, deleteObject, updateObject } from "./objects.js";
+import { changeObjectOrder, deleteObject, updateElement } from "./objects.js";
 
 
 export const actions = {
@@ -154,15 +154,23 @@ export const actions = {
 	},
 
 	editObject: (el) => {
-		showEditObjectModal(el);
+		showEditElementModal(el, "image");
+	},
+
+	editLink: (el) => {
+		showEditElementModal(el, "link");
 	},
 
 	updateImage: (el) => {
-		updateObject(el, "image");
+		updateElement(el, "image");
 	},
 	
 	updateText: (el) => {
-		updateObject(el, "text");
+		updateElement(el, "text");
+	},
+	
+	updateLink: (el) => {
+		updateElement(el, "link");
 	},
 
 	toggleAdvancedDropdown: (el) => {

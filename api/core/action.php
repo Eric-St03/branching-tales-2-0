@@ -179,14 +179,14 @@ switch ($action["type"]) {
 	
 		break;
 	
-	case "UPDATE_OBJECT":
+	case "UPDATE_ELEMENT":
 
-		$result = updateObject(
+		$result = updateElement(
 			$action["payload"]["storyId"],
 			$action["payload"]["branchId"],
 			$action["payload"]["tileId"],
-			$action["payload"]["objectId"],
-			$action["payload"]["objectType"],
+			$action["payload"]["elementId"],
+			$action["payload"]["elementType"],
 	
 			$action["payload"],
 			$_FILES

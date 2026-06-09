@@ -1,4 +1,4 @@
-import { state, getBranchOrientation, getObjectData } from "./state.js";
+import { state, getBranchOrientation, getObjectData, getLinkData, getBranchData, getStoryData } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { showModalDialog } from "./modal.js";
 import { resolveTileAndObject } from "./objects.js";
@@ -994,30 +994,42 @@ function removeContextMenu() {
 	document.body.classList.remove("context-menu-open");
 }
 
-function getModalInfoForObject(object) {
+function getModalInfoForObject(object, type = "image") {
 	if (!object) return null;
-	if (object.classList.contains('image')) {
-		return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'image' };
+	if (type == "image" || type == "text") {
+		if (object.classList.contains('image')) {
+			return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'image' };
+		}
+		if (object.classList.contains('animation')) {
+			return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'animation' };
+		}
+		if (object.classList.contains('text')) {
+			return { modalId: 'edit-text-object', modalSize: 'modal-medium', type: 'text' };
+		}
+	} else if (type == "link") {
+		return { modalId: 'edit-link', modalSize: 'modal-medium', type: 'link' };
 	}
-	if (object.classList.contains('animation')) {
-		return { modalId: 'edit-image-object', modalSize: 'modal-medium', type: 'animation' };
-	}
-	if (object.classList.contains('text')) {
-		return { modalId: 'edit-text-object', modalSize: 'modal-medium', type: 'text' };
-	}
+	
 	return null;
 }
 
-export function showEditObjectModal(el) {
-	const { tileId, objectId, object } = resolveTileAndObject(el);
-	const modalInfo = getModalInfoForObject(object);
+export function showEditElementModal(el, type = "image") {
+	const { tileId, elementId, element } = resolveTileAndObject(el, type);
+
+	const modalInfo = getModalInfoForObject(element, type);
 	if (!modalInfo) return;
 
 	showModalDialog(modalInfo.modalId, modalInfo.modalSize)
-		.then(() => populateEditObjectModal({ tileId, objectId, object }, modalInfo.type))
+		.then(() => {
+			if (type == "image" || type == "text") {
+				populateEditObjectModal(tileId, elementId, element, modalInfo.type)
+			} else if (type == "link") {
+				populateEditLinkModal(tileId, elementId, element, modalInfo.type)
+			}
+	});
 }
 
-export async function populateEditObjectModal({ tileId, objectId, object }, type) {
+export async function populateEditObjectModal(tileId, objectId, object, type) {
 	if (!object) throw new Error('Object not found');
 
 	const objectData = await getObjectData(tileId, objectId);
@@ -1032,7 +1044,6 @@ export async function populateEditObjectModal({ tileId, objectId, object }, type
 
 	const src = `data/${state.storyId}/${objectData.objectName}`;
 
-	// Apply custom CSS if it exists
 	if (objectData.style) {
 		const styleContainer = document.getElementById('custom-css');
 		if (styleContainer) {
@@ -1077,6 +1088,46 @@ export async function populateEditObjectModal({ tileId, objectId, object }, type
 	} else {
 		throw new Error('Unsupported type: ' + type);
 	}
+}
+
+export async function populateEditLinkModal(tileId, linkId, link) {
+	if (!link) throw new Error('Link not found');
+
+	const linkData = await getLinkData(tileId, linkId);
+
+	const modal = document.getElementById("modal-medium");
+
+	modal.dataset.tileId = tileId;
+	modal.dataset.linkId = linkId;
+	
+	if (!linkData) throw new Error('Link data not found in branch');
+
+	let linkContent
+
+	if (linkData.linkType == "branch") {
+		let branchData = await getBranchData(linkData.linkContent)
+		
+		linkContent = branchData.branchName;
+	} else {
+		linkContent = linkData.linkContent;
+	}
+
+	document.getElementById('link-content').value = linkContent;
+	document.getElementById('link-text').value = linkData.linkText;
+	document.getElementById('link-target').value = linkData.linkTarget;
+
+	const storyData = await getStoryData();
+	const datalist = document.getElementById('branchesList');
+
+	for (const branchWrapper of storyData.branches) {
+		const branchKey = Object.keys(branchWrapper)[0];
+		const branch = branchWrapper[branchKey];
+		
+		const option = document.createElement('option');
+		option.value = branch.branchName;
+		datalist.appendChild(option);
+	}	
+
 }
 
 export function toggleAdvancedDropdown(el) {

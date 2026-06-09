@@ -66,14 +66,14 @@ export async function getStoryData() {
 	return data.story;
 }
 
-export async function getBranchData() {
+export async function getBranchData(branchId = state.branchId) {
 	
 	const res = await fetch("./api/branch/data.php", {
 		method: "POST",
 		headers: {"Content-Type": "application/json"},
 		body: JSON.stringify({
 			storyId: state.storyId,
-			branchId: state.branchId
+			branchId: branchId
 		})
 	});
 
@@ -99,6 +99,29 @@ export async function getObjectData(tileId, objectId) {
 			const foundObject = objectWrapper[objectId];
 			if (foundObject) {
 				return foundObject;
+			}
+		}
+	}
+
+	return null;
+}
+
+export async function getLinkData(tileId, linkId) {
+
+  const branchData = await getBranchData();
+  
+	if (!branchData.tiles) return null;
+
+	// Find the tile by tileId
+	for (const tileWrapper of branchData.tiles) {
+		const tile = tileWrapper[tileId];
+		if (!tile || !tile.links) continue;
+
+		// Find the object by objectId within the tile
+		for (const linkWrapper of tile.links) {
+			const foundLink = linkWrapper[linkId];
+			if (foundLink) {
+				return foundLink;
 			}
 		}
 	}

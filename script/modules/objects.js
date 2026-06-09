@@ -102,19 +102,19 @@ export async function deleteObject(el, type) {
 
 }
 
-export async function updateObject(el, objectType) {
+export async function updateElement(el, elementType) {
 
-	const { tileId, objectId, object } = resolveTileAndObject(el);
+	const { tileId, elementId } = resolveTileAndObject(el, elementType);
 
-	const formData = await getUpdatedObjectData(objectType);
+	const formData = await getUpdatedElementData(elementType);
 
-	formData.append("type", "UPDATE_OBJECT");
+	formData.append("type", "UPDATE_ELEMENT");
 
 	formData.append("storyId", state.storyId);
 	formData.append("branchId", state.branchId);
 	formData.append("tileId", tileId);
-	formData.append("objectId", objectId);
-	formData.append("objectType", objectType);
+	formData.append("elementId", elementId);
+	formData.append("elementType", elementType);
 
 	const result = await dispatch(formData);
 
@@ -125,40 +125,70 @@ export async function updateObject(el, objectType) {
 }
 
 
-function getUpdatedObjectData(objectType) {
+function getUpdatedElementData(elementType) {
 
 	const formData = new FormData();
 
-	if (objectType == "image") {
+	if (elementType == "image") {
 		const files = Array.from(document.getElementById("image-file").files);
 
 		files.forEach(file => {
 			formData.append("files[]", file);
 		});
 		
-	} else if (objectType == "text") {
+	} else if (elementType == "text") {
 		formData.append(
 			"text",
 			document.getElementById("text-content").value
 		);
 	}
 
-	formData.append(
-		"custom-css",
-		document.getElementById("custom-css").value
-	);
+	if (elementType == "image" || elementType == "text") {
+		formData.append(
+			"custom-css",
+			document.getElementById("custom-css").value
+		);
+	} else if (elementType == "link") {
+		formData.append(
+			"linkContent",
+			document.getElementById("link-content").value
+		);
+		formData.append(
+			"linkText",
+			document.getElementById("link-text").value
+		);
+		formData.append(
+			"linkTarget",
+			document.getElementById("link-target").value
+		);
+	}
+
+
 
 	return formData;
 }
 
-export function resolveTileAndObject(el) {
+export function resolveTileAndObject(el, elementType = "image") {
 	const tileEl = el.closest('[data-tile-id]');
 	if (!tileEl) return {};
 	const tileId = tileEl.dataset.tileId;
 	const branch = document.querySelector('.branch-container');
 	const tile = branch?.querySelector(`[data-tile-id="${tileId}"]`);
-	const objEl = el.closest('[data-object-id]');
-	const objectId = objEl?.dataset.objectId;
-	const object = tile?.querySelector(`[data-object-id="${objectId}"]`);
-	return { tileId, tile, objectId, object };
+
+	let elementId;
+	let element;
+
+	if (elementType == "image" || elementType == "text") {
+		const objEl = el.closest('[data-object-id]');
+		elementId = objEl?.dataset.objectId;
+		element = tile?.querySelector(`[data-object-id="${elementId}"]`);
+	} else if (elementType == "link") {
+		const linkEl = el.closest('[data-link-id]');
+		elementId = linkEl?.dataset.linkId;
+		element = tile?.querySelector(`[data-link-id="${elementId}"]`);
+	} else {
+		return;
+	}
+	
+	return { tileId, tile, elementId, element };
 }
