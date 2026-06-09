@@ -198,6 +198,9 @@ main.workspace {
 	transform: rotate(90deg);
 }
 
+.branch-container.adding-elements .tile  {
+	cursor: crosshair;
+}
 
 /* general */
 

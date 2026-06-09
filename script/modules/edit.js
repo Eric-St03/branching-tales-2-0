@@ -1140,8 +1140,12 @@ export function toggleAdvancedDropdown(el) {
 }
 
 export async function showCreateElementModal(tileId, activeTool, left, top, width, height) {
-	console.log(tileId, activeTool, left, top, width, height);
 	state.setTool("cursor");
+	const cursorTool = document.querySelector('[data-action="setToolCursor"]');
+	setActiveTool(cursorTool)
+
+	const branch = document.querySelector(".branch-container");
+	branch.classList.remove("adding-elements");
 
 	let type;
 	let modal;
@@ -1193,6 +1197,11 @@ export async function showCreateElementModal(tileId, activeTool, left, top, widt
 				}	
 			}
 	});
+}
+
+export function enableAddElementMode() {
+	const branch = document.querySelector(".branch-container");
+	branch.classList.add("adding-elements");
 }
 
 export function handleObjectCreation(e) {

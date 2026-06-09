@@ -1,5 +1,5 @@
 import { getPrevBranchId, getNextBranchId } from "./navigation.js";
-import { setActiveTool, enableTileInsertMode, enableTileEditMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
+import { setActiveTool, enableTileInsertMode, enableTileEditMode, enableAddElementMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
@@ -62,11 +62,13 @@ export const actions = {
 	setToolImage: (el, state) => {
 		state.setTool("image");
 		setActiveTool(el);
+		enableAddElementMode();
 	},
 	
 	setToolText: (el, state) => {
 		state.setTool("text");
 		setActiveTool(el);
+		enableAddElementMode();
 	},
 	
 	setToolVideo: (el, state) => {
@@ -82,6 +84,7 @@ export const actions = {
 	setToolLink: (el, state) => {
 		state.setTool("link");
 		setActiveTool(el);
+		enableAddElementMode();
 	},
 	
 	setToolNewTile: (el, state) => {

@@ -5,13 +5,61 @@ import { addHandles, removHandles, moveObject, resizeObject, handleContextMenu, 
 
 // Context management
 function getCurrentContext() {
-	const modalLarge = document.getElementById("modal-large");
-	const modalSmall = document.getElementById("modal-medium");
 
-	if (modalSmall?.open) return "modal-medium";
-	if (modalLarge?.open) return "modal-large";
+	const modalLarge =
+		document.getElementById("modal-large");
 
-	return "editor";
+	const modalSmall =
+		document.getElementById("modal-medium");
+
+	// modals
+
+	if (modalSmall?.open) {
+		return {
+			mode: "modal-medium",
+			selection: null
+		};
+	}
+
+	if (modalLarge?.open) {
+		return {
+			mode: "modal-large",
+			selection: null
+		};
+	}
+
+	// selections
+
+	const selected =
+		document.querySelector(
+			".object.selected, .link.selected"
+		);
+
+	if (selected) {
+
+		if (selected.classList.contains("object")) {
+			return {
+				mode: "editor",
+				selection: "object",
+				el: selected
+			};
+		}
+
+		if (selected.classList.contains("link")) {
+			return {
+				mode: "editor",
+				selection: "link",
+				el: selected
+			};
+		}
+	}
+
+	// default
+
+	return {
+		mode: "editor",
+		selection: null
+	};
 }
 
 // Key mapping
@@ -42,6 +90,22 @@ const keymap = {
 
 	"modal-medium": {
 		Escape: "closeModal"
+	},
+
+	"object": {
+		Delete: "deleteObject",
+		Backspace: "deleteObject",
+		Enter: "editObject",
+		"Ctrl+Alt+ArrowUp": "moveObjectUp",
+		"Ctrl+Alt+ArrowDown": "moveObjectDown",
+		"Ctrl+Shift+Alt+ArrowUp": "moveObjectToTop",
+		"Ctrl+Shift+Alt+ArrowDown": "moveObjectToBottom",
+	},
+
+	"link": {
+		Delete: "deleteLink",
+		Backspace: "deleteLink",
+		Enter: "editLink"
 	}
 };
 
@@ -61,19 +125,36 @@ function buildKeyString(e) {
 
 function handleKeydown(e) {
 	const context = getCurrentContext();
-	const map = keymap[context];
+
+	let map = null;
+
+	if (context.mode !== "editor") {
+		map = keymap[context.mode];
+	} else if (context.selection) {
+		map = keymap[context.selection];
+	} else {
+		map = keymap.editor;
+	}
+
 	if (!map) return;
-  
+
 	const key = buildKeyString(e);
 	const actionName = map[key];
+
 	if (!actionName) return;
-  
+
 	const action = actions[actionName];
 	if (!action) return;
   
-	let el = document.querySelector(`[data-action="${actionName}"]`) || null;
-  
+	const el =
+		context.el ||
+		document.querySelector(
+			`[data-action="${actionName}"]`
+		) ||
+		null;
+
 	e.preventDefault();
+
 	action(el, state, e);
 }
 
@@ -148,6 +229,8 @@ export function initInteractions() {
 		if (e.button !== 0) return;
 	
 		document.body.classList.remove("object-movement");
+		const branch = document.querySelector(".branch-container");
+		branch.classList.remove("adding-elements");
 	});
 	  
 }
