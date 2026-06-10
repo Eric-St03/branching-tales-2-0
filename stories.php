@@ -5,7 +5,7 @@ require_once 'front-controller.php';
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Story Viewer</title>
+	<title>Story List</title>
 	<?php 
 	
 		include "include/inc-head.php";

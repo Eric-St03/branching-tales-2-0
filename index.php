@@ -1,2 +1,2 @@
 <?php 
-header("location: list.php");
+header("location: stories.php");

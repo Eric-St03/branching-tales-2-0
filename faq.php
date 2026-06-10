@@ -1,73 +1,70 @@
+<?php
+require_once 'front-controller.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Comics - FAQ</title>
-    <?php include "include/inc-head.php"; ?>
+	<title>FAQ</title>
+	<?php 
+	
+		include "include/inc-head.php";
+		
+	?>
+
 </head>
 <body>
 
-    <header>
-        <div class="header-title">
-            <img src="../files/logo.svg">
-            <a href="../index.php">
-                <h1>MediaFactory</h1>
-            </a>
-        </div>
-        <div class="profile">
-            <img class="profile-icon" src="../files/person-icon.svg" alt="Profile">
-            <nav class="profile-nav">
-                <ul>
-                    <li>
-                        <a href="../admin/logout.php">Logout</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+	<header>
+		<div class="logo">
+			<img src="media/favicon.svg" alt="Logo Branching Tales">
+			<h1>Branching Tales</h1>
+		</div>
+	</header>
     
     <main>
 
         <section class="section-header">
             <h1>FAQ</h1>
-            <i><a href="list.php"><- Home</a></i>
+            <i><a href="stories.php"><- Home</a></i>
         </section>
 
         <article>
-            <h2>Wie erstelle ich einen neuen Comic?</h2>
+            <h2>Wie erstelle ich einen neuen Story?</h2>
             <ol>
-                <li>Gehe zu der <a href="list.php">Comic-Liste</a></li>
+                <li>Gehe zu der <a href="stories.php">Story-Liste</a></li>
                 <li>Klicke aufs Plus</li>
-                <li>Gib dem neuen Comic einen Namen</li>
-                <li>Lade die Comic-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
+                <li>Gib dem neuen Story einen Namen</li>
+                <li>Lade die Story-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
             </ol>
             <i>Tipp: Benenne die Bilder in alphanummerischer Reihenfolge, fürs einfachere anordnen.</i>
         </article>
         <article>
-            <h2>Wie füge ich neue Bilder in einem Comic hinzu?</h2>
+            <h2>Wie füge ich neue Bilder in einem Story hinzu?</h2>
             <ol>
-                <li>Gehe zu der <a href="list.php">Comic-Liste</a></li>
-                <li>Öffne den Edit-Bereich des gewünschten Comics</li>
+                <li>Gehe zu der <a href="stories.php">Story-Liste</a></li>
+                <li>Öffne den Edit-Bereich des gewünschten Stories</li>
                 <li>Klicke auf die Upload-Fläche am unteren Ende der Seite</li>
-                <li>Lade die Comic-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
+                <li>Lade die Story-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
             </ol>
         </article><article>
-            <h2>Wie lösche ich Bilder in einem Comic?</h2>
+            <h2>Wie lösche ich Bilder in einem Story?</h2>
             <ol>
-                <li>Gehe zu der <a href="list.php">Comic-Liste</a></li>
-                <li>Öffne den Edit-Bereich des gewünschten Comics</li>
+                <li>Gehe zu der <a href="stories.php">Story-Liste</a></li>
+                <li>Öffne den Edit-Bereich des gewünschten Stories</li>
                 <li>Klicke auf die Upload-Fläche am unteren Ende der Seite</li>
-                <li>Lade die Comic-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
+                <li>Lade die Story-Panels hoch (Bild-Dateien, JSON-Animationen)</li>
             </ol>
         </article>
         <article>
             <h2>Wie ändere ich die Reihenfolge der Bilder?</h2>
             <ol>
-                <li>Öffne den Edit-Bereich des gewünschten Comics</li>
-                <li>Ziehe die Comic-Panels per Drag n Drop an die gewünschten Stellen</li>
+                <li>Öffne den Edit-Bereich des gewünschten Stories</li>
+                <li>Ziehe die Story-Panels per Drag n Drop an die gewünschten Stellen</li>
             </ol>
         </article>
         <article>
-            <h2>Wie füge ich Links in Comics ein?</h2>
+            <h2>Wie füge ich Links in Stories ein?</h2>
             <ol>
                 <li>Klicke aufs Zahnrad</li>
                 <li>Erstelle einen neuen Link durch klicken aufs Plus</li>
@@ -77,18 +74,18 @@
             </ol>
         </article>
         <article>
-            <h2>Wie lösche ich einen bestehenden Comic?</h2>
+            <h2>Wie lösche ich einen bestehenden Story?</h2>
             <ol>
-                <li>Gehe zu der <a href="list.php">Comic-Liste</a></li>
-                <li>Klicke auf den Papierkorb neben dem gewünschten Comic</li>
+                <li>Gehe zu der <a href="stories.php">Story-Liste</a></li>
+                <li>Klicke auf den Papierkorb neben dem gewünschten Story</li>
                 <li>Bestätige die Meldung</li>
             </ol>
         </article>
         <article>
-            <h2>Wie ändere die Settings für den Comic?</h2>
+            <h2>Wie ändere die Settings für den Story?</h2>
             <ol>
-                <li>Gehe zu der <a href="list.php">Comic-Liste</a></li>
-                <li>Öffne den Edit-Bereich des gewünschten Comics</li>
+                <li>Gehe zu der <a href="stories.php">Story-Liste</a></li>
+                <li>Öffne den Edit-Bereich des gewünschten Stories</li>
                 <li>Passe die gewünschten Settings an</li>
             </ol>
         </article>
@@ -96,9 +93,6 @@
     </main>
 
     <?php include "include/inc-footer.php"; ?>
-
-</body>
-</html>
 
 </body>
 </html>
