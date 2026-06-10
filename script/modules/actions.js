@@ -6,7 +6,7 @@ import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
 import { changeObjectOrder, addElement, deleteObject, updateElement } from "./objects.js";
-import { createStory, importStory } from "./story-list.js";
+import { createStory, importStory, deleteStory } from "./story-list.js";
 
 
 export const actions = {
@@ -38,6 +38,10 @@ export const actions = {
 			storyId = el.closest("[data-story-id]").dataset.storyId;
 		}
 		window.location = `api/story/export.php?storyId=${storyId}`;
+	},
+
+	deleteStory: (el) => {
+		deleteStory(el);
 	},
 
 	// branch navigation  

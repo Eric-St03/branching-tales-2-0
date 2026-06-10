@@ -13,6 +13,6 @@
 			<label for="delete-story">Delete Story</label>
 			<span>Once you delete a story, there is no going back. Please be certain!</span>
 		</div>
-		<button id="delete-story">Delete</button>
+		<button data-action="deleteStory" id="delete-story">Delete</button>
 	</div>
 </div>

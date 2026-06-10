@@ -1,5 +1,5 @@
 import { dispatch } from "./dispatch.js";
-import { openStory } from "./navigation.js";
+import { closeStory, openStory } from "./navigation.js";
 import { state } from "./state.js";
 
 export function createStoryListElement(story, i) {
@@ -158,4 +158,27 @@ export async function importStory() {
 	state.storyId = result.storyId;
 
 	openStory();
+}
+
+export async function deleteStory(el) {
+
+	let storyId;
+	if (state.storyId) {
+		storyId = state.storyId;
+	} else {
+		storyId = el.closest("[data-story-id]").dataset.storyId;
+	}
+		  
+	if (!confirm("Delete this story?")) return;
+	
+	const result = await dispatch({
+		type: "DELETE_STORY",
+		payload: {
+			storyId: storyId
+		}
+	});
+	
+	if (!result || !result.success) return;
+		
+	closeStory();
 }
