@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { dispatch } from "./dispatch.js";
 import { reloadBranch } from "./load-branch.js";
+import { closeModalDialog } from "./modal.js";
 
 export async function changeObjectOrder(el, position) {
 	const tileId = el.closest('[data-tile-id]').dataset.tileId;
@@ -86,8 +87,10 @@ export async function addElement(el, elementType) {
 	const result = await dispatch(formData);
 
 	if (!result || !result.success) return;
-
+	
 	reloadBranch()
+
+	closeModalDialog("modal-medium")
 }
 
 export async function deleteObject(el, type) {
@@ -148,8 +151,10 @@ export async function updateElement(el, elementType) {
 	const result = await dispatch(formData);
 
 	if (!result || !result.success) return;
-
+	
 	reloadBranch()
+
+	closeModalDialog("modal-medium")
 	
 }
 
