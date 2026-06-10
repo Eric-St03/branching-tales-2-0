@@ -1,3 +1,4 @@
+import { state } from "./state.js";
 import { getPrevBranchId, getNextBranchId, preview, openStory, closeStory } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode, enableAddElementMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
@@ -23,6 +24,16 @@ export const actions = {
 
 	newStory: () => {
 		createStory();
+	},
+	
+	exportStory: (el) => {
+		let storyId;
+		if (state.storyId) {
+			storyId = state.storyId;
+		} else {
+			storyId = el.closest("[data-story-id]").dataset.storyId;
+		}
+		window.location = `api/story/export.php?storyId=${storyId}`;
 	},
 
 	// branch navigation  
