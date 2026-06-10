@@ -1,685 +1,611 @@
 {
-	"storyId": "c4daad78",
-	"storyName": "scrollytelling-introduction",
-	"storyVisibility": "private",
-	"storyOrientation": "vertical",
-	"storyFullscreen": true,
-	"storyTileSize": 960,
-	"storyBackground": "#000000",
-	"branches": [
-		{
-			"1": {
-				"branchName": "scrollytelling-introduction",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "01-home-top-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "01-home-top-section.jpg",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": false,
-									"width": 60,
-									"height": 60,
-									"left": 60,
-									"top": 20
-								},
-								{
-									"objectName": "01-home-top-section.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": false,
-									"width": 20,
-									"height": 20,
-									"left": 20,
-									"top": 40,
-									"playmode": "visible"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "02-home-middle-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "02-home-middle-section.jpg",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "02-home-middle-section.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"3": {
-							"tileName": "03-home-bottom-section",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "03-home-bottom-section.jpg",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "03-home-bottom-section.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=2",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 21,
-									"height": 21,
-									"left": 16,
-									"top": 63
-								},
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=3",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 22,
-									"height": 21,
-									"left": 63,
-									"top": 63
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"2": {
-				"branchName": "branching-in-storys",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "introduction-story-branching-01",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-branching-01.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-branching-01.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "introduction-story-branching-02",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-branching-02.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-branching-02.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=4",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 26,
-									"height": 18,
-									"left": 40,
-									"top": 20
-								},
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=4",
-									"linkIndex": 2,
-									"linkTarget": "_blank",
-									"tileFullscreen": false,
-									"width": 27,
-									"height": 19,
-									"left": 15,
-									"top": 79
-								}
-							]
-						}
-					},
-					{
-						"3": {
-							"tileName": "introduction-story-branching-03",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-branching-03.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-branching-03.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=1",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 21,
-									"height": 31,
-									"left": 16,
-									"top": 44
-								},
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=3",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 22,
-									"height": 31,
-									"left": 63,
-									"top": 44
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"3": {
-				"branchName": "features",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "introduction-story-features-01",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-features-01.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-features-01.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": []
-						}
-					},
-					{
-						"2": {
-							"tileName": "introduction-story-features-02",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-features-02.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-features-02.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=2",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 28,
-									"height": 18,
-									"left": 16,
-									"top": 20
-								}
-							]
-						}
-					},
-					{
-						"3": {
-							"tileName": "introduction-story-features-03",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "introduction-story-features-03.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "introduction-story-features-03.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=1",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 22,
-									"height": 31,
-									"left": 16,
-									"top": 44
-								},
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=2",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 22,
-									"height": 32,
-									"left": 64,
-									"top": 44
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"4": {
-				"branchName": "branching-story-start",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "branching-story-1",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "branching-story-1.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "branching-story-1.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=5",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 23,
-									"height": 47,
-									"left": 26,
-									"top": 33
-								},
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=6",
-									"linkIndex": 2,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 23,
-									"height": 47,
-									"left": 51,
-									"top": 33
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"5": {
-				"branchName": "branching-story-bad-ending",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "branching-story-2",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "branching-story-2.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "branching-story-2.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=2",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 27,
-									"height": 9,
-									"left": 3,
-									"top": 70
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"6": {
-				"branchName": "branching-story-chapter",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "branching-story-3",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "branching-story-3.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "branching-story-3.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=7",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 9,
-									"height": 15,
-									"left": 57,
-									"top": 32
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"7": {
-				"branchName": "branching-story-good-ending",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "branching-story-4",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "branching-story-4.png",
-									"objectType": "image",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0
-								},
-								{
-									"objectName": "branching-story-4.json",
-									"objectType": "animation",
-									"objectIndex": 2,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"playmode": "visible"
-								}
-							],
-							"links": [
-								{
-									"linkType": "url",
-									"linkContent": "view.php?story=scrollytelling-introduction-c4daad78&branch=2",
-									"linkIndex": 1,
-									"linkTarget": "_self",
-									"tileFullscreen": false,
-									"width": 81,
-									"height": 10,
-									"left": 10,
-									"top": 68
-								}
-							]
-						}
-					}
-				]
-			}
-		},
-		{
-			"8": {
-				"branchName": "branching-text",
-				"branchOrientation": "vertical",
-				"branchFullscreen": false,
-				"branchTileSize": 960,
-				"branchBackground": "#ffffff",
-				"tiles": [
-					{
-						"1": {
-							"tileName": "branching-text-1",
-							"tileDirection": "regular",
-							"tileFullscreen": false,
-							"objects": [
-								{
-									"objectName": "text-1.md",
-									"objectType": "text",
-									"objectIndex": 1,
-									"tileFullscreen": true,
-									"width": 100,
-									"height": 100,
-									"left": 0,
-									"top": 0,
-									"style": ".markdown-body {--fgColor-default: #000033; font-family: georgia}"
-								}
-							]
-						}
-					}
-				]
-			}
-		}
-	]
+    "storyId": "c4daad78",
+    "storyName": "scrollytelling-introduction",
+    "storyVisibility": "private",
+    "branches": [
+        {
+            "1": {
+                "branchName": "scrollytelling-introduction",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "01-home-top-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "01-home-top-section.jpg",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "01-home-top-section.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "02-home-middle-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "02-home-middle-section.jpg",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "02-home-middle-section.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "3": {
+                            "tileName": "03-home-bottom-section",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "03-home-bottom-section.jpg",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkText": "Text Article",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 20.6,
+                                        "height": 20.12,
+                                        "left": 63.28,
+                                        "top": 64.28
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "linkType": "branch",
+                                        "linkContent": "3",
+                                        "linkText": "Features",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 20.48,
+                                        "height": 20.47,
+                                        "left": 16,
+                                        "top": 63.93
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "2": {
+                "branchName": "branching-in-storys",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "introduction-story-branching-01",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "introduction-story-branching-01.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "introduction-story-branching-01.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "introduction-story-branching-02",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "introduction-story-branching-02.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "introduction-story-branching-02.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "4",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 26,
+                                        "height": 18,
+                                        "left": 40,
+                                        "top": 20
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "linkType": "url",
+                                        "linkContent": "https://estuder.ch",
+                                        "linkTarget": "_blank",
+                                        "tileFullscreen": false,
+                                        "width": 27,
+                                        "height": 19,
+                                        "left": 15,
+                                        "top": 79
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "3": {
+                "branchName": "features",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "introduction-story-features-01",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "introduction-story-features-01.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "introduction-story-features-01.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": []
+                        }
+                    },
+                    {
+                        "2": {
+                            "tileName": "introduction-story-features-02",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "introduction-story-features-02.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "introduction-story-features-02.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 28,
+                                        "height": 18,
+                                        "left": 16,
+                                        "top": 20
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "3": {
+                            "tileName": "introduction-story-features-03",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "introduction-story-features-03.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "introduction-story-features-03.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "1",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 20.6,
+                                        "height": 29.98,
+                                        "left": 16,
+                                        "top": 45.02
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 20.48,
+                                        "height": 30.12,
+                                        "left": 63.65,
+                                        "top": 45.19
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "4": {
+                "branchName": "branching-story-start",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "branching-story-1",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "branching-story-1.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "branching-story-1.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "5",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 23,
+                                        "height": 47,
+                                        "left": 26,
+                                        "top": 33
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "linkType": "branch",
+                                        "linkContent": "6",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 23,
+                                        "height": 47,
+                                        "left": 51,
+                                        "top": 33
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "5": {
+                "branchName": "branching-story-bad-ending",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "branching-story-2",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "branching-story-2.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "branching-story-2.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 27,
+                                        "height": 9,
+                                        "left": 3,
+                                        "top": 70
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "6": {
+                "branchName": "branching-story-chapter",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "branching-story-3",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "branching-story-3.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "branching-story-3.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "7",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 11.22,
+                                        "height": 20.71,
+                                        "left": 57,
+                                        "top": 29.04
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "7": {
+                "branchName": "branching-story-good-ending",
+                "branchOrientation": "vertical",
+                "branchFullscreen": false,
+                "branchTileSize": "960",
+                "branchBackground": "#ffffff",
+                "tiles": [
+                    {
+                        "1": {
+                            "tileName": "branching-story-4",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "1": {
+                                        "objectName": "branching-story-4.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "2": {
+                                        "objectName": "branching-story-4.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0,
+                                        "playmode": "visible"
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1": {
+                                        "linkType": "branch",
+                                        "linkContent": "2",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 81,
+                                        "height": 10,
+                                        "left": 10,
+                                        "top": 68
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
 }
