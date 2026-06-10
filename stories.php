@@ -24,11 +24,13 @@ require_once 'front-controller.php';
     
     <main>
 
+        <dialog class="modal" id="modal-medium"></dialog>
+
         <dialog class="modal" id="modal-small" closedby="any"></dialog>
 
         <section class="section-header">
             <h2>Stories</h2>
-            <button>Import <img src="media/upload.svg" alt="Import Story"></button>
+            <button data-action="showImportModal">Import <img src="media/upload.svg" alt="Import Story"></button>
             <button data-action="newStory">New <img src="media/plus.svg" alt="Create new Story"></button>
         </section>
 

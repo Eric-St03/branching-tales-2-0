@@ -86,8 +86,8 @@ export async function preview(el) {
 
 export async function openStory(el) {
   let url;
-  if (state.storyId && state.branchId) {
-    url = `edit-prototype.php?story=${state.storyId}&branch=${state.branchId}`;
+  if (state.storyId) {
+    url = `edit-prototype.php?story=${state.storyId}`;
   }  else if (el) {
     const storyId = el.closest("[data-story-id]").dataset.storyId;
     console.log(storyId);

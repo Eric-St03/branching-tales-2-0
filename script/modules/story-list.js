@@ -133,3 +133,29 @@ export async function createStory() {
 	
 	openStory();
 }
+
+
+export async function importStory() {
+
+	const input = document.getElementById("story-file");
+	const file = input?.files?.[0];
+
+	if (!file) {
+		console.error("No file selected");
+		return;
+	}
+
+	const formData = new FormData();
+	formData.append("type", "IMPORT_STORY");
+	formData.append("storyFile", file); // MUST match PHP
+
+	console.log("IMPORT FILE:", file);
+
+	const result = await dispatch(formData);
+
+	if (!result || !result.success) return;
+
+	state.storyId = result.storyId;
+
+	openStory();
+}

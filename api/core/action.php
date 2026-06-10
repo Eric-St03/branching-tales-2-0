@@ -15,6 +15,7 @@ require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 require_once APP_ROOT . "/functions/story/saveStorySettings.php";
 require_once APP_ROOT . "/functions/story/createStory.php";
+require_once APP_ROOT . "/functions/story/importStory.php";
 
 
 $isJson = str_contains($_SERVER["CONTENT_TYPE"] ?? "", "application/json");
@@ -40,6 +41,16 @@ switch ($action["type"]) {
 
 		$result = createStory(
 			$action["payload"]["storyName"]
+		);
+	
+		echo json_encode($result);
+		break;
+	
+	case "IMPORT_STORY":
+
+		$result = importStory(
+			$_POST,
+			$_FILES
 		);
 	
 		echo json_encode($result);

@@ -6,7 +6,7 @@ import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
 import { changeObjectOrder, addElement, deleteObject, updateElement } from "./objects.js";
-import { createStory } from "./story-list.js";
+import { createStory, importStory } from "./story-list.js";
 
 
 export const actions = {
@@ -24,6 +24,10 @@ export const actions = {
 
 	newStory: () => {
 		createStory();
+	},
+
+	importStory: () => {
+		importStory();
 	},
 	
 	exportStory: (el) => {
@@ -148,6 +152,10 @@ export const actions = {
 	openStoryListSettings: (el) => {
 		positionModal(el, "list")
 		showModalDialog("story-list-settings", "modal-small");
+	},
+
+	showImportModal: () => {
+		showModalDialog("import-story", "modal-medium");
 	},
 
 	// edit story actions

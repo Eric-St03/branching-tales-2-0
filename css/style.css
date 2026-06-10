@@ -479,7 +479,7 @@ body.context-menu-open {
     overflow: hidden;
 }
 
-.workspace .modal {
+.modal {
 	background: var(--background);
 	border: 1px solid oklch(from var(--background) calc(l - 0.4) c h);
 	margin: auto;
@@ -756,7 +756,8 @@ body.context-menu-open {
 	position: relative;
 }
 
-.modal-content.edit-object #image-content #image-file {
+.modal-content.edit-object #image-content #image-file,
+.modal-content.edit-object #image-content #story-file {
 	display: none;
 }
 
