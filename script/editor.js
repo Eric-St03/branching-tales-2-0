@@ -6,7 +6,7 @@ import { selectDefaultCursor } from "./modules/edit.js";
 import { updateStoryName } from "./modules/settings.js";
 
 // init state
-state.init();
+await state.init();
 
 let branchList = [];
 

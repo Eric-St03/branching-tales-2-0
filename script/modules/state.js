@@ -6,11 +6,16 @@ export const state = {
   selectedObject: null,
   newTilePosition: null,
 
-  init() {
+  async init() {
     const url = new URL(window.location);
 
-    this.storyId = url.searchParams.get("story") || window.storyId;
-    this.branchId = url.searchParams.get("branch") || window.branchId;
+    this.storyId = url.searchParams.get("story");
+	if (url.searchParams.get("branch")) {
+		this.branchId = url.searchParams.get("branch")
+	} else {
+		const data = await getStoryData(this.storyId)
+		this.setBranch(Object.keys(data.branches[0])[0]);
+	}
   },
 
   setBranch(newBranchId) {
@@ -48,6 +53,19 @@ export const state = {
     document.dispatchEvent(new CustomEvent("objectDeselected"));
   }
 };
+
+
+export async function getStoryListData() {
+	const res = await fetch("./api/storyList/data.php", {
+		method: "POST",
+		headers: {"Content-Type": "application/json"}
+	});
+
+	const data = await res.json();
+	if (!data.success) return null;
+
+	return data.storyList;
+}
 
 
 export async function getStoryData() {
