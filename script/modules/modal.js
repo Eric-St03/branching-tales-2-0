@@ -77,7 +77,7 @@ export async function closeModalDialog(modalType) {
 }
 
 
-export function positionModal(el) {
+export function positionModal(el, target = "tile") {
 
 	document.querySelectorAll("*").forEach(el => {
 		if (el.style && el.style.anchorName === "--modal-small") {
@@ -88,7 +88,12 @@ export function positionModal(el) {
 	});
 	
 	const modal = document.getElementById("modal-small");
-	modal.dataset.tileId = el.closest(".tile").dataset.tileId;
+
+	if (target == "tile") {
+		modal.dataset.tileId = el.closest(".tile").dataset.tileId;
+	} else if (target == "list") {
+		modal.dataset.storyId = el.dataset.storyId;
+	}
 	
 	el.style.anchorName = "--modal-small";
 }

@@ -22,15 +22,11 @@ body {
 	background: var(--background);
 }
 
-
-/* ======================================================
-	Edit
-	===================================================*/
-
 /* 	Header
 	===================================================*/
 
-header {
+header,
+.section-header {
 	height: clamp(80px, 10vh, 140px);
 	display: flex;
 	align-items: center;
@@ -41,7 +37,8 @@ header {
 	color: var(--black);
 }
 
-header .logo {
+header .logo,
+.section-header h2 {
 	display: flex;
 	align-items: center;
 	white-space: nowrap;
@@ -49,7 +46,8 @@ header .logo {
 	margin-right: auto;
 }
 
-header .logo h1 {
+header .logo h1,
+.section-header h2 {
   	font-size: clamp(24px, 4vh, 48px);
 }
 
@@ -57,11 +55,13 @@ header .logo h1 {
 	height: clamp(30px, 5vh, 70px);
 }
 
-header button img {
+header button img,
+.section-header button img {
 	height: clamp(20px, 3vh, 40px);
 }
 
-header button {
+header button,
+.section-header button {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
@@ -78,13 +78,79 @@ header button {
 	===================================================*/
 
 
+main {
+	padding: var(--gap-s) var(--gap-m);
+}
+
+/* 	Footer
+	===================================================*/
+
+footer {
+	padding: var(--gap-s) var(--gap-m);
+	display: flex;
+	gap: var(--gap-s);
+	color: var(--foreground);
+}
+
+footer a {
+	color: var(--foreground);
+}
+
+/* ======================================================
+	StoryList
+	===================================================*/
+
+.list-item {
+    height: 100px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+	background: oklch(from var(--background) calc(l + 0.1) c h / 0.4);
+	border: 1px solid oklch(from var(--background) calc(l - 0.2) c h / 0.4);
+	box-shadow: oklch(from var(--background) calc(l - 0.2) c h / 0.2) 0px 5px 10px;
+	border-radius: var(--gap-s);
+	padding: var(--gap-xs);
+}
+.list-item .list-image {
+    height: 90%;
+	aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 26px;
+	border-radius: var(--gap-xs);
+	cursor: pointer;
+}
+.story-list h3 {
+    text-decoration: none;
+    color: #000000;
+    font-size: 20px;
+    font-weight: 700;
+	cursor: pointer;
+}
+
+.list-item .list-number {
+    font-size: 20px;
+	margin-left: 10px;
+}
+
+.list-item .list-buttons {
+	margin-left: auto;
+}
+
+/* ======================================================
+	Editor
+	===================================================*/
+
+
 /* vertical */
 
 main.workspace {
 	display: grid;
 	grid-template-columns: clamp(80px, 20%, 140px) auto auto clamp(80px, 20%, 140px);
 	grid-template-rows: auto auto auto auto;
-	padding: var(--gap-s) var(--gap-m);
 }
 
 .workspace .branch-navigation {
@@ -208,7 +274,7 @@ button {
 	cursor: pointer;
 }
 
-.workspace button img {
+button img {
 	width: 100%;
 }
 
@@ -225,16 +291,12 @@ button {
 	margin: 0 auto auto;
 }
 
-.workspace .scroll-navigation button,
-.workspace .tools button {
+button.tool {
 	padding: var(--gap-xs);
 }
 
 .workspace .branch-navigation button,
-.workspace .tools button,
-.workspace .scroll-navigation button,
-#modal-small button,
-.context-menu button {
+button.tool {
 	border: none;
 	background: transparent;
 	aspect-ratio: 1 / 1;
@@ -331,8 +393,7 @@ button {
 	border-radius: var(--gap-xs);
 }
 
-.workspace .tool:hover,
-.context-menu .tool:hover {
+.tool:hover {
 	background: oklch(from var(--background) calc(l - 0.1) c h / 0.2);
 	border-radius: var(--gap-xs);
 }
@@ -504,7 +565,7 @@ body.context-menu-open {
 }
 
 .modal-content input,
-.modal-content button,
+.modal-content button:not(.tool),
 .modal-content select,
 .modal-content textarea,
 .tiles-modal .aspect-ratio-group,
@@ -916,16 +977,3 @@ body.object-movement {
 	opacity: 1;
 }
 
-/* 	Footer
-	===================================================*/
-
-footer {
-	padding: var(--gap-s) var(--gap-m);
-	display: flex;
-	gap: var(--gap-s);
-	color: var(--foreground);
-}
-
-footer a {
-	color: var(--foreground);
-}

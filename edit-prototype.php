@@ -24,7 +24,7 @@ require_once 'front-controller.php';
 		</div>
 		<button data-action="preview">Preview <img src="media/eye.svg" alt="Preview Story"></button>
 		<button>Export <img src="media/download.svg" alt="Export Story"></button>
-		<button>Close <img src="media/x.svg" alt="Close Story"></button>
+		<button data-action="close">Close <img src="media/x.svg" alt="Close Story"></button>
 	</header>
 
 

@@ -1,3 +1,4 @@
+import { getStoryData, state } from "./state.js";
 import { updateBranchName } from "./settings.js";
 
 let branchIds = [];
@@ -64,4 +65,42 @@ export function renderBranchDropdown(branches, currentId) {
 export function updateCurrentBranchName(currentId) {
     let currentName = getBranchName(currentId);    
     updateBranchName(currentName);
+}
+
+export async function preview(el) {
+  let url;
+  if (state.storyId && state.branchId) {
+    url = `view-prototype.php?story=${state.storyId}&branch=${state.branchId}`;
+  }  else if (el) {
+    const storyId = el.closest("[data-story-id]").dataset.storyId;
+    console.log(storyId);
+    
+    const storyData = await getStoryData(storyId);
+    const branchId = Object.keys(storyData.branches[0])[0];
+    url = `view-prototype.php?story=${storyId}&branch=${branchId}`;
+  } else {
+    return;
+  }
+  window.open(url, "_blank");
+}
+
+export async function open(el) {
+  let url;
+  if (state.storyId && state.branchId) {
+    url = `edit-prototype.php?story=${state.storyId}&branch=${state.branchId}`;
+  }  else if (el) {
+    const storyId = el.closest("[data-story-id]").dataset.storyId;
+    console.log(storyId);
+    
+    const storyData = await getStoryData(storyId);
+    const branchId = Object.keys(storyData.branches[0])[0];
+    url = `edit-prototype.php?story=${storyId}&branch=${branchId}`;
+  } else {
+    return;
+  }
+  window.open(url, "_self");
+}
+
+export async function close() {
+  window.open("stories.php", "_self");
 }

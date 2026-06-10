@@ -2,6 +2,22 @@
 
 :root {
 	--vertical-height: 100vh;
+
+	--white: #e8ebe2;
+	--black: #000000;
+	--foreground: var(--black);
+	--background: var(--white);
+	--danger: #BB4430;
+	--success: #527E3A;
+	--selected: #8AA0BC;
+	
+	--gap-m: clamp(20px, 5vh, 80px);
+	--gap-s: calc(var(--gap-m) / 2);
+	--gap-xs: calc(var(--gap-s) / 2);
+
+
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--foreground);
 }
 
 main {
@@ -44,4 +60,15 @@ main {
 .branch-button {
 	opacity: 0;
 	cursor: pointer;
+}
+
+footer {
+	padding: var(--gap-s) var(--gap-m);
+	display: flex;
+	gap: var(--gap-s);
+	color: var(--foreground);
+}
+
+footer a {
+	color: var(--foreground);
 }

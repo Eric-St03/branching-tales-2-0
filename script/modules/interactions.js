@@ -234,3 +234,7 @@ export function initInteractions() {
 	});
 	  
 }
+
+export function initLimitedInteraction() {
+	document.addEventListener("click", handleClick);
+}

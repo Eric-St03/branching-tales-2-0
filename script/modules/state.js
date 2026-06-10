@@ -68,13 +68,13 @@ export async function getStoryListData() {
 }
 
 
-export async function getStoryData() {
+export async function getStoryData(storyId = state.storyId) {
 	
 	const res = await fetch("./api/story/data.php", {
 		method: "POST",
 		headers: {"Content-Type": "application/json"},
 		body: JSON.stringify({
-			storyId: state.storyId
+			storyId: storyId
 		})
 	});
 

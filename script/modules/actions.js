@@ -1,4 +1,4 @@
-import { getPrevBranchId, getNextBranchId } from "./navigation.js";
+import { getPrevBranchId, getNextBranchId, preview, open, close } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode, enableAddElementMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
@@ -8,9 +8,16 @@ import { changeObjectOrder, addElement, deleteObject, updateElement } from "./ob
 
 
 export const actions = {
-	preview: (el, state) => {
-		const url = `view-prototype.php?story=${state.storyId}&branch=${state.branchId}`;
-		window.open(url, "_blank");
+	preview: (el) => {
+		preview(el);
+	},
+
+	open: (el) => {
+		open(el);
+	},
+
+	close: () => {
+		close();
 	},
 
 	// branch navigation  
@@ -120,6 +127,11 @@ export const actions = {
 	openTileSettings: (el) => {
 		positionModal(el)
 		showModalDialog("tile-settings", "modal-small");
+	},
+
+	openStoryListSettings: (el) => {
+		positionModal(el, "list")
+		showModalDialog("story-list-settings", "modal-small");
 	},
 
 	// edit story actions
