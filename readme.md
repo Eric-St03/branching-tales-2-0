@@ -14,9 +14,8 @@ Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere
 - Saubererer Aufbau und Struktur des Codes
 
 ### Kleinere Anpassungen
-- Ersetzen von Pixelbilder durch webp-Files
 - Anpassung von dem Parent-Element comic_data
-- just store branch in relative links
+- Branches nur mit relativen Pfaden speichern
 - Papierkorb
 - Weitere Objekte hinzufügen, z. B:
 	- Bildobjekte
@@ -94,15 +93,16 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 2. Adaption des neustrukturierten story_data-files (old: comic_data)
 	- Erstellen eines Testcomics mit neuer Struktur [DONE]
 	- Umschrieben des Viewers anhand der neuen Struktur [DONE]
-	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles
+	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles [DONE]
 3. Hinzufügen von Object- /Linkmanagement für Tiles
 	- Hinzufügen von Objekten und Links
-		- Bilder
-		- Links
+		- Bilder [DONE]
+		- Text [DONE]
+		- Links [DONE]
 		- Videos *(opt.)*
 	- Positions- und Grössenhandling
-	- Aktualisierung im JSON-File
-4. Integration von WebP für Pixelbilder
+	- Aktualisierung im JSON-File [DONE]
+4. Integration von WebP für Pixelbilder [COMPATIBLE]
 5. Papierkorb Funktionalität *(opt.)*
 6. Erstellen eines Demo-Comics
 
@@ -111,11 +111,6 @@ Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Br
 
 - [Bodymovin Plugin](cdnjs.com/libraries/bodymovin)
 - [zero-md](https://zerodevx.github.io/zero-md/)
-- jquery (Remove if not required anymore)
 - [Github Markdown CSS](https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.css)
 - [Highlightjs Github theme](https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css)
 
-
-## Project notes
-
-- When iterating through comic_data, add a inherated tag for the branch elements. 
