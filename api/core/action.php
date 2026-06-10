@@ -14,6 +14,7 @@ require_once APP_ROOT . "/functions/object/deleteObject.php";
 require_once APP_ROOT . "/functions/object/updateObject.php";
 require_once APP_ROOT . "/functions/branch/saveBranchSettings.php";
 require_once APP_ROOT . "/functions/story/saveStorySettings.php";
+require_once APP_ROOT . "/functions/story/createStory.php";
 
 
 $isJson = str_contains($_SERVER["CONTENT_TYPE"] ?? "", "application/json");
@@ -34,6 +35,15 @@ if ($isJson) {
 
 // trigger action
 switch ($action["type"]) {
+
+	case "CREATE_STORY":
+
+		$result = createStory(
+			$action["payload"]["storyName"]
+		);
+	
+		echo json_encode($result);
+		break;
 
 	case "CREATE_BRANCH":
 

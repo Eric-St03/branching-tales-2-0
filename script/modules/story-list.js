@@ -1,3 +1,7 @@
+import { dispatch } from "./dispatch.js";
+import { openStory } from "./navigation.js";
+import { state } from "./state.js";
+
 export function createStoryListElement(story, i) {
 	const listElement = document.createElement("div");
 	listElement.classList.add("list-item");
@@ -107,4 +111,25 @@ function getAngleFromId(storyId) {
 		hash = hash & hash;
 	}
 	return Math.abs(hash) % 360;
+}
+
+export async function createStory() {
+	const name = prompt("Story name?");
+	if (!name) return;
+
+	const result = await dispatch({
+		type: "CREATE_STORY",
+		payload: {
+			storyName: name
+		}
+	});
+	
+	if (!result || !result.success) return;
+
+	
+
+	state.storyId = result.storyId;
+	state.branchId = result.branchId;
+	
+	openStory();
 }

@@ -84,7 +84,7 @@ export async function preview(el) {
   window.open(url, "_blank");
 }
 
-export async function open(el) {
+export async function openStory(el) {
   let url;
   if (state.storyId && state.branchId) {
     url = `edit-prototype.php?story=${state.storyId}&branch=${state.branchId}`;
@@ -101,6 +101,6 @@ export async function open(el) {
   window.open(url, "_self");
 }
 
-export async function close() {
+export async function closeStory() {
   window.open("stories.php", "_self");
 }

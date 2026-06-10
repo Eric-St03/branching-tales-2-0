@@ -29,7 +29,7 @@ require_once 'front-controller.php';
         <section class="section-header">
             <h2>Stories</h2>
             <button>Import <img src="media/upload.svg" alt="Import Story"></button>
-            <button>New <img src="media/plus.svg" alt="Create new Story"></button>
+            <button data-action="newStory">New <img src="media/plus.svg" alt="Create new Story"></button>
         </section>
 
         <section class="story-list">

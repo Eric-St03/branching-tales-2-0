@@ -28,3 +28,28 @@ function updateStoryName($storyId, $newName) {
 		"success" => $success
 	];
 }
+
+function updateStoryList($storyId, $storyName) {
+	$storyListData = getStoryListData();
+
+	// Initialize as empty array if file doesn't exist
+	if (!is_array($storyListData)) {
+		$storyListData = [];
+	}
+
+	// Create new story entry
+	$newStoryEntry = [
+		"id" => $storyId,
+		"name" => $storyName
+	];
+
+	// Append to the list
+	$storyListData[] = $newStoryEntry;
+
+	// Write back to file
+	$success = saveStoryListData($storyListData);
+
+	return [
+		"success" => $success
+	];
+}

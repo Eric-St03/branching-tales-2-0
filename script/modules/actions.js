@@ -1,10 +1,11 @@
-import { getPrevBranchId, getNextBranchId, preview, open, close } from "./navigation.js";
+import { getPrevBranchId, getNextBranchId, preview, openStory, closeStory } from "./navigation.js";
 import { setActiveTool, enableTileInsertMode, enableTileEditMode, enableAddElementMode, showEditElementModal, toggleAdvancedDropdown } from './edit.js';
 import { showModalDialog, changeModalContent, closeModalDialog, positionModal } from './modal.js';
 import { saveStoryName, saveBranchName, saveBranchBackground, saveBranchTileSize, saveBranchOrientation, saveBranchFullscreen } from './settings.js';
 import { addBranch, deleteBranch } from "./branches.js";
 import { createTile, moveTile, deleteTile, scrollToStartTile,	scrollToPreviousTile, scrollToNextTile, scrollToEndTile } from "./tiles.js";
 import { changeObjectOrder, addElement, deleteObject, updateElement } from "./objects.js";
+import { createStory } from "./story-list.js";
 
 
 export const actions = {
@@ -13,11 +14,15 @@ export const actions = {
 	},
 
 	open: (el) => {
-		open(el);
+		openStory(el);
 	},
 
 	close: () => {
-		close();
+		closeStory();
+	},
+
+	newStory: () => {
+		createStory();
 	},
 
 	// branch navigation  
