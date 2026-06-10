@@ -302,6 +302,15 @@ button.tool {
 	aspect-ratio: 1 / 1;
 }
 
+.tool.deactivated {
+	cursor: not-allowed;
+	opacity: 0.25;
+	display: none;
+}
+.tool.deactivated:hover {
+	background: none;
+}
+
 /* branch navigation */
 
 .workspace .branch-navigation #branch-name-container,
