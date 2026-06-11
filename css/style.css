@@ -272,6 +272,7 @@ main.workspace {
 
 button {
 	cursor: pointer;
+	color: var(--foreground);
 }
 
 button img {
