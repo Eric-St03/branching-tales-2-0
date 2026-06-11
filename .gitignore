@@ -2,4 +2,7 @@
 config.php
 .vscode
 .env
+.htaccess
 node_modules
+data-restore
+functions/jobs

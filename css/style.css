@@ -138,11 +138,37 @@ footer a {
 
 .list-item .list-buttons {
 	margin-left: auto;
+	display: flex;
+	flex-wrap: nowrap;
 }
 
 /* ======================================================
 	Editor
 	===================================================*/
+#device-blocker {
+	display: none;
+}
+
+.device-blocker {
+	position: fixed;
+	inset: 0;
+	background: var(--background);
+	z-index: 9999;
+	justify-content: center;
+	align-items: center;
+}
+
+.device-blocker-content {
+	padding: 2rem;
+	max-width: 450px;
+	text-align: center;
+	opacity: 0.8;
+}
+
+.device-blocker-content h2 {
+	margin: 0 0 1rem 0;
+	font-size: 1.5rem;
+}
 
 
 /* vertical */
@@ -276,7 +302,7 @@ button {
 }
 
 button img {
-	width: 100%;
+	height: 100%;
 }
 
 
@@ -988,3 +1014,48 @@ body.object-movement {
 	opacity: 1;
 }
 
+/* ======================================================
+	Media Querries
+	===================================================*/
+
+@media screen and (max-width: 580px) {
+	:root {
+		
+		--gap-m: clamp(20px, 2.5vh, 40px);
+		--gap-s: calc(var(--gap-m) / 2);
+		--gap-xs: calc(var(--gap-s) / 2);
+	}
+
+	header .logo h1, .section-header h2 {
+		font-size: clamp(18px, 3vh, 36px);
+	}
+
+	header button, .section-header button {
+		font-size: 16px;
+		padding: var(--gap-xs) var(--gap-s);
+	}
+
+	header button img, .section-header button img {
+		height: clamp(18px, 2.5vh, 30px);
+	}
+
+	.list-item {
+		height: 70px;
+	}
+
+	.story-list h3 {
+		font-size: 18px;
+		text-wrap: nowrap;
+		text-overflow: clip;
+		overflow-x: hidden;
+	}
+}
+	
+
+/* block small / touchscreens on editor */
+
+@media (hover: none) and (pointer: coarse), (max-width: 950px) {
+	#device-blocker {
+		display: flex;
+	}
+}

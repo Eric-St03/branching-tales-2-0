@@ -27,7 +27,12 @@ require_once 'front-controller.php';
 		<button data-action="close">Close <img src="media/x.svg" alt="Close Story"></button>
 	</header>
 
-
+	<div id="device-blocker" class="device-blocker">
+		<div class="device-blocker-content">
+			<h2>Screen too small</h2>
+			<p>The comic editor is optimized for desktop browsers and larger screens. Please access it from a computer or resize the window.</p>
+		</div>
+	</div>
 
 	<main class="workspace">
 
