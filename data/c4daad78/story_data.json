@@ -38,6 +38,17 @@
                                         "top": 0,
                                         "playmode": "visible"
                                     }
+                                },
+                                {
+                                    "868a734e69ea": {
+                                        "objectName": "text-868a734e69ea.md",
+                                        "objectType": "text",
+                                        "tileFullscreen": false,
+                                        "size": 82.1875,
+                                        "left": 9.25,
+                                        "top": 11.61,
+                                        "style": ".markdown-body {\r\nmin-width: 400px;\r\nmin-height: 400px;\r\nbackground: #ffffff;\r\n}\r\n.markdown-body h1 {\r\nfont-size: 128px;\r\nfont-weight: 700;\r\ntext-align: center;\r\n}\r\n\r\n@media screen and (max-width: 960px) {\r\n  .markdown-body {\r\nmin-width: 80vw;\r\nmin-height: 40vw;\r\n}\r\n  .markdown-body h1 {font-size: 12vw;}\r\n}\r\n\r\n@media screen and (max-width: 560px) {\r\n  .markdown-body {padding: 5px;}\r\n}"
+                                    }
                                 }
                             ],
                             "links": []
@@ -70,6 +81,17 @@
                                         "top": 0,
                                         "playmode": "visible"
                                     }
+                                },
+                                {
+                                    "8bd8e6521676": {
+                                        "objectName": "text-8bd8e6521676.md",
+                                        "objectType": "text",
+                                        "tileFullscreen": false,
+                                        "size": 36.04,
+                                        "left": 54.17,
+                                        "top": 47.68,
+                                        "style": ".markdown-body {background: #ffffff; color: #000000; padding: 20px; font-size: 14px}\r\n.markdown-body h2 {font-size: 20px; font-weight: 700;}\r\n\r\n@media screen and (max-width: 960px) {\r\n  .markdown-body {font-size: 2vw}\r\n  .markdown-body h2 {font-size: 3vw;}\r\n}\r\n\r\n@media screen and (max-width: 560px) {\r\n  .markdown-body {padding: 5px;}\r\n}"
+                                    }
                                 }
                             ],
                             "links": []
@@ -91,6 +113,51 @@
                                         "left": 0,
                                         "top": 0
                                     }
+                                },
+                                {
+                                    "5be6501961d6": {
+                                        "objectName": "introduction-comic-home-bottom.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": false,
+                                        "size": 99,
+                                        "left": 0,
+                                        "top": 0,
+                                        "style": "",
+                                        "playmode": "visible"
+                                    }
+                                },
+                                {
+                                    "36e76dcd35ac": {
+                                        "objectName": "black-bottom-intro.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 99.79,
+                                        "left": 0,
+                                        "top": 0,
+                                        "style": ""
+                                    }
+                                },
+                                {
+                                    "1a3057e1345b": {
+                                        "objectName": "introduction-comic-home-button-1.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 21.228856544213617,
+                                        "left": 15.54,
+                                        "top": 63.45,
+                                        "style": ""
+                                    }
+                                },
+                                {
+                                    "212f217edf15": {
+                                        "objectName": "introduction-comic-home-button-2.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 21.056264214585863,
+                                        "left": 63.00195462077407,
+                                        "top": 63.508045304379934,
+                                        "style": ""
+                                    }
                                 }
                             ],
                             "links": [
@@ -104,7 +171,7 @@
                                         "width": 20.6,
                                         "height": 20.12,
                                         "left": 63.28,
-                                        "top": 64.28
+                                        "top": 63.76
                                     }
                                 },
                                 {
@@ -117,7 +184,7 @@
                                         "width": 20.48,
                                         "height": 20.47,
                                         "left": 16,
-                                        "top": 63.93
+                                        "top": 63.76
                                     }
                                 }
                             ]
@@ -222,6 +289,89 @@
                                 }
                             ]
                         }
+                    },
+                    {
+                        "f12b3d82bb46": {
+                            "tileName": "canvas-f12b3d82bb46",
+                            "tileContainer": "branch",
+                            "tileType": "canvas",
+                            "tileAspectRatio": "auto",
+                            "objects": [
+                                {
+                                    "4d381c17e6de": {
+                                        "objectName": "introduction-comic-branching-04.png",
+                                        "objectType": "image",
+                                        "objectIndex": 1,
+                                        "tileFullscreen": true,
+                                        "size": 100,
+                                        "left": 0,
+                                        "top": 0
+                                    }
+                                },
+                                {
+                                    "6e5f1c265a97": {
+                                        "objectName": "introduction-comic-branching.json",
+                                        "objectType": "animation",
+                                        "tileFullscreen": false,
+                                        "size": 99.99,
+                                        "left": 0,
+                                        "top": 0,
+                                        "style": "",
+                                        "playmode": "visible"
+                                    }
+                                },
+                                {
+                                    "f75356d4ee9d": {
+                                        "objectName": "introduction-comic-branching-button-05.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 21.16,
+                                        "left": 15.85,
+                                        "top": 30.45,
+                                        "style": ""
+                                    }
+                                },
+                                {
+                                    "163cbf5a52f3": {
+                                        "objectName": "introduction-comic-branching-button-06.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 20.94,
+                                        "left": 63.09,
+                                        "top": 30.34,
+                                        "style": ""
+                                    }
+                                }
+                            ],
+                            "links": [
+                                {
+                                    "1b48e26578a2": {
+                                        "linkType": "branch",
+                                        "linkContent": "1",
+                                        "linkText": "",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 21.458333333333332,
+                                        "height": 31.310955333213908,
+                                        "left": 15.590279897054035,
+                                        "top": 44.172259867911734
+                                    }
+                                },
+                                {
+                                    "7095be4d66da": {
+                                        "linkType": "branch",
+                                        "linkContent": "3",
+                                        "linkText": "",
+                                        "linkTarget": "_self",
+                                        "tileFullscreen": false,
+                                        "width": 21.145833333333332,
+                                        "height": 30.70297561800587,
+                                        "left": 62.986113230387375,
+                                        "top": 44.02026493910972
+                                    }
+                                }
+                            ]
+                        }
                     }
                 ]
             }
@@ -293,6 +443,17 @@
                                         "top": 0,
                                         "playmode": "visible"
                                     }
+                                },
+                                {
+                                    "f4b31a17bc98": {
+                                        "objectName": "text-f4b31a17bc98.md",
+                                        "objectType": "text",
+                                        "tileFullscreen": false,
+                                        "size": 43.22916666666667,
+                                        "left": 39.44,
+                                        "top": 91.41,
+                                        "style": ".markdown-body p {font-size: 36px;}"
+                                    }
                                 }
                             ],
                             "links": [
@@ -302,8 +463,8 @@
                                         "linkContent": "2",
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
-                                        "width": 28,
-                                        "height": 18,
+                                        "width": 28.1,
+                                        "height": 19.79,
                                         "left": 16,
                                         "top": 20
                                     }
@@ -330,13 +491,35 @@
                                 },
                                 {
                                     "2": {
-                                        "objectName": "introduction-story-features-03.json",
+                                        "objectName": "introduction-story-features-03_1.json",
                                         "objectType": "animation",
                                         "tileFullscreen": true,
                                         "size": 100,
                                         "left": 0,
                                         "top": 0,
                                         "playmode": "visible"
+                                    }
+                                },
+                                {
+                                    "38a7068664a2": {
+                                        "objectName": "introduction-comic-features-buttons-05.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 21.145833333333332,
+                                        "left": 15.69,
+                                        "top": 30.64,
+                                        "style": ""
+                                    }
+                                },
+                                {
+                                    "63d18d0378da": {
+                                        "objectName": "introduction-comic-features-buttons-06.png",
+                                        "objectType": "image",
+                                        "tileFullscreen": false,
+                                        "size": 21.25,
+                                        "left": 62.89,
+                                        "top": 30.49,
+                                        "style": ""
                                     }
                                 }
                             ],
@@ -359,10 +542,10 @@
                                         "linkContent": "2",
                                         "linkTarget": "_self",
                                         "tileFullscreen": false,
-                                        "width": 20.48,
-                                        "height": 30.12,
-                                        "left": 63.65,
-                                        "top": 45.19
+                                        "width": 20.9,
+                                        "height": 30.73,
+                                        "left": 63.02,
+                                        "top": 44.88
                                     }
                                 }
                             ]
@@ -375,7 +558,7 @@
             "4": {
                 "branchName": "branching-story-start",
                 "branchOrientation": "vertical",
-                "branchFullscreen": false,
+                "branchFullscreen": true,
                 "branchTileSize": "960",
                 "branchBackground": "#ffffff",
                 "tiles": [
@@ -394,17 +577,6 @@
                                         "size": 100,
                                         "left": 0,
                                         "top": 0
-                                    }
-                                },
-                                {
-                                    "2": {
-                                        "objectName": "branching-story-1.json",
-                                        "objectType": "animation",
-                                        "tileFullscreen": true,
-                                        "size": 100,
-                                        "left": 0,
-                                        "top": 0,
-                                        "playmode": "visible"
                                     }
                                 }
                             ],
@@ -443,7 +615,7 @@
             "5": {
                 "branchName": "branching-story-bad-ending",
                 "branchOrientation": "vertical",
-                "branchFullscreen": false,
+                "branchFullscreen": true,
                 "branchTileSize": "960",
                 "branchBackground": "#ffffff",
                 "tiles": [
@@ -462,17 +634,6 @@
                                         "size": 100,
                                         "left": 0,
                                         "top": 0
-                                    }
-                                },
-                                {
-                                    "2": {
-                                        "objectName": "branching-story-2.json",
-                                        "objectType": "animation",
-                                        "tileFullscreen": true,
-                                        "size": 100,
-                                        "left": 0,
-                                        "top": 0,
-                                        "playmode": "visible"
                                     }
                                 }
                             ],
@@ -499,7 +660,7 @@
             "6": {
                 "branchName": "branching-story-chapter",
                 "branchOrientation": "vertical",
-                "branchFullscreen": false,
+                "branchFullscreen": true,
                 "branchTileSize": "960",
                 "branchBackground": "#ffffff",
                 "tiles": [
@@ -518,17 +679,6 @@
                                         "size": 100,
                                         "left": 0,
                                         "top": 0
-                                    }
-                                },
-                                {
-                                    "2": {
-                                        "objectName": "branching-story-3.json",
-                                        "objectType": "animation",
-                                        "tileFullscreen": true,
-                                        "size": 100,
-                                        "left": 0,
-                                        "top": 0,
-                                        "playmode": "visible"
                                     }
                                 }
                             ],
@@ -555,7 +705,7 @@
             "7": {
                 "branchName": "branching-story-good-ending",
                 "branchOrientation": "vertical",
-                "branchFullscreen": false,
+                "branchFullscreen": true,
                 "branchTileSize": "960",
                 "branchBackground": "#ffffff",
                 "tiles": [
@@ -574,17 +724,6 @@
                                         "size": 100,
                                         "left": 0,
                                         "top": 0
-                                    }
-                                },
-                                {
-                                    "2": {
-                                        "objectName": "branching-story-4.json",
-                                        "objectType": "animation",
-                                        "tileFullscreen": true,
-                                        "size": 100,
-                                        "left": 0,
-                                        "top": 0,
-                                        "playmode": "visible"
                                     }
                                 }
                             ],
