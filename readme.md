@@ -6,7 +6,8 @@ Stories are built from branches, tiles, and media objects, allowing authors to c
 
 The project was developed partly at the Fernfachhochschule Schweiz (FFHS) in cooperation with a study project at the Fachhochschule Graubünden (FHGR).
 
----
+![Editor in Branching Tales](media/branching-tales-editor.jpg)
+*Image: Editor in Branching Tales*
 
 ## Features
 
@@ -201,7 +202,7 @@ Future versions may implement visibility handling based on this field.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-repository/branching-tales.git
+git clone https://github.com/Eric-St03/branching-tales-2-0
 ```
 
 ### 2. Configure the web server
@@ -226,7 +227,7 @@ Navigate to the installation URL in your browser.
 
 A public demonstration instance is available at:
 
-demo.branchingtales.ch
+[demo.branchingtales.ch](https://demo.branchingtales.ch)
 
 ---
 
