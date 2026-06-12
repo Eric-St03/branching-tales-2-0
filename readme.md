@@ -1,116 +1,251 @@
-# Projekt: Branching Tales 2.0
+# Branching Tales 2.0
 
-## Ausgangslage
-Version 1 ist das auf aneinanderreihen von Bildern basierende Comic Tool für Scrollytelling Geschichten der FFHS, welche ich vor einiger Zeit begonnen habe zu programieren. Die Grundlage dieser Comics basiert auf einem eindimensionalem Bildstrang. Was anfangs alle gewünschten Funktionen abdeckte, limitiert dies die jetzigen Möglichkeiten. 
+Branching Tales 2.0 is a web-based editor for creating interactive scrollytelling experiences, digital narratives, comics, and visual stories with branching story paths.
 
-Die Comics sind auf Basis von JSON-Files gebaut. Dadurch ermöglicht man bessere teilbarkeit der Comics und vermeidet den unnötigen Einsatz eines SQL-Servers. Dies soll so beibehaltet werden, während die innere Struktur ebenenbasiert aufgebaut wird. Des weiteren sollen Lottifile Animationen weiterhin via Bodymovin eingesetzt werden.
+Stories are built from branches, tiles, and media objects, allowing authors to combine text, images, animations, and interactive navigation into a single narrative experience.
 
-## Probleme, welche gelöst werden sollen
-### Hauptprobleme
-- Hinzufügen von Ebenen
-	- Update JSON Struktur
-	- Update Funktionen und Viewer
-- Positionieren und Skalieren von Objekten
-- Saubererer Aufbau und Struktur des Codes
+The project was developed partly at the Fernfachhochschule Schweiz (FFHS) in cooperation with a study project at the Fachhochschule Graubünden (FHGR).
 
-### Kleinere Anpassungen
-- Anpassung von dem Parent-Element comic_data
-- Branches nur mit relativen Pfaden speichern
-- Papierkorb
-- Weitere Objekte hinzufügen, z. B:
-	- Bildobjekte
-	- Videos
-	- Textblöcke
+---
 
+## Features
 
-## Neustrukturierung story_data.json
+* Create stories with multiple narrative branches
+* Horizontal and vertical story layouts
+* Lottie-file support for animations
+* Markdown-powered text tiles
+* Support for images, animations, videos, and audio
+* JSON-based storage (no database required)
+* Import and export stories using the `.b-tale` format
+* Asset management and file uploads
+* Modular PHP and Vanilla JavaScript architecture
 
-``` JSON
+---
+
+## Project Structure
+
+A story consists of the following hierarchy:
+
+```text
+Story
+ ├─ Branches
+ │   ├─ Tiles
+ │   │   ├─ Objects
+ │   │   └─ Links
+```
+
+### Branches
+
+Branches represent individual narrative paths.
+
+Supported orientations:
+
+```text
+horizontal
+vertical
+```
+
+### Tiles
+
+Each branch contains a sequence of tiles.
+
+Supported tile types:
+
+```text
+canvas
+text
+blank
+```
+
+#### Canvas Tile
+
+A free-layout container for media objects.
+
+#### Text Tile
+
+Displays Markdown content stored in separate `.md` files.
+
+#### Blank Tile
+
+Used for spacing and layout control.
+
+### Objects
+
+Objects can be placed inside canvas tiles.
+
+Currently supported:
+
+```text
+text
+image
+animation
+```
+
+Planned:
+
+```text
+video
+audio
+```
+
+---
+
+## JSON Structure
+
+Story data is stored as JSON and acts as the primary data source for both the editor and the viewer.
+
+Example structure:
+
+```json
 {
-    "storyId": "(str) story id",
-	"storyName": "(str) name of the story",
-    "storyVisibility": "private | public",
-    "branches": [
-        {
-            "1": {
-                "branchName": "(str) name of the branch",
-				"branchOrientation": "vertical | horizontal",
-				"branchFullscreen": true | false,
-				"branchTileSize": (int) pixel size height or widh i.e. '960',
-				"branchBackground": "(str) color hexcode or gradient i.e. '#000000' or 'linear-gradient(#000000, #ffffff)'",
-                "tiles": [
-					{
-						"1": {
-							"tileName": "(str) first file name or custom name",
-							"tileContainer": "branch | viewport",
-							"tileType": "canvas | text | blank",
-							"tileAspectRatio": " int / int | auto",
-							"objects": [
-								{
-									"1": {
-										"objectName": "(str) file name",
-										"objectType": "image | animation | video",
-										"tileFullscreen": true | false,
-										"size": (int),
-										"left": (int),
-										"top": (int),
-										"coreObject": true | false,
-										"style": "(objectType: text mainly) css style code",
-										"playmode": "(objectType: animation only) autoplay | visible | click"
-									}
-								},
-							]
-							"links": [
-								{
-									"1": {
-										"linkType": "(str) url | tel | mailto | branch",
-										"linkContent": "(str) full url | tel-nr | e-mail | branch-nr",
-										"linkText": "(str) alt text for link",
-										"linkTarget": "_self | _blank ",
-										"tileFullscreen": true | false,
-										"width": (int),
-										"height": (int),
-										"left": (int),
-										"top": (int)
-									}
-								}
-							]
-						}
-					}
-                ]
-            }
-        }
-    ]
+  "storyId": "example-story",
+  "storyName": "Example Story",
+  "storyVisibility": "private",
+  "branches": {}
 }
 ```
 
-Es gibt teilweise überschneidende Einstellungen beim Comic und den Branches. Branch-Einstellungen haben priorität gegenüber comicweiten Einstellungen. Beide stimmen standartmässig überein, wobei erstere von den comicweiten Einstellungen abweichen können. 
+Each story is stored inside its own directory:
 
+```text
+/data/{storyId}/
+```
 
-## Roadmap / Tasklist
+Example:
 
-1. Anpassung des übergeordnetem comic_data JSON-Files [DONE]
-2. Adaption des neustrukturierten story_data-files (old: comic_data)
-	- Erstellen eines Testcomics mit neuer Struktur [DONE]
-	- Umschrieben des Viewers anhand der neuen Struktur [DONE]
-	- Umschreiben der Edit-Seite zur Erstellung von Branches und Tiles [DONE]
-3. Hinzufügen von Object- /Linkmanagement für Tiles
-	- Hinzufügen von Objekten und Links
-		- Bilder [DONE]
-		- Text [DONE]
-		- Links [DONE]
-		- Videos *(opt.)*
-	- Positions- und Grössenhandling
-	- Aktualisierung im JSON-File [DONE]
-4. Integration von WebP für Pixelbilder [COMPATIBLE]
-5. Papierkorb Funktionalität *(opt.)*
-6. Erstellen eines Demo-Comics
+```text
+/data/example-story/
+├─ story_data.json
+├─ assets
+├─ markdown files
+├─ images
+├─ videos
+├─ audio
+└─ animations
+```
 
+A global story registry is stored in:
 
-## Abhängigkeiten
+```text
+/data/story-list.json
+```
 
-- [Bodymovin Plugin](cdnjs.com/libraries/bodymovin)
-- [zero-md](https://zerodevx.github.io/zero-md/)
-- [Github Markdown CSS](https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.css)
-- [Highlightjs Github theme](https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css)
+---
 
+## The `.b-tale` File Format
+
+Branching Tales uses the `.b-tale` format for importing and exporting complete stories.
+
+Internally, a `.b-tale` file is a ZIP archive containing:
+
+```text
+story_data.json
+branchingtale.json
+all story assets
+```
+
+Example metadata file:
+
+```json
+{
+  "format": "branching-tale",
+  "version": "1.0"
+}
+```
+
+The format allows stories to be transferred, archived, shared, and imported into other Branching Tales installations.
+
+---
+
+## Requirements
+
+### Server Requirements
+
+* PHP-enabled web server
+* PHP ZIP extension (required for import/export)
+* Write permissions for the `/data` directory
+
+Examples:
+
+* Apache + PHP
+* Nginx + PHP-FPM
+* Local PHP development server
+
+### Access Management
+
+Branching Tales currently does **not** include user management or authentication.
+
+Access control must therefore be handled yourself or externally (for example via web server configuration, VPN access, or other access restrictions). Apart from the `viewer.php` nothing should be publicly accessable for safety reasons.
+
+The JSON structure already contains a reserved visibility field:
+
+```json
+{
+  "storyVisibility": "private"
+}
+```
+
+Possible values:
+
+```text
+private
+public
+```
+
+Future versions may implement visibility handling based on this field.
+
+---
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-repository/branching-tales.git
+```
+
+### 2. Configure the web server
+
+Point your web server document root to the project directory.
+
+### 3. Ensure write permissions
+
+The application must be able to create and modify files inside:
+
+```text
+/data/
+```
+
+### 4. Open the editor
+
+Navigate to the installation URL in your browser.
+
+---
+
+## Demo
+
+A public demonstration instance is available at:
+
+demo.branchingtales.ch
+
+---
+
+## Technology Stack
+
+### Frontend
+
+* Vanilla JavaScript (ES Modules)
+* HTML
+* CSS
+
+### Backend
+
+* PHP
+* JSON-based storage
+
+### Third-Party Libraries
+
+* Bodymovin / Lottie
+* zero-md
+* GitHub Markdown CSS
+* Highlight.js

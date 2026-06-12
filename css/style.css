@@ -143,6 +143,38 @@ footer a {
 }
 
 /* ======================================================
+	subpages
+	===================================================*/
+.subpage .section-header i a {
+	font-size: 18px;
+	text-decoration: none;
+	font-weight: 700;
+	color: var(--foreground);
+}
+
+.subpage article {
+	width: 60%;
+	margin: 0 20%;
+}
+
+.subpage article h2 {
+	font-size: 20px;
+	margin: 20px 0 10px;
+}
+
+.subpage article ul,
+.subpage article ol {
+	margin-left: 30px;
+}
+
+.subpage .section-header {
+	padding: 20px 20%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* ======================================================
 	Editor
 	===================================================*/
 #device-blocker {
@@ -1048,6 +1080,9 @@ body.object-movement {
 		text-wrap: nowrap;
 		text-overflow: clip;
 		overflow-x: hidden;
+	}
+	footer {
+		flex-wrap: wrap;
 	}
 }
 	
