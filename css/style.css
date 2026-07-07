@@ -1089,7 +1089,7 @@ body.object-movement {
 
 /* block small / touchscreens on editor */
 
-@media (hover: none) and (pointer: coarse), (max-width: 950px) {
+@media (max-width: 950px) {
 	#device-blocker {
 		display: flex;
 	}
