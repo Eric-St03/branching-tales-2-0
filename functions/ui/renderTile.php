@@ -74,6 +74,9 @@ function renderObjects($tile, $tileId, $lenghtWidth, $crossWidth, $storyId, $bra
 			if ($object["objectType"] == "text") {
 				$tileObjects .= renderTextObject($objectPath, $id, $objectId, $objectPosition, $lenghtWidth, $object, $branch);
 			}
+			if ($object["objectType"] == "video") {
+				$tileObjects .= renderVideoObject($id, $objectId, $objectPosition, $lenghtWidth, $object);
+			}
 		}
 	}
 	return $tileObjects;
@@ -139,6 +142,43 @@ function renderTextObject($objectPath, $id, $objectId, $objectPosition, $lenghtW
 					</zero-md>\n";
 	return $objectContent;
 }
+
+
+function renderVideoObject($id, $objectId, $objectPosition, $lenghtWidth, $object) {
+
+    $videoId = $object["objectName"];
+
+    if (!preg_match('/^[a-zA-Z0-9_-]{11}$/', $videoId)) {
+        return "";
+    }
+
+    $videoUrl = "https://www.youtube-nocookie.com/embed/" . $videoId;
+
+	$fullscreenAttribute = "";
+    if ($object["allowFullscreen"] === "allow") {
+		$fullscreenAttribute = "allowfullscreen";
+	}
+
+    $objectContent = "
+        <div id='$objectId'
+             class='object video'
+             data-object-id='$id'
+             style='$objectPosition; $lenghtWidth: auto'>
+
+            <iframe
+                src='$videoUrl'
+                title='YouTube video player'
+                loading='lazy'
+                referrerpolicy='strict-origin-when-cross-origin'
+                allow='encrypted-media; picture-in-picture'
+                $fullscreenAttribute>
+            </iframe>
+
+        </div>\n";
+
+    return $objectContent;
+}
+
 
 function renderLinks($tile, $tileId) {
 

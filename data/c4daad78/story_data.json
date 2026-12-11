@@ -454,6 +454,18 @@
                                         "top": 91.41,
                                         "style": ".markdown-body p {font-size: 36px;}"
                                     }
+                                },
+                                {
+                                    "7058d1955319": {
+                                        "objectName": "G8kFIbmmuEk",
+                                        "objectType": "video",
+                                        "tileFullscreen": false,
+                                        "size": 48.03,
+                                        "left": 36.93,
+                                        "top": 81.05,
+                                        "videoProvider": "youtube",
+                                        "allowFullscreen": "disable"
+                                    }
                                 }
                             ],
                             "links": [

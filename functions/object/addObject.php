@@ -7,10 +7,11 @@ require_once APP_ROOT . "/functions/branch/getBranch.php";
 require_once APP_ROOT . "/functions/tile/getTile.php";
 require_once APP_ROOT . "/functions/object/saveMarkdownObject.php";
 require_once APP_ROOT . "/functions/object/getLinkType.php";
+require_once APP_ROOT . "/functions/object/getVideoId.php";
 require_once APP_ROOT . "/functions/story/saveStoryData.php";
 
 function addElement($storyId, $branchId, $tileId, $elementType, $left, $top, $width, $height, $elementContent ) {
-	if ($elementType === "text" || $elementType === "image") {
+	if ($elementType === "text" || $elementType === "image" || $elementType === "video") {
 		$success = addObject($storyId, $branchId, $tileId, $elementType, $left, $top, $width, $height, $elementContent );
 		return [
 			"success" => $success
@@ -97,6 +98,31 @@ function addObject($storyId, $branchId, $tileId, $objectType, $left, $top, $widt
             }
         }
     }
+
+	// video object
+	if ($objectType === "video") {
+
+		$newVideoUrl = strval($objectContent["videoContent"]);
+
+		$videoId = getVideoId($newVideoUrl);
+
+		if (!$videoId) {
+			return false;
+		}
+
+		$videoFullscreen = $objectContent["fullscreen"];
+
+		$object = [
+			"objectName" => $videoId,
+			"objectType" => "video",
+			"tileFullscreen" => false,
+			"size" => (float)$width,
+			"left" => (float)$left,
+			"top" => (float)$top,
+			"videoProvider" => "youtube",
+			"allowFullscreen" => $videoFullscreen
+		];
+	}
 
 
 

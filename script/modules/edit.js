@@ -1161,6 +1161,11 @@ export async function showCreateElementModal(tileId, activeTool, left, top, widt
 			modal = "add-text-object";
 			break;
 				
+		case "video":
+			type = "video"
+			modal = "add-video";
+			break;
+		
 		case "link":
 			type = "link"
 			modal = "add-link";
@@ -1207,7 +1212,7 @@ export function enableAddElementMode() {
 export function handleObjectCreation(e) {
 
 	// only when a creation tool is active
-	if (!["image", "text", "link"].includes(state.activeTool)) {
+	if (!["image", "text", "link", "video"].includes(state.activeTool)) {
 		return;
 	}
 

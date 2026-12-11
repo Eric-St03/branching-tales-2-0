@@ -67,7 +67,7 @@ require_once 'front-controller.php';
 				<hr>
 				<button data-action="setToolImage" class="tool"><img src="media/image.svg" alt="Image Tool"></button>
 				<button data-action="setToolText" class="tool"><img src="media/text.svg" alt="Text Tool"></button>
-				<button data-action="setToolVideo" class="tool deactivated"><img src="media/video.svg" alt="Video Tool"></button>
+				<button data-action="setToolVideo" class="tool"><img src="media/video.svg" alt="Video Tool"></button>
 				<button data-action="setToolAudio" class="tool deactivated"><img src="media/audio.svg" alt="Audio Tool"></button>
 				<button data-action="setToolLink" class="tool"><img src="media/link.svg" alt="Link Tool"></button>
 				<hr>

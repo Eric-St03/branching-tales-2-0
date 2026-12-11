@@ -105,6 +105,7 @@ export const actions = {
 	setToolVideo: (el, state) => {
 		state.setTool("video");
 		setActiveTool(el);
+		enableAddElementMode();
 	},
 	
 	setToolAudio: (el, state) => {
@@ -202,6 +203,10 @@ export const actions = {
 
 	addText: (el) => {
 		addElement(el, "text");
+	},
+
+	addVideo: (el) => {
+		addElement(el, "video");
 	},
 
 	addLink: (el) => {

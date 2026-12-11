@@ -175,6 +175,15 @@ function getUpdatedElementData(elementType) {
 			"text",
 			document.getElementById("text-content").value
 		);
+	} else if (elementType == "video") {
+		formData.append(
+			"videoContent",
+			document.getElementById("video-content").value
+		);
+		formData.append(
+			"fullscreen",
+			document.getElementById("fullscreen").value
+		);
 	}
 
 	if (elementType == "image" || elementType == "text") {

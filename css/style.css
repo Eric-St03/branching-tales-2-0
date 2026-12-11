@@ -1034,6 +1034,10 @@ body.object-movement {
   user-select: none;
 }
 
+.workspace .object.video iframe {
+    pointer-events: none;
+}
+
 /* Links */
 .workspace #story-container .link {
 	/* pointer-events: none; */
