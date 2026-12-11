@@ -6,6 +6,8 @@ require_once APP_ROOT . "/functions/core/generateId.php";
 require_once APP_ROOT . "/functions/core/deleteDirectory.php";
 require_once APP_ROOT . "/functions/storyList/updateStoryList.php";
 
+require_once APP_ROOT . "/functions/story/convertStoryData.php";
+
 function importStory($payload, $files) {
 
     if (
@@ -22,7 +24,7 @@ function importStory($payload, $files) {
 
     $ext = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));
 
-    if ($ext !== "b-tale") {
+    if (!in_array($ext, ["b-tale", "zip"], true)) {
         return [
             "success" => false,
             "error" => "invalid_extension"
@@ -38,65 +40,48 @@ function importStory($payload, $files) {
         ];
     }
 
-    // --- check required files ---
+    // --- detect archive format ---
     $hasStory = false;
+    $hasComic = false;
     $hasMeta = false;
 
     for ($i = 0; $i < $zip->numFiles; $i++) {
-        $name = $zip->getNameIndex($i);
+        $name = basename($zip->getNameIndex($i));
+        if ($name === "story_data.json") $hasStory = true;
+        if ($name === "comic_data.json") $hasComic = true;
+        if ($name === "branchingtale.json") $hasMeta = true;
+    }
 
-        if (basename($name) === "story_data.json") {
-            $hasStory = true;
+    // Current story data takes precedence if both files exist.
+    $legacy = !$hasStory && $hasComic;
+    $error = null;
+    if ($legacy && !$hasMeta) {
+        $version = "0.0";
+    } elseif (!$hasStory || !$hasMeta) {
+        $error = "missing_required_files";
+    } else {
+        $metaStream = $zip->getStream("branchingtale.json");
+        if (!$metaStream) {
+            $error = "missing_metadata";
+        } else {
+            $meta = json_decode(stream_get_contents($metaStream), true);
+            fclose($metaStream);
+            if (!is_array($meta) || ($meta["format"] ?? "") !== "branching-tale") {
+                $error = "invalid_metadata";
+            } else {
+                $version = normalizeStoryVersion($meta["version"] ?? null);
+                if ($version === null || $version === "0.0") $error = "invalid_metadata";
+            }
         }
-
-        if (basename($name) === "branchingtale.json") {
-            $hasMeta = true;
-        }
     }
 
-    if (!$hasStory || !$hasMeta) {
-        $zip->close();
-        return [
-            "success" => false,
-            "error" => "missing_required_files"
-        ];
+    // Reject newer versions and older versions without a migration path.
+    if ($error === null && (!canConvertStoryVersion($version) || version_compare($version, STORY_IMPORT_VERSION, ">"))) {
+        $error = "unsupported_version";
     }
-
-    // --- read metadata ---
-    $metaStream = $zip->getStream("branchingtale.json");
-
-    if (!$metaStream) {
+    if ($error !== null) {
         $zip->close();
-        return [
-            "success" => false,
-            "error" => "missing_metadata"
-        ];
-    }
-
-    $meta = json_decode(stream_get_contents($metaStream), true);
-    fclose($metaStream);
-
-    // --- VALIDATION FIXED ---
-    if (
-        !$meta ||
-        ($meta["format"] ?? "") !== "branching-tale"
-    ) {
-        $zip->close();
-        return [
-            "success" => false,
-            "error" => "invalid_metadata"
-        ];
-    }
-
-    // version check
-    $version = $meta["version"] ?? 1;
-
-    if ($version > 1) {
-        $zip->close();
-        return [
-            "success" => false,
-            "error" => "unsupported_version"
-        ];
+        return ["success" => false, "error" => $error];
     }
 
     // --- create new story ---
@@ -111,12 +96,26 @@ function importStory($payload, $files) {
         ];
     }
 
-    $zip->extractTo($storyDir);
+    $extracted = $zip->extractTo($storyDir);
     $zip->close();
+    if (!$extracted) {
+        deleteDirectory($storyDir);
+        return ["success" => false, "error" => "extraction_failed"];
+    }
 
     // --- validate story data ---
     $storyFile = $storyDir . "/story_data.json";
-    $storyData = json_decode(file_get_contents($storyFile), true);
+    $sourceFile = $legacy ? $storyDir . "/comic_data.json" : $storyFile;
+    $storyData = is_file($sourceFile) ? json_decode(file_get_contents($sourceFile), true) : null;
+
+    if ($version !== STORY_IMPORT_VERSION) {
+        try {
+            $storyData = convertStoryData($storyData, $version, pathinfo($file["name"], PATHINFO_FILENAME));
+        } catch (Throwable $e) {
+            deleteDirectory($storyDir);
+            return ["success" => false, "error" => "conversion_failed"];
+        }
+    }
 
     if (!isValidStoryData($storyData)) {
         deleteDirectory($storyDir);
@@ -130,10 +129,22 @@ function importStory($payload, $files) {
     // overwrite id
     $storyData["storyId"] = $storyId;
 
-    file_put_contents(
-        $storyFile,
-        json_encode($storyData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
-    );
+    $encoded = json_encode($storyData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    if ($encoded === false || file_put_contents($storyFile, $encoded) === false) {
+        deleteDirectory($storyDir);
+        return ["success" => false, "error" => "save_failed"];
+    }
+
+    // Export creates fresh metadata; don't retain stale archive metadata.
+    if ($version !== STORY_IMPORT_VERSION) {
+        foreach (["comic_data.json", "branchingtale.json"] as $obsolete) {
+            $path = $storyDir . "/" . $obsolete;
+            if (is_file($path) && !unlink($path)) {
+                deleteDirectory($storyDir);
+                return ["success" => false, "error" => "conversion_cleanup_failed"];
+            }
+        }
+    }
 
 	updateStoryList($storyId, $storyData["storyName"]);
 
